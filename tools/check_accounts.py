@@ -31,7 +31,9 @@ check("Supabase project + publishable key", s == 200, f"HTTP {s}")
 sec = present("SUPABASE_SECRET_KEY")
 if sec:
     s1, _ = call(f"{url}/rest/v1/", {"apikey": sec})
-    s2, _ = call(f"{url}/auth/v1/admin/users?per_page=1", {"apikey": sec, "Authorization": f"Bearer {sec}"})
+    s2, _ = call(f"{url}/auth/v1/admin/users?per_page=1", {"apikey": sec})
+    s3, _ = call(f"{url}/rest/v1/", {"apikey": pub})
+    print(f"     ter vergelijking: rest met publishable key HTTP {s3}; sleutel enkel letters/cijfers/_: {all(c.isascii() and (c.isalnum() or c in '_-') for c in sec)}")
     print(f"     sleutel begint met sb_secret_: {sec.startswith('sb_secret_')}, lengte {len(sec)}, spaties aan begin/einde: {sec != sec.strip()}")
     check("Supabase secret key", 200 in (s1, s2), f"rest HTTP {s1}, admin HTTP {s2}")
 
