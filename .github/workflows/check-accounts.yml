@@ -3,6 +3,8 @@ on:
   push:
     branches: [check-accounts]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -27,3 +29,10 @@ jobs:
           name: stemvoorbeelden
           path: voorbeelden/
           if-no-files-found: ignore
+      - name: Stemvoorbeelden bewaren in de branch
+        if: always()
+        run: |
+          if [ -d voorbeelden ] && [ -n "$(ls voorbeelden)" ]; then
+            git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+            git add voorbeelden && git commit -m "Stemvoorbeelden" && git push || true
+          fi
