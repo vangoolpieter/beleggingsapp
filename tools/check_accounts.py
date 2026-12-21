@@ -30,8 +30,10 @@ s, _ = call(f"{url}/auth/v1/settings", {"apikey": pub})
 check("Supabase project + publishable key", s == 200, f"HTTP {s}")
 sec = present("SUPABASE_SECRET_KEY")
 if sec:
-    s, _ = call(f"{url}/rest/v1/", {"apikey": sec})
-    check("Supabase secret key", s == 200, f"HTTP {s}")
+    s1, _ = call(f"{url}/rest/v1/", {"apikey": sec})
+    s2, _ = call(f"{url}/auth/v1/admin/users?per_page=1", {"apikey": sec, "Authorization": f"Bearer {sec}"})
+    print(f"     sleutel begint met sb_secret_: {sec.startswith('sb_secret_')}, lengte {len(sec)}, spaties aan begin/einde: {sec != sec.strip()}")
+    check("Supabase secret key", 200 in (s1, s2), f"rest HTTP {s1}, admin HTTP {s2}")
 
 # EODHD: zoek elk product op ISIN (6 opvragingen) en haal 1 koers op
 eod = present("EODHD_API_KEY")
@@ -76,7 +78,12 @@ if cg:
     check("CoinGecko API-sleutel", s == 200, detail)
 
 # Azure: maak twee stemvoorbeelden
-key = present("AZURE_SPEECH_KEY"); region = present("AZURE_SPEECH_REGION").strip().lower()
+key = present("AZURE_SPEECH_KEY").strip(); region = present("AZURE_SPEECH_REGION").strip().lower().replace(" ", "")
+if key:
+    print(f"     regio-secret is 'northeurope': {region == 'northeurope'}; lengte sleutel {len(key)}")
+    for reg in ["northeurope", "westeurope", region]:
+        s, _ = call(f"https://{reg}.api.cognitive.microsoft.com/sts/v1.0/issueToken", {"Ocp-Apim-Subscription-Key": key, "Content-Length": "0"}, data=b"", method="POST")
+        print(f"     sleutel werkt in {'de ingestelde regio' if reg == region else reg}: HTTP {s}")
 if key and region:
     os.makedirs("voorbeelden", exist_ok=True)
     tekst = "Hoi! Ik ben je professor. Vandaag leren we waarom je geld op de spaarrekening langzaam minder waard wordt."
