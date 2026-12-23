@@ -1,7 +1,5 @@
 name: Accounts controleren
 on:
-  push:
-    branches: [check-accounts]
   workflow_dispatch:
 permissions:
   contents: write

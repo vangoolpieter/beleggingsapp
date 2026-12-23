@@ -1,0 +1,84 @@
+{
+ "levels": [
+  {
+   "level": 1,
+   "titel": "Wat doet je geld op de spaarrekening?",
+   "klaar": true
+  },
+  {
+   "level": 2,
+   "titel": "De rentesneeuwbal",
+   "klaar": false
+  },
+  {
+   "level": 3,
+   "titel": "Een stukje van een bedrijf",
+   "klaar": false
+  },
+  {
+   "level": 4,
+   "titel": "De beurs en je broker",
+   "klaar": false
+  },
+  {
+   "level": 5,
+   "titel": "Waarom koersen schommelen",
+   "klaar": false
+  },
+  {
+   "level": 6,
+   "titel": "Alle eieren in één mand?",
+   "klaar": false
+  },
+  {
+   "level": 7,
+   "titel": "Wat zit er in een wereldaandelen-ETF?",
+   "klaar": false
+  },
+  {
+   "level": 8,
+   "titel": "Kosten eten mee",
+   "klaar": false
+  },
+  {
+   "level": 9,
+   "titel": "Kan een expert de markt verslaan?",
+   "klaar": false
+  },
+  {
+   "level": 10,
+   "titel": "Geld uitlenen: obligaties",
+   "klaar": false
+  },
+  {
+   "level": 11,
+   "titel": "Goud",
+   "klaar": false
+  },
+  {
+   "level": 12,
+   "titel": "Bitcoin en speculatie",
+   "klaar": false
+  },
+  {
+   "level": 13,
+   "titel": "Te mooi om waar te zijn",
+   "klaar": false
+  },
+  {
+   "level": 14,
+   "titel": "Je hoofd is je grootste risico",
+   "klaar": false
+  },
+  {
+   "level": 15,
+   "titel": "Belastingen bij kopen en verkopen",
+   "klaar": false
+  },
+  {
+   "level": 16,
+   "titel": "Alles op een rij",
+   "klaar": false
+  }
+ ]
+}
