@@ -121,7 +121,7 @@ function broker(sim, ctx) {
   const scherm = h('div', { class: 'telefoon-scherm' });
   const stappen = h('div', { class: 'klein', style: { textAlign: 'center' } });
   let limiet = 10.95;
-  const zet = (nr, ...inhoud) => { stappen.textContent = `Stap ${nr} van 5`; scherm.replaceChildren(...inhoud); };
+  const zet = (nr, ...inhoud) => { stappen.textContent = `Stap ${nr} van 6`; scherm.replaceChildren(...inhoud); };
   const wijs = (knop) => { knop.classList.add('wenkt'); return knop; };
   const stap1 = () => zet(1, h('div', { class: 'zoekveld' }, '🔍 IMIE'),
     wijs(h('button', { class: 'knop klein-knop', onclick: stap2 }, 'IMIE · wereldaandelen-ETF')));
@@ -130,25 +130,38 @@ function broker(sim, ctx) {
     h('button', { class: 'knop tweede klein-knop', onclick: () => { ctx.zeg('beurs'); stap3(); } }, 'Euronext Parijs · € 4 per aankoop'));
   const stap3 = () => { zet(3, h('div', { class: 'rij' }, vak('Bied', h('b', {}, '€ 10,98')), vak('Laat', h('b', {}, '€ 11,02'))),
     wijs(h('button', { class: 'knop klein-knop', onclick: stap4 }, 'Verder naar de order'))); ctx.zeg('biedLaat'); };
+  // Stap 4: een marktorder gaat meteen door, aan de laagste prijs van een verkoper.
   const stap4 = () => {
+    const verkopers = [['€ 11,02', '120 stuks', true], ['€ 11,03', '300 stuks'], ['€ 11,05', '500 stuks']].map(([p, n, laagste]) =>
+      h('div', { class: `bonregel${laagste ? ' accent' : ''}` }, h('span', {}, laagste ? `${p} · laagste` : p), h('b', {}, n)));
+    const status = h('div', { class: 'melding', style: { background: 'var(--spoor)' } }, 'Marktorder · 45 stuks');
+    const knopMarkt = wijs(h('button', { class: 'knop klein-knop', onclick: () => {
+      status.className = 'melding goed'; status.textContent = 'Meteen uitgevoerd aan € 11,02: de laagste prijs van een verkoper.';
+      knopMarkt.replaceWith(wijs(h('button', { class: 'knop klein-knop', onclick: stap5 }, 'Nu met een limietorder')));
+      ctx.zeg('markt');
+    } }, 'Plaats een marktorder'));
+    zet(4, h('b', {}, 'Verkopers nu'), h('div', { class: 'bon' }, verkopers), knopMarkt, status);
+  };
+  // Stap 5: dezelfde aankoop met een limietorder.
+  const stap5 = () => {
     const lim = h('b', {}, euro(limiet));
     const status = h('div', { class: 'melding', style: { background: 'var(--spoor)' } }, 'Limietorder · 45 stuks');
     const pas = (d) => { limiet = Math.round((limiet + d) * 100) / 100; lim.textContent = euro(limiet); };
-    zet(4, h('div', { class: 'rij' }, vak('Soort order', h('b', {}, 'Limiet')), vak('Aantal', h('b', {}, '45'))),
+    zet(5, h('div', { class: 'rij' }, vak('Soort order', h('b', {}, 'Limiet')), vak('Aantal', h('b', {}, '45'))),
       h('div', { class: 'wiel-knoppen', style: { justifyContent: 'center' } },
         h('button', { class: 'rond', 'aria-label': 'Limiet lager', onclick: () => pas(-0.01) }, '−'), lim,
         h('button', { class: 'rond', 'aria-label': 'Limiet hoger', onclick: () => pas(0.01) }, '+')),
       wijs(h('button', { class: 'knop klein-knop', onclick: () => {
         if (limiet < 11.02) { status.textContent = `Order wacht: niemand wil verkopen voor ${euro(limiet)}. Probeer een limiet van € 11,05.`; ctx.zeg('limietLaag'); return; }
         status.className = 'melding goed'; status.textContent = `Uitgevoerd aan € 11,02, ook al wilde je tot ${euro(limiet)} betalen.`;
-        ctx.zeg('limietHoog'); setTimeout(() => { if (scherm.isConnected) stap5(); }, 2200);
+        ctx.zeg('limietHoog'); setTimeout(() => { if (scherm.isConnected) stap6(); }, 2200);
       } }, 'Plaats de order')), status);
   };
-  const stap5 = () => { zet(5, h('div', { class: 'bon' },
+  const stap6 = () => { zet(6, h('div', { class: 'bon' },
     ...[['45 × € 11,02', '€ 495,90'], ['Kost broker', '€ 1,00'], ['Beurstaks (0,12%)', '€ 0,60']].map(([a, b]) => h('div', { class: 'bonregel' }, h('span', {}, a), h('b', {}, b))),
     h('div', { class: 'bonregel totaal' }, h('span', {}, 'Samen'), h('b', {}, '± € 497,50'))),
-  wijs(h('button', { class: 'knop klein-knop', onclick: () => { zet(5, h('div', { class: 'melding goed' }, '✓ Order uitgevoerd'), h('button', { class: 'linkknop', onclick: () => { limiet = 10.95; stap1(); } }, '↻ Nog eens')); ctx.zeg('na'); } }, 'Bevestigen'))); ctx.zeg('overzicht'); };
-  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '📱 Muntwijs (verzonnen broker, nepgeld)'), stappen, scherm);
+  wijs(h('button', { class: 'knop klein-knop', onclick: () => { zet(6, h('div', { class: 'melding goed' }, '✓ Order uitgevoerd'), h('button', { class: 'linkknop', onclick: () => { limiet = 10.95; stap1(); } }, '↻ Nog eens')); ctx.zeg('na'); } }, 'Bevestigen'))); ctx.zeg('overzicht'); };
+  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '📱 Muntwijs'), stappen, scherm);
   stap1();
   return el;
 }
@@ -245,7 +258,7 @@ function spreiding(sim, ctx) {
     gespeeld = true; speelbeurten++; speelKnop.textContent = '↻ Nog eens';
     ctx.zeg(speelbeurten >= 3 ? 'naPaarKeer' : 'einde', speelbeurten < 3);
   } }, 'Kies er nog 5');
-  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Verzonnen bedrijven, verzonnen koersen · € 200 per gekozen bedrijf, of € 1.000 over alle 20'),
+  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '€ 200 per gekozen bedrijf, of € 1.000 over alle 20'),
     raster, uitslag, speelKnop);
 }
 
@@ -325,7 +338,7 @@ function beheerders(sim, ctx) {
   const teken = () => {
     const rij = (naam, v, cls = '') => h('div', { class: `beheerder ${cls}` }, h('span', {}, naam), h('b', {}, e0(v)));
     tabel.replaceChildren(rij('📈 Index (0,2% kost)', st.index, 'index'), ...BEHEERDERS.map((n, i) => rij(n, st.ben[i], `${st.ben[i] > st.index ? 'boven' : ''} ${st.keuze === i ? 'jouw' : ''}`)));
-    melding.textContent = `Jaar ${st.jaar} van 10 · verzonnen beheerders, verzonnen cijfers`;
+    melding.textContent = `Jaar ${st.jaar} van 10`;
   };
   const loop = () => {
     clearInterval(timer);
@@ -428,7 +441,7 @@ function fraude(sim, ctx) {
     const oordelen = ['echt', 'fraude', 'twijfel'].map((o) => h('button', { class: 'knop tweede klein-knop', onclick: (e) => { oordeel = o; oordelen.forEach((x) => x.classList.toggle('gekozen', x === e.currentTarget)); } }, o[0].toUpperCase() + o.slice(1)));
     const vinkjes = SIGNALEN.map(([id, t]) => h('button', { class: 'chip', onclick: (e) => { if (aan.has(id)) aan.delete(id); else aan.add(id); e.currentTarget.classList.toggle('gekozen', aan.has(id)); } }, t));
     vak2.replaceChildren(
-      h('div', { class: 'bericht' }, h('small', {}, `${b.soort} · ${b.van} · verzonnen`), h('p', { style: { margin: '4px 0 0' } }, b.tekst)),
+      h('div', { class: 'bericht' }, h('small', {}, `${b.soort} · ${b.van}`), h('p', { style: { margin: '4px 0 0' } }, b.tekst)),
       h('div', { class: 'keuzeknoppen' }, oordelen),
       h('span', { class: 'klein' }, 'Welke alarmsignalen zie je?'), h('div', { class: 'chips' }, vinkjes), fb,
       h('button', { class: 'knop klein-knop', onclick: () => {
@@ -440,7 +453,7 @@ function fraude(sim, ctx) {
       } }, 'Controleer'));
   };
   toon();
-  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '📱 Verzonnen berichten'), vak2);
+  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '📱 Berichten'), vak2);
 }
 
 // ---------- Level 14: elke maand beleggen, eerst sparen, of wachten op een daling ----------

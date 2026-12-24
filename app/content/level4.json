@@ -228,12 +228,12 @@
       },
       {
        "id": "l4-b3-4",
-       "tekst": "Je kan op twee manieren kopen. Met een marktorder koop je meteen, aan de prijs die er op dat moment is. Met een limietorder zeg je zelf hoeveel je maximaal wil betalen. Ligt de koers hoger, dan gebeurt er niets tot hij zakt.",
+       "tekst": "Je kan op twee manieren kopen. Met een marktorder koop je meteen en betaal je de laagste prijs waarvoor een verkoper op dat moment wil verkopen. Met een limietorder zeg je zelf hoeveel je maximaal wil betalen. Wil niemand zo laag verkopen, dan gebeurt er niets tot de prijs zakt.",
        "verdieping": true
       },
       {
        "id": "l4-b3-5",
-       "tekst": "Ook tussen brokers verschillen de kosten: per aankoop, per jaar of per beurs. Vergelijken loont, zeker als je vaak kleine bedragen belegt. Kies ook enkel een broker die onder toezicht staat van een officiële toezichthouder: een aanbieder zonder toezicht kan met je geld verdwijnen.",
+       "tekst": "Ook tussen brokers verschillen de kosten: per aankoop, per jaar of per beurs. Vergelijken loont, zeker als je vaak kleine bedragen belegt.",
        "verdieping": true
       }
      ]
@@ -254,7 +254,7 @@
   "coach": {
    "start": {
     "id": "l4-sim-0",
-    "tekst": "Nu koop je zelf, met nepgeld, in een nagebootste broker-app. Volg telkens het knipperende knopje."
+    "tekst": "Nu koop je zelf een ETF in een broker-app. Volg telkens het knipperende knopje."
    },
    "beurs": {
     "id": "l4-sim-1",
@@ -264,20 +264,24 @@
     "id": "l4-sim-2",
     "tekst": "Bied is de hoogste prijs die een koper nu wil betalen. Laat is de laagste prijs waarvoor een verkoper nu wil verkopen. Het verschil ertussen heet de spread. Een aankoop gebeurt pas als een koper en een verkoper het eens zijn over de prijs."
    },
-   "limietLaag": {
+   "markt": {
     "id": "l4-sim-3",
+    "tekst": "Een marktorder gaat meteen door. Je betaalt de laagste prijs waarvoor een verkoper nu wil verkopen: de laatprijs, hier 11,02 euro. Nu doen we dezelfde aankoop met een limietorder. Dan kies je zelf hoeveel je maximaal betaalt."
+   },
+   "limietLaag": {
+    "id": "l4-sim-4",
     "tekst": "Geen enkele verkoper wil nu zo laag gaan. Je order blijft dus wachten tot iemand akkoord gaat, of tot je hem aanpast."
    },
    "limietHoog": {
-    "id": "l4-sim-4",
+    "id": "l4-sim-5",
     "tekst": "Er is een verkoper die al voor €11,02 wil verkopen. Dus koop je aan €11,02, zelfs al wilde je tot €11,05 betalen. Je limiet is het maximum, niet de prijs die je altijd betaalt."
    },
    "overzicht": {
-    "id": "l4-sim-5",
+    "id": "l4-sim-6",
     "tekst": "Kijk naar dit overzicht voor je bevestigt. Hier zie je wat het echt kost."
    },
    "na": {
-    "id": "l4-sim-6",
+    "id": "l4-sim-7",
     "tekst": "Zo werkt het."
    }
   }
@@ -324,7 +328,7 @@
    "vraag": "Jij verkoopt een aandeel. Wie koopt het?",
    "opties": [
     "De beurs zelf, die alle aandelen overneemt",
-    "Het bedrijf, dat zijn eigen aandelen terugkoopt",
+    "Niemand: je aandeel verdwijnt en de beurs betaalt je uit",
     "Iemand anders die op dat moment wil kopen"
    ],
    "juist": 2,
@@ -371,14 +375,14 @@
    "uitleg": "Koersen bewegen ook door de stemming op de markt, niet alleen door nieuws over het bedrijf zelf."
   },
   "V3": {
-   "vraag": "Waarom koop je best enkel via een gereguleerde broker?",
+   "vraag": "Je plaatst een marktorder voor een ETF. Verkopers vragen nu €11,02, €11,03 en €11,05. Aan welke prijs koop je?",
    "opties": [
-    "Omdat die de laagste kosten heeft",
-    "Omdat een toezichthouder controleert hoe hij met je geld omgaat",
-    "Omdat een gereguleerde broker je beschermt tegen koersdalingen van je beleggingen"
+    "Aan €11,02, de laagste prijs van een verkoper",
+    "Aan €11,05, de hoogste prijs van een verkoper",
+    "Aan een prijs die jij zelf kiest"
    ],
-   "juist": 1,
-   "uitleg": "Niet-gereguleerde aanbieders kunnen verdwijnen met je geld. Tegen koersdalingen beschermt niemand je."
+   "juist": 0,
+   "uitleg": "Een marktorder gaat meteen door, aan de laagste prijs waarvoor een verkoper nu wil verkopen. Wil je zelf een maximum kiezen, dan gebruik je een limietorder."
   },
   "V4": {
    "vraag": "Iemand verkoopt omdat hij denkt dat de koers deze maand zal dalen; jij koopt omdat je denkt dat hij deze maand zal stijgen. Wie heeft gelijk?",

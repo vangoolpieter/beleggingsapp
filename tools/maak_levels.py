@@ -112,9 +112,9 @@ C[4] = dict(
                            eenheid='€', tempo=1100)},
              3: {0: kaarten([('🧑', 'Jij', 'geeft een opdracht'), ('🚪', 'De broker', 'brengt ze naar de beurs'), ('🏛️', 'De beurs', 'koper en verkoper vinden elkaar')], 'Zo koop je', opeenvolgend=True),
                  1: lijst('Kassabon van een aankoop (voorbeeld)', [('Aankoop', '€ 300,00'), ('Transactiekost broker', '€ 1,00'), ('Beurstaks 0,12%', '€ 0,36')], ('Samen', '€ 301,36'))}},
-    sim=dict(type='broker', start='Nu koop je zelf, met nepgeld, in een nagebootste broker-app. Volg telkens het knipperende knopje.',
-             sleutels={'Coach bij stap 2': 'beurs', 'Coach bij stap 3': 'biedLaat', 'Coach bij de limiet van €10,95': 'limietLaag', 'Coach bij de limiet van €11,05': 'limietHoog',
-                       'Coach bij stap 5': 'overzicht', 'Coach na stap 5': 'na'}),
+    sim=dict(type='broker', start='Nu koop je zelf een ETF in een broker-app. Volg telkens het knipperende knopje.',
+             sleutels={'Coach bij stap 2': 'beurs', 'Coach bij stap 3': 'biedLaat', 'Coach bij de marktorder': 'markt', 'Coach bij de limiet van €10,95': 'limietLaag', 'Coach bij de limiet van €11,05': 'limietHoog',
+                       'Coach bij stap 6': 'overzicht', 'Coach na stap 6': 'na'}),
     fixes=[])
 n240 = 240
 C[5] = dict(
@@ -197,9 +197,9 @@ C[9] = dict(
                          {'icoon': '🦊', 'titel': 'Vos', 'tekst': 'nr. 1 → nr. 6 → nr. 4'},
                          {'icoon': '🦉', 'titel': 'Uil', 'tekst': 'nr. 2 → nr. 9 → nr. 5'},
                          {'icoon': '🐻', 'titel': 'Beer', 'tekst': 'nr. 3 → nr. 7 → nr. 2'}],
-                     'voetnoot': 'Dit jaar → volgend jaar → het jaar erna. Verzonnen voorbeeld met 10 beheerders. De winnaars van dit jaar staan later vaak ergens in het midden.'}},
+                     'voetnoot': 'Dit jaar → volgend jaar → het jaar erna, bij 10 beheerders. De winnaars van dit jaar staan later vaak ergens in het midden.'}},
              3: {0: kaarten([('🌍', 'Brede ETF’s'), ('📅', 'Regelmatig bijleggen'), ('🙉', 'Niet verkopen door nieuws'), ('⏳', 'Tijd')], '🌴 De hangmatbelegger', kolommen=2, opeenvolgend=True)}},
-    sim=dict(type='beheerders', start='Tien verzonnen beheerders en de index starten elk met 1.000 euro. Kijk hoe ze het jaar na jaar doen.',
+    sim=dict(type='beheerders', start='Tien beheerders en de index starten elk met 1.000 euro. Kijk hoe ze het jaar na jaar doen.',
              sleutels={'Coach bij de pauze': 'pauze', 'Coach op het einde': 'einde'}),
     fixes=[])
 C[10] = dict(
@@ -259,7 +259,7 @@ C[14] = dict(
              2: {0: emoji('🐑🐑🐑', 'Stijgt al maanden!', 'Met de kudde meelopen voelt veilig.')},
              3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m} (koers {k})', 'waarde': round(50 / k, 1), 'tekst': f"{f'{50 / k:.1f}'.replace('.', ',')} st."}
                                                                                for m, k in [('jan', 10), ('feb', 8), ('maa', 6), ('apr', 8), ('mei', 10), ('jun', 12)]],
-                         opeenvolgend=True, tempo=450, voetnoot='Verzonnen koersen, ter illustratie.'),
+                         opeenvolgend=True, tempo=450),
                  4: 'strategieen'},
              4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel'], True),
                               'Je ETF staat 30% hoger')}},

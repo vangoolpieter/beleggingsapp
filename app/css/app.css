@@ -101,10 +101,11 @@ h3 { font-size: 16px; font-weight: 800; }
 .slot { flex: 1; min-height: 0; overflow: hidden; }
 /* De ballon neemt alle vrije ruimte; het beeld staat net boven de knop, zonder lege ruimte eronder. */
 :root { --ballon-min: clamp(104px, 20dvh, 150px); }
-.scherm.les > .begeleider { flex: 1 1 0; min-height: var(--ballon-min); align-items: stretch; }
+.scherm.les > .begeleider { flex: 1 1 0; min-height: var(--ballon-min); max-height: 50%; align-items: stretch; }
 .scherm.les > .begeleider > .avatar-kolom, .scherm.les > .begeleider > :first-child { align-self: flex-start; }
 .scherm.les > .begeleider .ballon.vast { height: auto; align-self: stretch; }
-.scherm.les > .slot { flex: 0 1 auto; }
+.scherm.les > .slot { flex: 0 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.scherm.les:has(> .slot:not(:empty)) > .slot { flex: 1 1 auto; }
 .scherm.les > .slot:empty { display: none; }
 .scherm.les .knoppen .knop { min-height: 46px; font-size: 16px; border-radius: 14px; }
 .met-sim { --ballon-min: clamp(80px, 13dvh, 120px); }
@@ -350,3 +351,5 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .sprankel { display: none; } }
 
 .vloer-tekst { font-size: 13px; font-weight: 700; color: var(--fout); text-align: center; margin-top: 4px; }
+.bonregel.accent { background: var(--spoor); border-radius: 8px; padding-left: 6px; padding-right: 6px; font-weight: 800; }
+.scherm.les > .knoppen { margin-top: auto; }

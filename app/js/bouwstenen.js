@@ -191,6 +191,7 @@ function lijst(spec) {
   const regels = spec.regels.map((r) => h('div', { class: `bonregel${r.accent ? ' accent' : ''}` }, h('span', {}, r.label), h('b', {}, r.waarde)));
   const totaal = spec.totaal ? h('div', { class: 'bonregel totaal' }, h('span', {}, spec.totaal.label), h('b', {}, spec.totaal.waarde)) : null;
   const el = h('div', { class: 'kaart visual bon' }, kop(spec), regels, totaal, voet(spec));
+  [...regels, totaal].filter(Boolean).forEach((r) => r.classList.add('verborgen-zacht')); // pas zichtbaar als de animatie start
   return bewegend(el, () => {
     [...regels, totaal].filter(Boolean).forEach((r) => r.classList.add('verborgen-zacht'));
     [...regels, totaal].filter(Boolean).forEach((r, k) => setTimeout(() => { if (r.isConnected) r.classList.remove('verborgen-zacht'); }, 300 + k * 550));
@@ -230,6 +231,7 @@ function stroom(spec) {
   const delen = [];
   stappen.forEach((st, k) => { if (k) delen.push(h('div', { class: 'stroompijl', 'aria-hidden': 'true' }, '↓')); delen.push(st); });
   const el = h('div', { class: 'kaart visual' }, kop(spec), h('div', { class: 'stroom' }, delen), voet(spec));
+  delen.forEach((d) => d.classList.add('verborgen-zacht')); // pas zichtbaar als de animatie start
   return bewegend(el, () => {
     delen.forEach((d) => d.classList.add('verborgen-zacht'));
     delen.forEach((d, k) => setTimeout(() => { if (d.isConnected) d.classList.remove('verborgen-zacht'); }, 300 + k * 420));

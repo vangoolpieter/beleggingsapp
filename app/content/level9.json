@@ -132,7 +132,7 @@
         "tekst": "nr. 3 → nr. 7 → nr. 2"
        }
       ],
-      "voetnoot": "Dit jaar → volgend jaar → het jaar erna. Verzonnen voorbeeld met 10 beheerders. De winnaars van dit jaar staan later vaak ergens in het midden."
+      "voetnoot": "Dit jaar → volgend jaar → het jaar erna, bij 10 beheerders. De winnaars van dit jaar staan later vaak ergens in het midden."
      },
      "coach": [
       {
@@ -224,7 +224,7 @@
   "coach": {
    "start": {
     "id": "l9-sim-0",
-    "tekst": "Tien verzonnen beheerders en de index starten elk met 1.000 euro. Kijk hoe ze het jaar na jaar doen."
+    "tekst": "Tien beheerders en de index starten elk met 1.000 euro. Kijk hoe ze het jaar na jaar doen."
    },
    "pauze": {
     "id": "l9-sim-1",
