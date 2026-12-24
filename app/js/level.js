@@ -177,7 +177,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         P.zetSlot(teStarten);
         beeldSinds = Date.now();
         keuzeOpen = null;
-        if (z.visual?.type === 'keuze') { // wacht op een keuze; een tik op een knop zet de tekst weer in gang
+        if (['keuze', 'manden'].includes(z.visual?.type)) { // wacht op een keuze; een tik op een knop zet de tekst weer in gang
           const k = { wachter: null }; keuzeOpen = k;
           teStarten.addEventListener('click', (e) => {
             if (!e.target.closest('button') || keuzeOpen !== k) return;

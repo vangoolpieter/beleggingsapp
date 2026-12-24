@@ -31,22 +31,8 @@
    "kaarten": [
     {
      "visual": {
-      "type": "keuze",
-      "titel": "Eén mand of tien manden?",
-      "opties": [
-       {
-        "label": "Laat de grote mand vallen",
-        "resultaat": "💥 Alle tien eieren zijn stuk.",
-        "kleur": "fout"
-       },
-       {
-        "label": "Laat één kleine mand vallen",
-        "resultaat": "Eén ei is stuk, de andere negen zijn heel.",
-        "kleur": "juist"
-       }
-      ],
-      "icoon": "🧺🥚",
-      "tekst": "Links één mand met tien eieren, rechts tien manden met elk één ei."
+      "type": "manden",
+      "titel": "Eén mand of tien manden?"
      },
      "coach": [
       {
@@ -99,8 +85,7 @@
        {
         "icoon": "🌍",
         "titel": "Wereldaandelen-ETF",
-        "tekst": "± 8.000 bedrijven uit de hele wereld",
-        "accent": true
+        "tekst": "± 8.000 bedrijven uit de hele wereld"
        }
       ],
       "titel": "Indexen: lijsten van bedrijven",

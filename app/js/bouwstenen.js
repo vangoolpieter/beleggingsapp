@@ -450,7 +450,78 @@ function plusmin(spec) {
   return bewegend(el, () => { zet(false); setTimeout(() => zet(true), 60); });
 }
 
-const BOUWSTENEN = { plusmin, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
+// Eén grote mand met tien eieren tegenover tien kleine manden met elk één ei. Je laat een mand vallen en ziet welke eieren breken.
+function manden(spec) {
+  const W = 300, H = 180, GROND = 152;
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', role: 'img', 'aria-label': spec.titel });
+  svg.append(s('line', { x1: 0, x2: W, y1: GROND, y2: GROND, stroke: 'var(--rand)', 'stroke-width': 2 }));
+  const laag = s('g'); // gebroken eieren op de grond, boven alles
+  // Een ei: heel in de mand, of als gebroken ei (plas met dooier en scherven) op de grond
+  const ei = (x, y, r) => {
+    const heel = s('ellipse', { cx: x, cy: y, rx: r * 0.78, ry: r, fill: '#F3E3C6', stroke: '#C9A877', 'stroke-width': 1, style: 'transition: opacity .2s' });
+    return {
+      heel,
+      breek: (gx) => {
+        heel.style.opacity = 0;
+        const g = s('g', { transform: `translate(${gx} ${GROND - 3})`, class: 'splat' });
+        g.append(s('path', { d: 'M-13 2 C-14 -4 -6 -7 0 -6 C7 -8 15 -4 13 1 C15 5 6 7 0 6 C-7 8 -15 6 -13 2Z', fill: '#FFFBF2', stroke: '#E6D6B8', 'stroke-width': 0.8 }),
+          s('circle', { cx: 1, cy: -0.5, r: 4.6, fill: '#F2B21B' }),
+          s('path', { d: 'M-12 -2 l3 -7 l2.5 4 l2.5 -5 l2 7Z', fill: '#F3E3C6', stroke: '#C9A877', 'stroke-width': 0.8 }),
+          s('path', { d: 'M6 -1 l2.5 -6 l2.5 3.5 l2.5 -3 l1 6Z', fill: '#F3E3C6', stroke: '#C9A877', 'stroke-width': 0.8 }));
+        laag.append(g);
+      },
+      herstel: () => { heel.style.opacity = 1; },
+    };
+  };
+  const mand = (x, y, b, hgt) => {
+    const g = s('g', { style: 'transition: transform .45s cubic-bezier(.5,0,1,1)' });
+    g.append(s('path', { d: `M${x} ${y} L${x + b} ${y} L${x + b * 0.86} ${y + hgt} L${x + b * 0.14} ${y + hgt}Z`, fill: '#C98F43', stroke: '#8A5A22', 'stroke-width': 1.2 }));
+    for (let k = 1; k < 3; k++) g.append(s('line', { x1: x + b * 0.05 * k, y1: y + (hgt * k) / 3, x2: x + b - b * 0.05 * k, y2: y + (hgt * k) / 3, stroke: '#8A5A22', 'stroke-width': 0.8, opacity: 0.6 }));
+    return g;
+  };
+  // Links: één grote mand met tien eieren
+  const groot = mand(18, 96, 118, 46);
+  const grootEieren = [[0, 0], [1, 0], [2, 0], [3, 0], [0.5, -1], [1.5, -1], [2.5, -1], [1, -2], [2, -2], [1.5, -3]].map(([c, r]) => {
+    const e = ei(44 + c * 22, 92 + r * 13, 8); groot.append(e.heel); return e; });
+  svg.append(groot);
+  // Rechts: tien kleine manden met elk één ei
+  const klein = [];
+  for (let k = 0; k < 10; k++) {
+    const x = 160 + (k % 5) * 27, y = 56 + Math.floor(k / 5) * 50;
+    const m = mand(x, y, 23, 15); const e = ei(x + 11.5, y - 4, 6); m.append(e.heel); svg.append(m); klein.push({ m, e, x });
+  }
+  svg.append(laag);
+  const lab = (x, t) => { const tx = s('text', { x, y: H - 4, 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', fill: 'var(--tekst)' }); tx.textContent = t; svg.append(tx); };
+  lab(77, '1 mand, 10 eieren'); lab(225, '10 manden, elk 1 ei');
+  const uitkomst = h('div', { class: 'melding verborgen', style: { textAlign: 'center' } });
+  const reset = () => {
+    laag.replaceChildren(); groot.style.transform = ''; grootEieren.forEach((e) => e.herstel());
+    klein.forEach(({ m, e }) => { m.style.transform = ''; e.herstel(); });
+  };
+  const val = (welk) => {
+    reset();
+    requestAnimationFrame(() => {
+      if (welk === 'groot') {
+        groot.style.transformOrigin = '77px 142px'; groot.style.transform = 'translateY(6px) rotate(-14deg)';
+        setTimeout(() => {
+          grootEieren.forEach((e, k) => setTimeout(() => e.breek(12 + k * 15), k * 70));
+          setTimeout(() => { uitkomst.className = 'melding tekort'; uitkomst.style.textAlign = 'center'; uitkomst.textContent = 'Alle tien eieren zijn stuk.'; }, 800);
+        }, 400);
+      } else {
+        const { m, e, x } = klein[7]; m.style.transformOrigin = `${x + 11}px 128px`; m.style.transform = 'translateY(20px) rotate(-60deg)';
+        setTimeout(() => {
+          e.breek(x - 4);
+          uitkomst.className = 'melding goed'; uitkomst.style.textAlign = 'center'; uitkomst.textContent = 'Eén ei is stuk, de andere negen zijn heel.';
+        }, 450);
+      }
+    });
+  };
+  const knoppen = [['groot', 'Laat de grote mand vallen'], ['klein', 'Laat één kleine mand vallen']].map(([w, t]) =>
+    h('button', { class: 'knop tweede klein-knop', onclick: (e) => { knoppen.forEach((k) => k.classList.toggle('gekozen', k === e.currentTarget)); val(w); } }, t));
+  return h('div', { class: 'kaart visual' }, kop(spec), svg, h('div', { class: 'keuzeknoppen kolom' }, knoppen), uitkomst);
+}
+
+const BOUWSTENEN = { plusmin, manden, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {

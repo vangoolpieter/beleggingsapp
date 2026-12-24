@@ -139,10 +139,9 @@ C[5] = dict(
     fixes=[])
 C[6] = dict(
     start=emoji('🧺', 'Alle eieren in één mand?'), badge='🥚',
-    beelden={1: {0: keuze('Eén mand of tien manden?', [('Laat de grote mand vallen', '💥 Alle tien eieren zijn stuk.', 'fout'), ('Laat één kleine mand vallen', 'Eén ei is stuk, de andere negen zijn heel.', 'juist')],
-                          icoon='🧺🥚', tekst='Links één mand met tien eieren, rechts tien manden met elk één ei.')},
+    beelden={1: {0: {'type': 'manden', 'titel': 'Eén mand of tien manden?'}},
              2: {0: kaarten([('🇧🇪', 'BEL20', '20 grote bedrijven op de beurs van Brussel'), ('🇪🇺', 'Euro Stoxx 50', '50 grote bedrijven uit de eurozone'),
-                             ('🇺🇸', 'S&P 500', '500 grote Amerikaanse bedrijven'), {'icoon': '🌍', 'titel': 'Wereldaandelen-ETF', 'tekst': '± 8.000 bedrijven uit de hele wereld', 'accent': True}],
+                             ('🇺🇸', 'S&P 500', '500 grote Amerikaanse bedrijven'), ('🌍', 'Wereldaandelen-ETF', '± 8.000 bedrijven uit de hele wereld')],
                             'Indexen: lijsten van bedrijven', kolommen=2, opeenvolgend=True)},
              3: {0: vergelijk(('✨', 'Glimmend product', ['Hoe verdient dit geld?', 'Snel gestegen, iemand raadt het aan']), ('🌍', 'Brede ETF', ['Een stukje van ± 8.000 bedrijven', 'In een paar zinnen uit te leggen'], True),
                               'Snap je het?'),
