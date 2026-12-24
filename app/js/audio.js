@@ -47,7 +47,7 @@ export const speler = {
   get uit() { return localStorage.getItem('kdk-stil') === '1'; },
   set uit(v) {
     localStorage.setItem('kdk-stil', v ? '1' : '0');
-    if (v) this.stop();
+    if (v) this.pauzeer(); // uitzetten pauzeert: bij weer aanzetten gaat de stem verder waar ze was
     luisteraars.forEach((f) => { try { f(v); } catch { /* niets */ } });
   },
   // Wordt verwittigd als de stem aan- of uitgezet wordt (vanaf elk scherm).
@@ -55,11 +55,12 @@ export const speler = {
 
   // Speelt één of meer zinnen na elkaar. Een ontbrekend bestand wordt stil overgeslagen.
   // einde(reden): 'klaar' (helemaal afgespeeld), 'gestopt', 'stil' (stem staat uit) of 'fout'.
-  speel(ids, { start, einde } = {}) {
+  // start() volgt telkens het geluid (opnieuw) begint, pauze() als het gepauzeerd wordt.
+  speel(ids, { start, einde, pauze } = {}) {
     this.stop();
     if (this.uit) { einde?.('stil'); return; }
     if (!ids?.length) { einde?.('klaar'); return; }
-    const sessie = { ids: [...ids], start, einde, gestart: false, env: null };
+    const sessie = { ids: [...ids], start, einde, pauze, gepauzeerd: false, env: null };
     huidige = sessie;
     const volgende = () => {
       if (huidige !== sessie) return;
@@ -71,14 +72,32 @@ export const speler = {
       el.src = url;
       el.onended = volgende;
       el.onerror = volgende;
-      el.play().then(() => { if (huidige === sessie && !sessie.gestart) { sessie.gestart = true; start?.(); } })
+      el.play().then(() => { if (huidige === sessie && !sessie.gepauzeerd) start?.(); })
         .catch(() => { if (huidige === sessie) { huidige = null; einde?.('fout'); } });
     };
     volgende();
   },
 
   // Speelt er nu iets? En hoe luid (0 tot 1)? Zonder gegevens over het geluid: een zachte schatting.
-  get speelt() { return !!huidige && !el.paused && !el.ended; },
+  get speelt() { return !!huidige && !huidige.gepauzeerd && !el.paused && !el.ended; },
+  get gepauzeerd() { return !!huidige?.gepauzeerd; },
+
+  // Pauzeren en later verdergaan op hetzelfde punt.
+  pauzeer() {
+    if (!huidige || huidige.gepauzeerd) return false;
+    huidige.gepauzeerd = true;
+    try { el.pause(); } catch { /* niets */ }
+    huidige.pauze?.();
+    return true;
+  },
+  hervat() {
+    const s = huidige;
+    if (!s || !s.gepauzeerd || this.uit) return false;
+    s.gepauzeerd = false;
+    el.play().then(() => { if (huidige === s && !s.gepauzeerd) s.start?.(); })
+      .catch(() => { if (huidige === s) { huidige = null; s.einde?.('fout'); } });
+    return true;
+  },
   niveau() {
     if (!this.speelt) return 0;
     const env = huidige.env;

@@ -78,7 +78,20 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
   const wie = wieVan(profiel);
   let stem = stemming;
   const img = h('img', { class: `avatar${klein ? ' klein' : ''}`, src: avatarSrc(profiel, stem), alt: profiel?.begeleider_naam || 'Begeleider' });
-  const herhaal = h('button', { class: 'spreekknop', 'aria-label': 'Opnieuw beluisteren', onclick: () => spreek() }, svg('luister', 18));
+  // Het luidsprekertje: tijdens het praten pauzeert het, daarna gaat het verder waar het stopte; anders herhaalt het de zin.
+  let actief = false;
+  const herhaal = h('button', { class: 'spreekknop', onclick: () => {
+    if (speler.uit) { speler.uit = false; return; } // de stem stond uit: weer aanzetten (het scherm gaat dan verder)
+    if (actief && speler.speelt) speler.pauzeer();
+    else if (actief && speler.gepauzeerd) speler.hervat();
+    else spreek();
+  } });
+  const knopStand = (stand) => {
+    herhaal.replaceChildren(svgVan(stand === 'praat' ? '<rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/>'
+      : stand === 'pauze' ? '<path d="M7 5l12 7-12 7z" fill="currentColor"/>' : icoon.luister, 18));
+    herhaal.setAttribute('aria-label', stand === 'praat' ? 'Pauzeren' : stand === 'pauze' ? 'Verder luisteren' : 'Opnieuw beluisteren');
+  };
+  knopStand('rust');
   const ballon = h('div', { class: `ballon${vast ? ' vast' : ''}`, 'aria-live': 'polite' });
   if (tekst) ballon.append(paragraaf(tekst));
   const blok = h('div', { class: `begeleider${groot ? ' groot' : ''}` },
@@ -112,9 +125,11 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
   function spreek(nieuweIds = ids, nieuwNa = na) {
     ids = nieuweIds; na = nieuwNa;
     herhaal.hidden = !ids.length;
+    actief = true;
     speler.speel(ids, {
-      start: () => { blok.classList.add('praat'); if (!raf) raf = requestAnimationFrame(lus); },
-      einde: (reden) => { blok.classList.remove('praat'); stopMond(); na?.(reden); },
+      start: () => { blok.classList.add('praat'); knopStand('praat'); if (!raf) raf = requestAnimationFrame(lus); },
+      pauze: () => { blok.classList.remove('praat'); knopStand('pauze'); stopMond(); },
+      einde: (reden) => { actief = false; blok.classList.remove('praat'); knopStand('rust'); stopMond(); na?.(reden); },
     });
   }
 

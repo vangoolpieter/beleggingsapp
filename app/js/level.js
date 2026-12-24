@@ -51,8 +51,10 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     h('span', { class: 'levelnaam' }, `Level ${L.level} · ${L.titel}`));
 
   function stoppen() {
-    speler.stop();
-    if (confirm('Wil je stoppen? Je begint dit level dan later opnieuw.')) { opruimen?.(); naarHuis(); } else hervat?.();
+    const wasGepauzeerd = speler.gepauzeerd;
+    speler.pauzeer();
+    if (confirm('Wil je stoppen? Je begint dit level dan later opnieuw.')) { speler.stop(); opruimen?.(); naarHuis(); }
+    else if (!wasGepauzeerd && !speler.hervat() && !speler.gepauzeerd && !speler.speelt) hervat?.();
   }
 
   // Eén scherm met de vaste opbouw.
@@ -63,6 +65,8 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const knoppen = h('div', { class: 'knoppen' });
     toon(h('main', { class: 'scherm les' }, levelKop(), blok, slot, knoppen));
     hervat = () => blok.spreek();
+    // Stem weer aan: verdergaan waar ze gepauzeerd werd.
+    const weg = speler.opWissel((uit) => { if (!blok.isConnected) { weg(); return; } if (!uit) speler.hervat(); });
     return {
       blok,
       zetSlot(...inhoudEl) { slot.replaceChildren(h('div', { class: 'slot-inhoud' }, inhoudEl)); pasIn(slot); },
@@ -112,7 +116,8 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const weg = speler.opWissel((uit) => {
       if (!P.blok.isConnected) { weg(); return; }
       clearTimeout(wacht);
-      if (uit) naZin('stil'); else P.blok.spreek();
+      if (uit) naZin('stil');
+      else setTimeout(() => { if (!speler.speelt && !speler.gepauzeerd) P.blok.spreek(); }, 0); // al verder gelezen: de huidige zin
     });
     function stopAlles() { clearTimeout(wacht); weg(); }
     opruimen = stopAlles;
