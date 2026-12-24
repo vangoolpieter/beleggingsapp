@@ -389,9 +389,15 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         h('span', { class: 'label' }, 'Badge'), h('h2', {}, L.badge),
         h('div', { style: { fontSize: '30px' } }, sterren(sterAantal))),
       st.extraTotaal ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Extra vragen: ${st.extraJuist} van ${st.extraTotaal} juist`) : null,
-      h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
-        h('div', { style: { display: 'flex', justifyContent: 'space-between' } }, h('b', {}, 'Naar de kluis'), h('span', { class: 'klein' }, `${gedaan} van 16`)),
-        h('div', { class: 'voortgang' }, h('i', { style: { width: `${(gedaan / 16) * 100}%` } }))),
+      // Alle badges: wat je al hebt in kleur, wat nog komt in grijs
+      h('div', { class: 'kaart badges-overzicht' },
+        h('div', { style: { display: 'flex', justifyContent: 'space-between' } }, h('b', {}, 'Jouw badges'), h('span', { class: 'klein' }, `${gedaan} van 16`)),
+        h('div', { class: 'badges' }, levels.map((l) => {
+          const heb = l.afgewerkt || l.level === L.level;
+          return h('div', { class: `badge-tegel${heb ? ' heb' : ''}${l.level === L.level ? ' nieuw' : ''}`, title: heb ? l.badge : `Level ${l.level}` },
+            h('span', { class: 'badge-icoon', 'aria-hidden': 'true' }, heb ? (l.badgeIcoon || '🏅') : '🔒'),
+            h('small', {}, heb ? l.badge : `Level ${l.level}`));
+        }))),
       bewaard ? null : foutTekst));
     P.zetKnoppen(knop('Naar het getal', async () => {
       if (!bewaard) { try { await data.bewaarVoortgang(rij); bewaard = true; foutTekst.remove(); } catch { toast('Nog geen verbinding. Probeer zo meteen opnieuw.'); return; } }

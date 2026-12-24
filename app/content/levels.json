@@ -1,99 +1,131 @@
 {
- "levels": [
-  {
-   "level": 1,
-   "titel": "Wat doet je geld op de spaarrekening?",
-   "klaar": true
-  },
-  {
-   "level": 2,
-   "titel": "De rentesneeuwbal",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 3,
-   "titel": "Een stukje van een bedrijf",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 4,
-   "titel": "De beurs en je broker",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 5,
-   "titel": "Waarom koersen schommelen",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 6,
-   "titel": "Alle eieren in één mand?",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 7,
-   "titel": "Wat zit er in een wereldaandelen-ETF?",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 8,
-   "titel": "Kosten eten mee",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 9,
-   "titel": "Kan een expert de markt verslaan?",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 10,
-   "titel": "Geld uitlenen: obligaties",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 11,
-   "titel": "Goud",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 12,
-   "titel": "Bitcoin en speculatie",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 13,
-   "titel": "Te mooi om waar te zijn",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 14,
-   "titel": "Je hoofd is je grootste risico",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 15,
-   "titel": "Belastingen bij kopen en verkopen",
-   "klaar": true,
-   "vrijgegeven": false
-  },
-  {
-   "level": 16,
-   "titel": "Alles op een rij",
-   "klaar": true,
-   "vrijgegeven": false
-  }
- ]
+  "levels": [
+    {
+      "level": 1,
+      "titel": "Wat doet je geld op de spaarrekening?",
+      "klaar": true,
+      "badge": "Prijzenspeurder",
+      "badgeIcoon": "🧺"
+    },
+    {
+      "level": 2,
+      "titel": "De rentesneeuwbal",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Sneeuwbalmaker",
+      "badgeIcoon": "❄️"
+    },
+    {
+      "level": 3,
+      "titel": "Een stukje van een bedrijf",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Mede-eigenaar",
+      "badgeIcoon": "🍟"
+    },
+    {
+      "level": 4,
+      "titel": "De beurs en je broker",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Beursganger",
+      "badgeIcoon": "📈"
+    },
+    {
+      "level": 5,
+      "titel": "Waarom koersen schommelen",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Golfrijder",
+      "badgeIcoon": "🌊"
+    },
+    {
+      "level": 6,
+      "titel": "Alle eieren in één mand?",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Spreider",
+      "badgeIcoon": "🥚"
+    },
+    {
+      "level": 7,
+      "titel": "Wat zit er in een wereldaandelen-ETF?",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Wereldreiziger",
+      "badgeIcoon": "🌍"
+    },
+    {
+      "level": 8,
+      "titel": "Kosten eten mee",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Kostenspeurder",
+      "badgeIcoon": "🔍"
+    },
+    {
+      "level": 9,
+      "titel": "Kan een expert de markt verslaan?",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Marktvolger",
+      "badgeIcoon": "🌴"
+    },
+    {
+      "level": 10,
+      "titel": "Geld uitlenen: obligaties",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Geldschieter",
+      "badgeIcoon": "📜"
+    },
+    {
+      "level": 11,
+      "titel": "Goud",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Goudzoeker",
+      "badgeIcoon": "🥇"
+    },
+    {
+      "level": 12,
+      "titel": "Bitcoin en speculatie",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Koel hoofd",
+      "badgeIcoon": "🌡️"
+    },
+    {
+      "level": 13,
+      "titel": "Te mooi om waar te zijn",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Fraudespeurder",
+      "badgeIcoon": "🕵️"
+    },
+    {
+      "level": 14,
+      "titel": "Je hoofd is je grootste risico",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Zenmeester",
+      "badgeIcoon": "🧘"
+    },
+    {
+      "level": 15,
+      "titel": "Belastingen bij kopen en verkopen",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Rekenmeester",
+      "badgeIcoon": "🧮"
+    },
+    {
+      "level": 16,
+      "titel": "Alles op een rij",
+      "klaar": true,
+      "vrijgegeven": false,
+      "badge": "Kluiskraker",
+      "badgeIcoon": "🔑"
+    }
+  ]
 }
