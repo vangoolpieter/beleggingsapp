@@ -359,7 +359,7 @@
   "B4": {
    "vraag": "Het bedrijf waarvan je een aandeel hebt, gaat failliet. Wat gebeurt er meestal?",
    "opties": [
-    "Je krijgt terug wat je erin stak via een waarborgfonds",
+    "Je krijgt terug wat je erin stak, want de bank waar je het kocht betaalt je terug",
     "Je moet als eigenaar mee de schulden van het bedrijf afbetalen, naar verhouding van je aandelen",
     "Je aandeel is bijna niets meer waard, maar meer dan wat je erin stak verlies je niet"
    ],
@@ -418,6 +418,10 @@
   }
  },
  "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
   "extraIntro": {
    "id": "alg-extra-1",
    "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."

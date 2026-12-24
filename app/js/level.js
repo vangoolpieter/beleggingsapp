@@ -39,7 +39,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     basisJuist: 0, basisTotaal: 0, extraJuist: 0, extraTotaal: 0,
     foutBlokjes: new Set(), herhaling: false, herhalingen: 0, terugblikJuist: 0,
   };
-  const fasen = 3 + L.blokjes.length + 2; // start, opwarmer, blokjes, simulatie, afsluiting, getal
+  const fasen = L.blokjes.length + 6; // start, opwarmer, blokjes, simulatie, vragen, afsluiting, getal
   const verdiepingAan = (b) => b >= st.verdiepingVanaf;
   const maakBeeld = (v) => (typeof v === 'string' && !EXTRA_BEELDEN[v] ? beeld(v, { opwarmer: st.opwarmer }) : bouwBeeld(v, {}, EXTRA_BEELDEN));
   let hervat = null; // wat er moet gebeuren als iemand toch niet stopt
@@ -229,55 +229,54 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     if (bewaard.gekozen !== null) { gekozen = bewaard.gekozen; antwoord(true); }
   }
 
-  // Een blokje: uitleg, dan de vragen; foute basisvragen komen op het einde nog eens terug.
+  // Een blokje: enkel de uitleg. De vragen komen allemaal samen op het einde van het level.
   function blokje(b, klaar) {
     const B = L.blokjes[b];
     st.fase = 2 + b;
     const metVerdieping = verdiepingAan(b);
     if (B.enkelVerdieping && !metVerdieping) return klaar(); // blokje enkel voor de verdieping
-    const herkansen = [];
-    const basisLijst = st.herhaling ? schud(B.vragen) : [...B.vragen];
-    let vi = 0;
-    const vragen = () => {
-      if (vi >= basisLijst.length) return herkansingen();
-      const code = basisLijst[vi++];
-      vraag(code, st.herhaling ? 'herkansing' : 'basis', (juist) => {
-        if (!juist) { herkansen.push(code); if (!st.herhaling) st.foutBlokjes.add(b); }
-        vragen();
-      });
-    };
-    let hi = 0;
-    const herkansingen = () => {
-      if (hi >= herkansen.length) return extra();
-      const code = herkansen[hi++];
-      vraag(code, 'herkansing', (juist) => { if (!juist && st.herhaling) herkansen.push(code); herkansingen(); });
-    };
-    const extra = () => {
-      if (st.herhaling) return klaar();
-      let lijst = metVerdieping ? [...B.extra] : [];
-      // Adaptief: 3 juist op rij in de basis geeft één extra verdiepingsvraag.
-      let proef = false;
-      if (!metVerdieping && st.reeks >= 3 && B.extra.length) { lijst = [B.extra[0]]; proef = true; st.reeks = 0; }
-      if (!lijst.length) return klaar();
-      const stel = (i) => {
-        if (i >= lijst.length) return klaar();
-        vraag(lijst[i], 'extra', (juist) => {
-          if (proef && juist) st.verdiepingVanaf = Math.min(st.verdiepingVanaf, b + 1);
-          stel(i + 1);
-        });
-      };
-      if (!st.extraIntroGezegd) {
-        st.extraIntroGezegd = true;
-        lesPagina([L.algemeen.extraIntro], () => stel(0));
-      } else stel(0);
-    };
-    lesPagina(zinnenVan(B.kaarten, metVerdieping), vragen);
+    lesPagina(zinnenVan(B.kaarten, metVerdieping), klaar);
   }
 
   function alleBlokjes(klaar, lijst = L.blokjes.map((_, i) => i)) {
     let i = 0;
     const volgende = () => { if (i >= lijst.length) return klaar(); blokje(lijst[i++], volgende); };
     volgende();
+  }
+
+  // De vragenronde op het einde: eerst alle basisvragen in de volgorde van de blokjes, dan de foute nog eens
+  // (telt niet meer mee), en in de verdieping daarna de extra vragen. Bij een herhaling: enkel de vragen van
+  // de blokjes met fouten, door elkaar, tot ze juist zijn.
+  function vragenRonde(lijst, klaar) {
+    st.fase = 3 + L.blokjes.length;
+    const telt = (b) => !L.blokjes[b].enkelVerdieping || verdiepingAan(b);
+    const basis = lijst.filter(telt).flatMap((b) => L.blokjes[b].vragen.map((code) => ({ b, code })));
+    const reeks = st.herhaling ? schud(basis) : basis;
+    const herkansen = [];
+    let i = 0;
+    const vragen = () => {
+      if (i >= reeks.length) return herkansingen();
+      const { b, code } = reeks[i++];
+      vraag(code, st.herhaling ? 'herkansing' : 'basis', (juist) => {
+        if (!juist) { herkansen.push(code); if (!st.herhaling) st.foutBlokjes.add(b); }
+        vragen();
+      });
+    };
+    let h = 0;
+    const herkansingen = () => {
+      if (h >= herkansen.length) return extra();
+      const code = herkansen[h++];
+      vraag(code, 'herkansing', (juist) => { if (!juist && st.herhaling) herkansen.push(code); herkansingen(); });
+    };
+    const extra = () => {
+      if (st.herhaling) return klaar();
+      const lijstV = lijst.filter((b) => verdiepingAan(b)).flatMap((b) => L.blokjes[b].extra || []);
+      if (!lijstV.length) return klaar();
+      let k = 0;
+      const stel = () => { if (k >= lijstV.length) return klaar(); vraag(lijstV[k++], 'extra', stel); };
+      lesPagina([L.algemeen.extraIntro], stel);
+    };
+    lesPagina([st.herhaling ? null : L.algemeen.vragenIntro].filter(Boolean), vragen);
   }
 
   // Simulaties van level 2 en verder: de begeleider reageert op wat je doet.
@@ -343,7 +342,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   }
 
   async function afsluiting() {
-    st.fase = 3 + L.blokjes.length;
+    st.fase = 4 + L.blokjes.length;
     geenTerug(); // vanaf de badge kan je niet meer terug
     const sterAantal = st.herhalingen > 0 ? 1 : (st.basisJuist === st.basisTotaal ? 3 : 2);
     const rij = {
@@ -494,12 +493,17 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     lesPagina([L.terugblik], volgende);
   }
 
+  // Na de uitleg: de simulatie, dan de vragenronde. Te weinig juist: de blokjes met fouten nog eens, dan hun vragen.
   function naBlokjes() {
+    simulatie(() => vragenRonde(L.blokjes.map((_, b) => b), naVragen));
+  }
+  function naVragen() {
     if (!st.herhaling && !geslaagd(st.basisJuist, st.basisTotaal)) {
       st.herhaling = true; st.herhalingen = 1;
-      return lesPagina([L.algemeen.herhaling], () => alleBlokjes(() => simulatie(afsluiting), [...st.foutBlokjes].sort()));
+      const fout = [...st.foutBlokjes].sort((a, b) => a - b);
+      return lesPagina([L.algemeen.herhaling], () => alleBlokjes(() => vragenRonde(fout, afsluiting), fout));
     }
-    simulatie(afsluiting);
+    afsluiting();
   }
 
   startScherm();

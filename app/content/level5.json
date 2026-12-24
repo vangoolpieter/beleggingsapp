@@ -273,7 +273,7 @@
       },
       {
        "id": "l5-b3-4",
-       "tekst": "Hoeveel schommeling jij aankan, hangt vooral af van twee dingen: hoe lang je het geld niet nodig hebt, en of je rustig blijft als je waarde daalt. Wat vrienden verdienen of wat de beurs vorig jaar deed, zegt daar niets over.",
+       "tekst": "Beleggers noemen schommeling ook volatiliteit. Hoeveel schommeling jij aankan, hangt vooral af van twee dingen: hoe lang je het geld niet nodig hebt, en of je rustig blijft als je waarde daalt. Wat vrienden verdienen of wat de beurs vorig jaar deed, zegt daar niets over.",
        "verdieping": true
       }
      ]
@@ -399,13 +399,13 @@
    "opties": [
     "Hoe sterk een koers schommelt; meer kans op rendement gaat meestal samen met meer volatiliteit",
     "Hoe snel een koers stijgt; meer volatiliteit betekent altijd meer rendement op termijn",
-    "Hoeveel kosten een fonds heeft; meer volatiliteit betekent meestal minder rendement"
+    "Hoeveel kosten een belegging heeft; meer volatiliteit betekent meestal minder rendement"
    ],
    "juist": 0,
    "uitleg": "Volatiliteit is het woord voor schommeling. Wie meer rendement wil, moet meestal meer volatiliteit aanvaarden, maar meer volatiliteit is geen garantie op meer rendement."
   },
   "V2": {
-   "vraag": "Een fonds steeg vorig jaar 40%. Wat zegt dat over volgend jaar?",
+   "vraag": "Een belegging steeg vorig jaar 40%. Wat zegt dat over volgend jaar?",
    "opties": [
     "Dat het waarschijnlijk opnieuw sterk stijgt",
     "Dat het volgend jaar waarschijnlijk daalt, want na een sterk jaar volgt meestal een terugval",
@@ -425,7 +425,7 @@
    "uitleg": "Wie het geld pas over jaren nodig heeft, heeft tijd om dalingen uit te zitten. Je risicobereidheid kan ook veranderen naarmate je ouder wordt."
   },
   "V4": {
-   "vraag": "Zet deze beleggingsklassen in volgorde van weinig naar veel schommeling, zoals het meestal is.",
+   "vraag": "Zet deze beleggingen in volgorde van weinig naar veel schommeling, zoals het meestal is.",
    "opties": [
     "Spaargeld, aandelen, obligaties, bitcoin",
     "Spaargeld, obligaties, aandelen, bitcoin",
@@ -446,6 +446,10 @@
   }
  },
  "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
   "extraIntro": {
    "id": "alg-extra-1",
    "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."

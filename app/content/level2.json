@@ -657,7 +657,7 @@
   "B2": {
    "vraag": "Wat helpt de rentesneeuwbal het meest?",
    "opties": [
-    "Een fonds kiezen dat vorig jaar het meest steeg",
+    "Een belegging kiezen die vorig jaar het meest steeg",
     "Vroeg beginnen en de opbrengst laten staan",
     "Vaak kopen en verkopen op het juiste moment"
    ],
@@ -716,6 +716,10 @@
   }
  },
  "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
   "extraIntro": {
    "id": "alg-extra-1",
    "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."

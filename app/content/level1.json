@@ -235,7 +235,7 @@
       "vraag": "Wat betekent inflatie?",
       "opties": [
         "Dat de spaarrente gemiddeld stijgt",
-        "Dat aandelen gemiddeld meer waard worden",
+        "Dat de prijs van één product sterk stijgt",
         "Dat de prijzen gemiddeld stijgen"
       ],
       "juist": 2,
@@ -292,7 +292,7 @@
       "uitleg": "Geld dat je binnen korte tijd nodig hebt, beleg je niet. Op lange termijn brachten aandelen meer op, maar op 6 maanden kunnen ze 20% of meer dalen."
     },
     "V3": {
-      "vraag": "Welke stelling over kortlopend sparen sinds 1900 is juist?",
+      "vraag": "Welke stelling over spaargeld sinds 1900 is juist?",
       "opties": [
         "Het bracht wereldwijd meer op dan aandelen, met minder schommeling",
         "Het hield ongeveer gelijke tred met de inflatie, maar bleef ver achter op aandelen",
@@ -306,13 +306,17 @@
       "opties": [
         "Dat de prijzen minder snel stijgen dan vorig jaar",
         "Dat de prijzen gemiddeld dalen",
-        "Dat de spaarrente daalt"
+        "Dat het geld op je rekening minder wordt"
       ],
       "juist": 1,
       "uitleg": "Bij deflatie dalen de prijzen gemiddeld. Stijgen ze gewoon trager dan vorig jaar, dan is er nog altijd inflatie, alleen minder."
     }
   },
   "algemeen": {
+    "vragenIntro": {
+      "id": "alg-vragen-1",
+      "tekst": "Eens kijken of je alles goed onthouden hebt."
+    },
     "extraIntro": {
       "id": "alg-extra-1",
       "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."

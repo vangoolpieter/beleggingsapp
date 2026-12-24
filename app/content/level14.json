@@ -334,7 +334,7 @@
    "vraag": "Al je vrienden kopen iets wat sterk gestegen is. Je voelt dat je iets mist. Hoe heet dat gevoel?",
    "opties": [
     "Spreiding",
-    "Risicobereidheid",
+    "Paniek",
     "FOMO"
    ],
    "juist": 2,
@@ -395,7 +395,7 @@
    "opties": [
     "FOMO: angst om iets te missen",
     "Overmoed: jezelf overschatten",
-    "Verliesangst: verlies zwaar voelen"
+    "Verliesaversie: verlies voelt zwaarder dan winst"
    ],
    "juist": 1,
    "uitleg": "Na een goed jaar denken mensen vaak dat het hun verdienste was. Vaak was het de hele markt die steeg."
@@ -432,6 +432,10 @@
   }
  },
  "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
   "extraIntro": {
    "id": "alg-extra-1",
    "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
