@@ -128,7 +128,10 @@ function lijnen(spec) {
     const t = s('text', { x: W - mr - 2, y: y(v) - 6, 'font-size': 11, 'font-weight': 800, fill: kleurVan(r.kleur), 'text-anchor': 'end' });
     t.textContent = r.eindLabel; svg.append(t); return t;
   });
-  const info = h('div', { class: 'melding grafiek-info verborgen' });
+  // De uitleg bij een markering ligt als een laag over de grafiek: de kaart wordt er niet groter door.
+  const infoTekst = h('div', {});
+  const info = h('div', { class: 'melding grafiek-info laag verborgen', onclick: (e) => { e.stopPropagation(); info.classList.add('verborgen'); } },
+    h('button', { class: 'sluit-info', 'aria-label': 'Sluiten' }, '✕'), infoTekst);
   const markeringen = (spec.markers || []).map((m) => {
     const r = reeksen[m.reeks || 0]; const i = Math.round((m.positie ?? 0) * (r.p.length - 1));
     const g = s('g', { class: 'marker', tabindex: 0, role: 'button', 'aria-label': m.label });
@@ -137,13 +140,13 @@ function lijnen(spec) {
     const mx = x(i, r.p.length);
     const t = s('text', { x: mx, y: Math.min(H - mb - 4, y(r.p[i]) + 20), 'font-size': 10, 'font-weight': 800, fill: 'var(--fout)', 'text-anchor': mx > W - 40 ? 'end' : mx < 40 ? 'start' : 'middle' });
     t.textContent = m.label; g.append(t);
-    const toon = (e) => { e?.stopPropagation(); info.textContent = m.tekst; info.classList.remove('verborgen'); };
+    const toon = (e) => { e?.stopPropagation(); infoTekst.textContent = m.tekst; info.classList.remove('verborgen'); };
     g.addEventListener('click', toon); g.addEventListener('keydown', (e) => { if (e.key === 'Enter') toon(e); });
     svg.append(g); return g;
   });
   const legende = reeksen.some((r) => r.naam) ? h('div', { class: 'legende' }, reeksen.filter((r) => r.naam).map((r) =>
     h('span', {}, h('i', { style: { background: kleurVan(r.kleur) } }), r.naam))) : null;
-  const el = h('div', { class: 'kaart visual' }, kop(spec), legende, svg, info,
+  const el = h('div', { class: 'kaart visual' }, kop(spec), legende, h('div', { class: 'grafiek-vak' }, svg, info),
     spec.markers?.length ? h('p', { class: 'klein', style: { margin: 0 } }, 'Tik op een rood bolletje voor meer uitleg.') : null, voet(spec));
   const teken = () => {
     paden.forEach((pd) => {

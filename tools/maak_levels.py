@@ -124,13 +124,13 @@ C[5] = dict(
                           icoon='📉', waarde='€ 1.000 → € 800', tekst='Wat doe je?')},
              2: {0: {'type': 'lijnen', 'titel': 'Twintig jaar wereldaandelen (start € 1.000)', 'series': [{'bron': 'wereldMaand', 'van': [2006, 1], 'tot': [2025, 12], 'start': 1000}],
                      'xLabels': ['2006', '2015', '2025'], 'duur': 3000, 'markers': [
-                         {'positie': pos(37, n240), 'label': '2008', 'tekst': '2008: in één jaar ongeveer 40% lager. Het duurde jaren voor het oude niveau terug was.'},
-                         {'positie': pos(170, n240), 'label': '2020', 'tekst': '2020, corona: in een paar weken ongeveer een derde lager. Binnen het jaar was het oude niveau terug.'},
-                         {'positie': pos(200, n240), 'label': '2022', 'tekst': '2022: over het hele jaar ongeveer 13% lager.'}], 'voetnoot': BENADERING},
+                         {'positie': pos(37, n240), 'label': '2008', 'tekst': '2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in juni 2007 tot februari 2009: ongeveer de helft lager. Pas in maart 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau.'},
+                         {'positie': pos(170, n240), 'label': '2020', 'tekst': '2020, corona: winkels en fabrieken gingen dicht en niemand wist hoe lang het zou duren. In een paar weken ongeveer een derde lager. Binnen het jaar was het oude niveau terug.'},
+                         {'positie': pos(200, n240), 'label': '2022', 'tekst': '2022, inflatie: de prijzen stegen snel, onder meer door dure energie, en de centrale banken verhoogden daarom snel de rente. Over het hele jaar ongeveer 13% lager. Halfweg 2023, anderhalf jaar na de top van eind 2021, stond de koers terug op het oude niveau.'}], 'voetnoot': BENADERING},
                  3: {'type': 'bereik', 'titel': 'Slechtste en beste rendement per jaar, naargelang je belegd bleef', 'eenheid': '%', 'items': [
                      {'label': '1 jaar', 'min': -39, 'max': 47}, {'label': '5 jaar', 'min': -3, 'max': 28}, {'label': '10 jaar', 'min': -1, 'max': 19}, {'label': '20 jaar', 'min': 6, 'max': 17}],
                      'voetnoot': 'S&P 500 met dividenden, in dollar, 1950–2021. Bron: J.P. Morgan Asset Management, Guide to the Markets. Het verleden is geen garantie.'},
-                 5: vergelijk(('🐂', 'Stierenmarkt', ['de koersen stijgen lang', 'de stier stoot zijn hoorns omhoog'], True), ('🐻', 'Berenmarkt', ['minstens 20% onder de top', 'de beer slaat zijn klauwen omlaag']), 'Een weetje')},
+                 5: vergelijk(('🐂', 'Stierenmarkt', ['minstens 20% boven het dieptepunt', 'de stier stoot zijn hoorns omhoog'], True), ('🐻', 'Berenmarkt', ['minstens 20% onder de top', 'de beer slaat zijn klauwen omlaag']), 'Een weetje')},
              3: {0: staven('Hoeveel schommelt het meestal per jaar?', [{'label': 'spaargeld', 'waarde': 0.5, 'tekst': '± 0%'}, {'label': 'obligaties', 'waarde': 5, 'tekst': '± 5%'},
                                                                         {'label': 'aandelen', 'waarde': 15, 'tekst': '± 15%'}, {'label': 'bitcoin', 'waarde': 60, 'tekst': '± 60%', 'accent': True}],
                          voetnoot='Afgeronde voorbeelden van de normale schommeling per jaar.'),
