@@ -111,6 +111,9 @@ h3 { font-size: 16px; font-weight: 800; }
 /* Voortgang in een level */
 .levelkop-blok { display: flex; flex-direction: column; gap: 6px; flex: none; }
 .levelkop { display: flex; align-items: center; gap: 10px; }
+.terugknop { width: 34px; height: 44px; margin-left: -6px; margin-right: -4px; border-radius: 12px; background: none; border: 0; color: var(--tekst);
+  display: grid; place-items: center; flex: none; cursor: pointer; }
+.terugknop.weg { visibility: hidden; pointer-events: none; }
 .stemknop[aria-pressed="true"] { color: var(--zacht); }
 .sluit { width: 44px; height: 44px; border-radius: 14px; background: var(--card); border: 1px solid var(--rand);
   display: flex; align-items: center; justify-content: center; flex: none; }
