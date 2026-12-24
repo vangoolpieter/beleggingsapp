@@ -6,7 +6,9 @@ const KERN = [
   'js/app.js', 'js/config.js', 'js/data.js', 'js/audio.js', 'js/ui.js', 'js/level.js', 'js/visuals.js', 'js/wiel.js',
   'content/level1.json', 'content/levels.json',
   'img/logo.webp', 'img/icon-192.png', 'img/vrouw-neutraal.webp', 'img/vrouw-praat.webp', 'img/vrouw-denkt.webp',
-  'img/vrouw-blij.webp', 'img/vrouw-bezorgd.webp', 'img/man-neutraal.webp', 'img/welkom.webp',
+  'img/vrouw-blij.webp', 'img/vrouw-bezorgd.webp', 'img/welkom.webp',
+  'img/man-neutraal.webp', 'img/man-praat.webp', 'img/man-praat2.webp', 'img/man-praat3.webp', 'img/man-denkt.webp',
+  'img/man-blij.webp', 'img/man-bezorgd.webp', 'img/man-glimlach.webp',
 ];
 
 self.addEventListener('install', (e) => {

@@ -42,11 +42,22 @@ export function rijkeTekst(tekst) {
   return delen.map((d) => (d.startsWith('**') ? h('strong', {}, d.slice(2, -2)) : d));
 }
 
+const BEELDEN = {
+  vrouw: { neutraal: 'neutraal', praat: 'praat', denkt: 'denkt', blij: 'blij', bezorgd: 'bezorgd' },
+  man: { neutraal: 'neutraal', praat: 'praat', denkt: 'denkt', blij: 'blij', bezorgd: 'bezorgd', glimlach: 'glimlach', praat2: 'praat2', praat3: 'praat3' },
+};
+// Beelden die elkaar afwisselen terwijl de begeleider praat (de mond beweegt mee).
+const PRAATBEELDEN = { vrouw: ['praat', 'neutraal'], man: ['praat', 'praat2', 'praat3', 'neutraal'] };
+
+const wieVan = (profiel) => (profiel?.begeleider === 'man' ? 'man' : 'vrouw');
 export function avatarSrc(profiel, stemming = 'neutraal') {
-  const wie = profiel?.begeleider === 'man' ? 'man' : 'vrouw';
-  if (wie === 'man') return 'img/man-neutraal.webp';
-  const toegelaten = ['neutraal', 'praat', 'denkt', 'blij', 'bezorgd'];
-  return `img/vrouw-${toegelaten.includes(stemming) ? stemming : 'neutraal'}.webp`;
+  const wie = wieVan(profiel);
+  return `img/${wie}-${BEELDEN[wie][stemming] || 'neutraal'}.webp`;
+}
+// Alle beelden van de begeleider alvast laden, zodat er niets knippert.
+export function laadBeeldenVoor(profiel) {
+  const wie = wieVan(profiel);
+  for (const s of Object.keys(BEELDEN[wie])) { const i = new Image(); i.src = avatarSrc(profiel, s); }
 }
 
 // De begeleider met tekstballon en een knop om opnieuw te beluisteren.
@@ -57,11 +68,21 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
   const knop = h('button', { class: 'spreekknop', 'aria-label': 'Opnieuw beluisteren', onclick: () => spreek() },
     svgVan('<path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>', 18));
   const status = h('span', { class: 'klein' }, naam);
+  let mond;
   const spreek = () => {
     if (!audioIds.length) return;
     speler.speel(audioIds, {
-      start: () => { golf.classList.add('speelt'); status.textContent = `${naam} praat`; if (stemming === 'neutraal') img.src = avatarSrc(profiel, 'praat'); },
-      einde: () => { golf.classList.remove('speelt'); status.textContent = naam; img.src = avatarSrc(profiel, stemming); },
+      start: () => {
+        golf.classList.add('speelt'); status.textContent = `${naam} praat`;
+        if (stemming !== 'neutraal') return; // bij blij, bezorgd of denkend blijft de uitdrukking staan
+        const beelden = PRAATBEELDEN[wieVan(profiel)];
+        let vorige = '';
+        mond = setInterval(() => {
+          let b; do { b = beelden[Math.floor(Math.random() * beelden.length)]; } while (b === vorige && beelden.length > 1);
+          vorige = b; img.src = avatarSrc(profiel, b);
+        }, 170);
+      },
+      einde: () => { clearInterval(mond); golf.classList.remove('speelt'); status.textContent = naam; img.src = avatarSrc(profiel, stemming); },
     });
   };
   const blok = h('div', { class: 'begeleider' }, img,

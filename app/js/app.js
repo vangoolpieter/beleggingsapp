@@ -1,5 +1,5 @@
 // Kraak de kluis – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
-import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc } from './ui.js';
+import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor } from './ui.js';
 import { speler } from './audio.js';
 import { maakWiel, lampjes } from './wiel.js';
 import { speelLevel } from './level.js';
@@ -22,6 +22,7 @@ async function laadAlles() {
   st.profiel = await data.laadProfiel(st.gebruiker.id);
   zetThema(st.profiel.thema);
   speler.stem = st.profiel.begeleider === 'man' ? 'man' : 'vrouw';
+  laadBeeldenVoor(st.profiel);
   [st.voortgang, st.code] = await Promise.all([data.laadVoortgang(st.gebruiker.id), data.laadCode(st.gebruiker.id)]);
   const lijst = (await fetch('content/levels.json').then((r) => r.json())).levels;
   st.levels = lijst.map((l) => ({ ...l, ...(st.voortgang.find((v) => v.level === l.level) || {}) }));
