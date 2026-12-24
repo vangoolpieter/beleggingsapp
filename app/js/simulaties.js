@@ -23,16 +23,28 @@ const vak = (label, waardeEl) => h('div', { class: 'vakje' }, h('span', {}, labe
 
 // Een eenvoudige lijngrafiek die opnieuw getekend kan worden.
 function miniGrafiek({ hoogte = 120 } = {}) {
-  const W = 300, H = hoogte;
-  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', 'aria-hidden': 'true' });
-  svg.teken = (reeksen, { vanNul = true, max } = {}) => {
+  const W = 300;
+  const svg = s('svg', { viewBox: `0 0 ${W} ${hoogte}`, class: 'grafiek', 'aria-hidden': 'true' });
+  // totaal: vaste breedte (de lijn groeit van links naar rechts); jaren: [{ i, tekst }] onder de as, zichtbaar zodra de lijn er is
+  svg.teken = (reeksen, { vanNul = true, max, totaal, jaren, nu } = {}) => {
     svg.replaceChildren();
+    const H = hoogte + (jaren ? 14 : 0); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const alle = reeksen.flatMap((r) => r.p);
     const lo = vanNul ? 0 : Math.min(...alle), hi = max || Math.max(...alle) * 1.05 || 1;
-    const n = Math.max(...reeksen.map((r) => r.p.length));
+    const n = totaal || Math.max(...reeksen.map((r) => r.p.length));
     const x = (i) => 4 + (i / Math.max(1, n - 1)) * (W - 8);
-    const y = (v) => 6 + (1 - (v - lo) / (hi - lo || 1)) * (H - 12);
-    svg.append(s('line', { x1: 4, x2: W - 4, y1: H - 6, y2: H - 6, stroke: 'var(--rand)' }));
+    const y = (v) => 6 + (1 - (v - lo) / (hi - lo || 1)) * (hoogte - 12);
+    svg.append(s('line', { x1: 4, x2: W - 4, y1: hoogte - 6, y2: hoogte - 6, stroke: 'var(--rand)' }));
+    const tot = Math.max(...reeksen.map((r) => r.p.length)) - 1;
+    for (const j of jaren || []) {
+      if (j.i > tot || (nu && Math.abs(x(j.i) - x(tot)) < 26)) continue; // niet over het meelopende jaartal
+      svg.append(s('line', { x1: x(j.i), x2: x(j.i), y1: hoogte - 6, y2: hoogte - 2, stroke: 'var(--zachter)' }));
+      const t = s('text', { x: Math.min(W - 14, Math.max(14, x(j.i))), y: H - 2, 'font-size': 10, fill: 'var(--zacht)', 'text-anchor': 'middle' }); t.textContent = j.tekst; svg.append(t);
+    }
+    if (nu && tot >= 0) { // het huidige jaar loopt mee onder de lijn
+      const t = s('text', { x: Math.min(W - 14, Math.max(14, x(tot))), y: H - 2, 'font-size': 11, 'font-weight': 800, fill: 'var(--tekst)', 'text-anchor': 'middle' });
+      t.textContent = nu; svg.append(t);
+    }
     for (const r of reeksen) {
       if (!r.p.length) continue;
       svg.append(s('path', { d: r.p.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' '), fill: 'none',
@@ -176,48 +188,67 @@ function blijven(sim, ctx) {
   const van = mi(2006, 1), tot = mi(2025, 12);
   const pauzes = [mi(2009, 2), mi(2020, 3), mi(2022, 9)];
   const graf = miniGrafiek({ hoogte: 130 });
-  const jij = h('b', {}); const altijd = h('b', {}); const jaar = h('div', { class: 'klein', style: { textAlign: 'center' } });
+  const jaarVan = (i) => J0 + Math.floor((i + M0 - 1) / 12);
+  const jaren = [2006, 2010, 2014, 2018, 2022].map((jr) => ({ i: mi(jr, 1) - van, tekst: String(jr) }));
+  const jij = h('b', {}); const verschil = h('div', { class: 'klein', style: { fontWeight: 700 } });
+  const daling = h('div', { class: 'melding verborgen', style: { textAlign: 'center' } });
   const keuzes = h('div', { class: 'keuzeknoppen' });
   let st, timer;
   const startBedrag = 1000;
   const start = () => {
     clearInterval(timer);
     st = { i: van, belegd: true, cash: 0, stuks: startBedrag / W[van], terugOp: null, pi: 0, mijn: [], ref: [] };
-    keuzes.replaceChildren(); speel();
+    keuzes.replaceChildren(); daling.classList.add('verborgen'); speel();
   };
   const waardeNu = () => (st.belegd ? st.stuks * W[st.i] : st.cash);
+  // Jouw waarde, met winst of verlies tegenover je startbedrag
+  const toonJij = () => {
+    const v = waardeNu(), d = v - startBedrag;
+    jij.textContent = e0(v);
+    verschil.textContent = `${d >= 0 ? '+' : '−'}${e0(Math.abs(d))} tegenover je start${st.belegd ? '' : ' · nu in cash'}`;
+    verschil.style.color = d >= 0 ? 'var(--juist)' : 'var(--fout)';
+  };
   const speel = () => {
     clearInterval(timer);
     timer = setInterval(() => {
       if (!graf.isConnected) { clearInterval(timer); return; }
       if (st.terugOp !== null && st.i >= st.terugOp) { st.stuks = st.cash / W[st.i]; st.cash = 0; st.belegd = true; st.terugOp = null; }
       st.mijn.push(waardeNu()); st.ref.push(startBedrag / W[van] * W[st.i]);
-      jij.textContent = e0(waardeNu()); altijd.textContent = e0(st.ref[st.ref.length - 1]);
-      jaar.textContent = `${J0 + Math.floor((st.i + M0 - 1) / 12)}`;
-      graf.teken([{ p: st.ref, kleur: 'var(--zachter)', dik: 2 }, { p: st.mijn, stip: true }], { max: 1000 / W[van] * Math.max(...W.slice(van, tot + 1)) * 1.05 });
+      toonJij();
+      graf.teken([{ p: st.ref, kleur: 'var(--zachter)', dik: 2 }, { p: st.mijn, stip: true }],
+        { max: 1000 / W[van] * Math.max(...W.slice(van, tot + 1)) * 1.05, totaal: tot - van + 1, jaren, nu: String(jaarVan(st.i)) });
       if (st.i === pauzes[st.pi] && st.belegd && st.terugOp === null) { clearInterval(timer); st.pi++; return pauze(); }
       if (st.i === pauzes[st.pi]) st.pi++;
       if (++st.i > tot) { clearInterval(timer); return einde(); }
     }, 45);
   };
   const pauze = () => {
-    ctx.zeg('pauze');
+    // Het gevoel (de daling sinds de top) naast de werkelijkheid (tegenover je start)
+    const top = Math.max(...W.slice(van, st.i + 1));
+    daling.textContent = `De beurs sinds haar top: −${Math.round((1 - W[st.i] / top) * 100)}%`;
+    daling.className = 'melding tekort'; daling.style.textAlign = 'center';
+    ctx.zeg('pauze', true);
+    const verder = () => { daling.classList.add('verborgen'); keuzes.replaceChildren(); st.i++; speel(); };
     keuzes.replaceChildren(
-      h('button', { class: 'knop klein-knop', onclick: () => { ctx.zeg('blijft', true); keuzes.replaceChildren(); st.i++; speel(); } }, 'Blijven'),
+      h('button', { class: 'knop klein-knop', onclick: () => { ctx.zeg('blijft', true); verder(); } }, 'Blijven'),
       h('button', { class: 'knop tweede klein-knop', onclick: () => {
-        st.cash = waardeNu(); st.belegd = false; st.stuks = 0; ctx.zeg('verkoopt', true);
+        st.cash = waardeNu(); st.belegd = false; st.stuks = 0; ctx.zeg('verkoopt', true); toonJij();
         keuzes.replaceChildren(h('span', { class: 'klein' }, 'Wanneer stap je terug in?'),
           ...[['Na 3 maanden', 3], ['Na 1 jaar', 12], ['Na 2 jaar', 24]].map(([t, n]) => h('button', { class: 'knop tweede klein-knop', onclick: () => {
-            st.terugOp = Math.min(tot, st.i + n); keuzes.replaceChildren(); st.i++; speel(); } }, t)));
+            st.terugOp = Math.min(tot, st.i + n); verder(); } }, t)));
       } }, 'Verkopen'));
   };
+  // Pas op het einde: wie altijd bleef, en het verschil
   const einde = () => {
-    keuzes.replaceChildren(h('div', { class: 'melding', style: { background: 'var(--spoor)', width: '100%' } }, `Jij: ${e0(st.mijn.at(-1))} · altijd gebleven: ${e0(st.ref.at(-1))}`),
+    const mijn = st.mijn.at(-1), ref = st.ref.at(-1), d = mijn - ref;
+    keuzes.replaceChildren(h('div', { class: 'rij', style: { width: '100%' } }, vak('Jij', h('b', {}, e0(mijn))), vak('Altijd gebleven', h('b', {}, e0(ref)))),
+      h('div', { class: `melding ${Math.abs(d) < 5 ? 'goed' : d < 0 ? 'tekort' : 'goed'}`, style: { width: '100%', textAlign: 'center' } },
+        Math.abs(d) < 5 ? 'Je bleef altijd belegd: evenveel als de grijze lijn.' : d < 0 ? `Door te verkopen had je ${e0(-d)} minder.` : `Deze keer had je ${e0(d)} meer. Dat was geluk: op voorhand wist niemand het.`),
       h('button', { class: 'linkknop', onclick: start }, '↻ Speel opnieuw'));
     ctx.zeg('einde', true);
   };
   const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Wereldaandelen 2006–2025 in euro (benadering) · start € 1.000'),
-    jaar, graf, h('div', { class: 'rij' }, vak('Jij', jij), vak('Altijd gebleven', altijd)), keuzes,
+    graf, h('div', { class: 'vakje', style: { textAlign: 'center' } }, h('span', { class: 'klein' }, 'Jij'), jij, verschil), daling, keuzes,
     h('p', { class: 'klein', style: { margin: 0 } }, 'Grijze lijn: wie altijd bleef. Het verleden is geen belofte voor de toekomst.'));
   setTimeout(start, 300);
   return el;
