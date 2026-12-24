@@ -1,6 +1,7 @@
 // De simulaties en interactieve beelden van level 2 tot 16.
 // Elke simulatie krijgt ctx: { zeg(sleutel) } om de begeleider te laten reageren (één keer per sleutel,
 // tenzij opnieuw: true), en { verdieping } voor extra lijnen in de verdieping.
+import { LANDEN as KAART, PUNTEN as KAART_PUNTEN, KAART_W, KAART_H } from './wereldkaart.js';
 import { h, euro } from './ui.js';
 import { KOERSEN } from './koersen.js';
 import { getal } from './bouwstenen.js';
@@ -314,11 +315,19 @@ function spreiding(sim, ctx) {
 }
 
 // ---------- Level 7: de wereldkaart van de beleggingen ----------
-const LANDEN = {
-  'Wereldaandelen': [['VS', 63], ['Japan', 6], ['VK', 3], ['Canada', 3], ['Taiwan', 3], ['China', 3], ['Frankrijk', 2], ['India', 2], ['Duitsland', 2], ['Zwitserland', 2], ['Australië', 2], ['Rest van de wereld', 8.8], ['België', 0.2]],
-  'Wereldobligaties': [['VS', 40], ['Japan', 10], ['China', 9], ['Frankrijk', 6], ['Duitsland', 5], ['VK', 4], ['Italië', 4], ['Canada', 3], ['Spanje', 2], ['België', 1], ['Rest van de wereld', 16]],
-  'Nasdaq-100': [['VS', 97], ['Nederland', 1.5], ['VK', 1.5]],
-  'Goud': [], 'Bitcoin': [],
+const ONTWIKKELD = ['Australia', 'Austria', 'Belgium', 'Canada', 'Denmark', 'Finland', 'France', 'Germany', 'Hong Kong', 'Ireland', 'Israel', 'Italy', 'Japan',
+  'Netherlands', 'New Zealand', 'Norway', 'Portugal', 'Singapore', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom', 'United States of America'];
+const GROEILANDEN = ['Brazil', 'Chile', 'China', 'Colombia', 'Czechia', 'Egypt', 'Greece', 'Hungary', 'India', 'Indonesia', 'South Korea', 'Kuwait', 'Malaysia',
+  'Mexico', 'Peru', 'Philippines', 'Poland', 'Qatar', 'Saudi Arabia', 'South Africa', 'Taiwan', 'Thailand', 'Turkey', 'United Arab Emirates'];
+const KAARTNAAM = { VS: 'United States of America', VK: 'United Kingdom', Frankrijk: 'France', Duitsland: 'Germany', Zwitserland: 'Switzerland', Australië: 'Australia',
+  België: 'Belgium', Italië: 'Italy', Spanje: 'Spain', Nederland: 'Netherlands' };
+const GEWICHTEN = {
+  'Wereldaandelen': { landen: [['VS', 63], ['Japan', 6], ['VK', 3], ['Canada', 3], ['Taiwan', 3], ['China', 3], ['Frankrijk', 2], ['India', 2], ['Duitsland', 2], ['Zwitserland', 2], ['Australië', 2], ['België', 0.2]],
+    rest: [...ONTWIKKELD, ...GROEILANDEN], restTekst: 'en 35 andere landen samen ± 9%' },
+  'Wereldobligaties': { landen: [['VS', 40], ['Japan', 10], ['China', 9], ['Frankrijk', 6], ['Duitsland', 5], ['VK', 4], ['Italië', 4], ['Canada', 3], ['Spanje', 2], ['België', 1]],
+    rest: [...ONTWIKKELD, ...GROEILANDEN], restTekst: 'en veel andere landen samen ± 16%' },
+  'Nasdaq-100': { landen: [['VS', 97], ['Nederland', 1.5], ['VK', 1.5]] },
+  'Goud': { landen: [] }, 'Bitcoin': { landen: [] },
 };
 const OPDRACHTEN = [
   ['Welk land weegt het zwaarst in de wereldaandelen-ETF?', ['VS', 'Japan', 'China'], 0],
@@ -328,13 +337,23 @@ const OPDRACHTEN = [
   ['Welke belegging kleurt bijna alleen de VS?', ['Wereldaandelen', 'Nasdaq-100', 'Wereldobligaties'], 1],
 ];
 function wereldkaart(sim, ctx) {
-  const landen = h('div', { class: 'landen' });
-  const tabs = Object.keys(LANDEN).map((naam) => h('button', { class: 'chip', onclick: (e) => kies(naam, e.currentTarget) }, naam));
+  // Een echte wereldkaart: hoe donkerder een land, hoe zwaarder het weegt in de gekozen belegging.
+  const svg = s('svg', { viewBox: `0 0 ${KAART_W} ${KAART_H}`, class: 'grafiek kaart-wereld', role: 'img', 'aria-label': 'Wereldkaart' });
+  const vakken = {};
+  for (const [naam, d] of Object.entries(KAART)) { const p = s('path', { d, fill: 'var(--paneel-rand)', stroke: 'var(--card)', 'stroke-width': 0.4, style: 'transition: fill .35s, fill-opacity .35s' }); vakken[naam] = p; svg.append(p); }
+  for (const [naam, [x, y]] of Object.entries(KAART_PUNTEN)) if (!vakken[naam]) { const c = s('circle', { cx: x, cy: y, r: 2.2, fill: 'var(--paneel-rand)', stroke: 'var(--card)', 'stroke-width': 0.6 }); vakken[naam] = c; svg.append(c); }
+  const lijst = h('div', { class: 'klein kaart-gewichten' });
+  const tabs = Object.keys(GEWICHTEN).map((naam) => h('button', { class: 'chip', onclick: (e) => kies(naam, e.currentTarget) }, naam));
   const kies = (naam, knop) => {
     tabs.forEach((t) => t.classList.toggle('gekozen', t === knop));
-    const lijst = LANDEN[naam];
-    landen.replaceChildren(...(lijst.length ? lijst.map(([l, g]) => h('span', { class: 'land', style: { '--sterkte': Math.min(1, 0.12 + g / 25) } }, l, h('small', {}, `${getal(g, g < 1 ? 1 : 0)}%`)))
-      : [h('div', { class: 'melding', style: { background: 'var(--spoor)', width: '100%' } }, `${naam} kleurt geen enkel land: het volgt een prijs, geen bedrijven.`)]));
+    const gew = GEWICHTEN[naam];
+    Object.values(vakken).forEach((p) => { p.setAttribute('fill', 'var(--paneel-rand)'); p.setAttribute('fill-opacity', 1); });
+    if (!gew.landen.length) { lijst.replaceChildren(h('div', { class: 'melding', style: { background: 'var(--spoor)' } }, `${naam} kleurt geen enkel land: het volgt een prijs, geen bedrijven.`)); return; }
+    const genoemd = new Set(gew.landen.map(([l]) => l));
+    (gew.rest || []).filter((l) => !genoemd.has(l)).forEach((l) => { const p = vakken[l]; if (p) { p.setAttribute('fill', 'var(--accent)'); p.setAttribute('fill-opacity', 0.22); } });
+    gew.landen.forEach(([l, g]) => { const p = vakken[KAARTNAAM[l] || l]; if (p) { p.setAttribute('fill', 'var(--accent)'); p.setAttribute('fill-opacity', Math.min(1, 0.3 + Math.sqrt(g / 63) * 0.7)); } });
+    lijst.replaceChildren(...gew.landen.slice(0, 6).map(([l, g]) => h('span', { class: 'land-gewicht' }, `${l} ${getal(g, g < 1 ? 1 : 0)}%`)),
+      gew.restTekst ? h('span', { class: 'land-gewicht zacht' }, gew.restTekst) : null);
   };
   const opdracht = h('div', { class: 'verhaal' }); let k = 0;
   const volgende = () => {
@@ -345,8 +364,8 @@ function wereldkaart(sim, ctx) {
       if (i === juist) { k++; volgende(); } else fb.textContent = 'Nog niet: tik een belegging aan en kijk welke landen kleuren.';
     } }, o))), fb);
   };
-  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'chips' }, tabs), landen, opdracht,
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Gewichten afgerond, ter illustratie. Hoe donkerder, hoe zwaarder het land weegt.'));
+  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'chips' }, tabs), svg, lijst, opdracht,
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Gewichten afgerond. Hoe donkerder, hoe zwaarder het land weegt.'));
   kies('Wereldaandelen', tabs[0]); volgende();
   return el;
 }

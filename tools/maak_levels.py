@@ -161,9 +161,9 @@ C[7] = dict(
                          {'naam': '24 groeilanden: enkel in IMIE', 'kleur': 'navy', 'landen': GROEILANDEN}],
                      'feiten': [{'titel': 'MSCI World (IWDA)', 'tekst': '23 landen · ± 1.300 bedrijven'},
                                 {'titel': 'MSCI ACWI IMI (IMIE)', 'tekst': '47 landen · ± 8.000 bedrijven, ook kleinere'}]}},
-             2: {0: staven('Waar gaat € 100 in de wereldaandelen-ETF naartoe?', [{'label': 'VS', 'waarde': 63, 'accent': True}, {'label': 'Japan', 'waarde': 6}, {'label': 'Taiwan', 'waarde': 3},
-                                                                                {'label': 'VK', 'waarde': 3}, {'label': 'Canada', 'waarde': 3}, {'label': 'rest', 'waarde': 22}],
-                           eenheid='€', voetnoot='Afgerond.'),
+             2: {0: staven('Waar gaat € 100 in de wereldaandelen-ETF naartoe?', [{'label': 'VS', 'waarde': 63, 'accent': True}, {'label': 'Europa', 'waarde': 15},
+                                                                                {'label': 'Japan', 'waarde': 6}, {'label': 'Canada', 'waarde': 3}, {'label': 'Taiwan', 'waarde': 3}, {'label': 'rest', 'waarde': 10}],
+                           eenheid='€', voetnoot='Afgerond. Europa: de landen van de Europese Unie, samen met het Verenigd Koninkrijk, Zwitserland en Noorwegen.'),
                  3: {'type': 'lijnen', 'titel': 'De Japanse beurs, 1989–2024', 'duur': 3500, 'vanNul': True, 'series': [
                          {'naam': 'Japanse beurs', 'punten': NIKKEI},
                          {'naam': 'de top van 1989', 'punten': [NIKKEI[0]] * len(NIKKEI), 'kleur': 'grijs', 'stippel': True, 'dik': 1.4}],

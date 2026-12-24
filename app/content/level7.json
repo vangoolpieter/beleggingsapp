@@ -148,33 +148,33 @@
         "accent": true
        },
        {
+        "label": "Europa",
+        "waarde": 15
+       },
+       {
         "label": "Japan",
         "waarde": 6
-       },
-       {
-        "label": "Taiwan",
-        "waarde": 3
-       },
-       {
-        "label": "VK",
-        "waarde": 3
        },
        {
         "label": "Canada",
         "waarde": 3
        },
        {
+        "label": "Taiwan",
+        "waarde": 3
+       },
+       {
         "label": "rest",
-        "waarde": 22
+        "waarde": 10
        }
       ],
       "eenheid": "€",
-      "voetnoot": "Afgerond."
+      "voetnoot": "Afgerond. Europa: de landen van de Europese Unie, samen met het Verenigd Koninkrijk, Zwitserland en Noorwegen."
      },
      "coach": [
       {
        "id": "l7-b2-1",
-       "tekst": "Stel dat je 100 euro in deze wereldaandelen-ETF steekt. Waar gaat dat geld naartoe? Ongeveer 63 euro gaat naar Amerikaanse bedrijven. Japan krijgt ongeveer 6 euro. Alle andere landen delen de rest."
+       "tekst": "Stel dat je 100 euro in deze wereldaandelen-ETF steekt. Waar gaat dat geld naartoe? Ongeveer 63 euro gaat naar Amerikaanse bedrijven. Europa krijgt samen ongeveer 15 euro: de landen van de Europese Unie hangen economisch sterk samen, en ook het Verenigd Koninkrijk en Zwitserland horen erbij. Japan krijgt ongeveer 6 euro. Alle andere landen delen de rest."
       },
       {
        "id": "l7-b2-2",

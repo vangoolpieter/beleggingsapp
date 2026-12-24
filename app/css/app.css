@@ -381,3 +381,7 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 .kaart-wereld { width: 100%; height: auto; }
 svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .kaart-feiten .vakje b { font-size: 14px; line-height: 1.2; }
+.kaart-gewichten { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; }
+.land-gewicht { font-weight: 800; }
+.land-gewicht.zacht { font-weight: 600; color: var(--zacht); }
+.sim .chips .chip { padding: 5px 11px; font-size: 13px; }
