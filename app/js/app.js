@@ -3,6 +3,7 @@ import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, 
 import { speler } from './audio.js';
 import { maakWiel } from './wiel.js';
 import { speelLevel } from './level.js';
+import { speelEindtest } from './eindtest.js';
 import * as data from './data.js';
 import { VERSIE } from './config.js';
 
@@ -153,14 +154,16 @@ function volgendLevel() {
 function leerpad() {
   const nu = volgendLevel();
   const p = st.profiel;
-  const tekst = !nu ? 'Alle levels zijn afgewerkt. De eindtest komt eraan.'
+  const etV = st.voortgang.find((x) => x.level === 17);
+  const tekst = !nu ? (etV?.afgewerkt ? 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel van de kluis.')
     : nu.beschikbaar ? (st.voortgang.length ? `Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : 'Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.')
       : `Level ${nu.level} is nog in de maak. Je hoort het als het klaar is.`;
   const coach = h('div', { class: 'paneel', style: { display: 'flex', gap: '12px', alignItems: 'flex-end' } },
     h('img', { class: 'avatar', src: avatarSrc(p), alt: p.begeleider_naam || '' }),
     h('div', { style: { flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' } },
       h('div', { class: 'ballon' }, tekst),
-      nu?.beschikbaar ? h('button', { class: 'knop klein-knop', style: { alignSelf: 'flex-start' }, onclick: () => openLevel(nu.level) }, `Start level ${nu.level} · 10 à 20 min`) : null));
+      nu?.beschikbaar ? h('button', { class: 'knop klein-knop', style: { alignSelf: 'flex-start' }, onclick: () => openLevel(nu.level) }, `Start level ${nu.level} · 10 à 20 min`)
+        : !nu && !etV?.afgewerkt ? h('button', { class: 'knop klein-knop', style: { alignSelf: 'flex-start' }, onclick: () => openEindtest() }, 'Start de eindtest') : null));
   const aantal = gekraakt();
   const kluisKaart = h('button', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left', width: '100%' }, onclick: kluis },
     h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%' } }, h('b', {}, 'Jouw kluis'), h('span', { class: 'klein' }, `${aantal} van 16 getallen gekraakt`)),
@@ -177,8 +180,15 @@ function leerpad() {
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, l.titel), h('span', { class: 'sub' }, sub)),
       l.afgewerkt ? h('span', { class: 'rechts' }, sterren(l.sterren || 0)) : null);
   });
+  // De eindtest: open als alle 16 levels afgewerkt zijn (de beheerder kan hem altijd testen).
+  const et = eindtestStand();
+  const eindtestRij = h('button', { class: `levelrij${et.open && !et.geslaagd ? ' nu' : ''}${!et.open ? ' dicht' : ''}`, disabled: !et.open || undefined, onclick: openEindtest },
+    h('span', { class: 'nr' }, et.open ? '🔑' : svg('slot', 16)),
+    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Eindtest: de sleutel van de kluis'),
+      h('span', { class: 'sub' }, et.geslaagd ? `Geslaagd · beste score ${et.beste} van 20` : et.pogingen ? `${et.pogingen} ${et.pogingen === 1 ? 'poging' : 'pogingen'} · beste score ${et.beste} van 20`
+        : et.open ? (et.alleLevels ? 'Klaar om te starten' : 'Open om te testen · zonder stem') : 'Na level 16')));
   toon(h('main', { class: 'scherm met-nav' }, kop(totaalSterren()), coach, kluisKaart, h('h3', {}, 'Leerpad'),
-    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen)), navBalk('leerpad', ga));
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij)), navBalk('leerpad', ga));
 }
 
 async function openLevel(nr) {
@@ -188,9 +198,28 @@ async function openLevel(nr) {
       inhoud, profiel: st.profiel, gebruiker: st.gebruiker, levels: st.levels,
       naarHuis: async () => { await herlaad(); leerpad(); },
       naarLevel: async (n) => { await herlaad(); openLevel(n); },
+      naarEindtest: async () => { await herlaad(); openEindtest(); },
     });
   } catch {
     toast('Dit level kon niet geladen worden.');
+  }
+}
+
+function eindtestStand() {
+  const v = st.voortgang.find((x) => x.level === 17);
+  const alleLevels = st.levels.filter((l) => l.level <= 16).every((l) => l.afgewerkt);
+  return { alleLevels, open: alleLevels || st.profiel?.rol === 'beheerder', geslaagd: !!v?.afgewerkt, beste: v?.basis_juist || 0, pogingen: v?.herhalingen || 0 };
+}
+
+async function openEindtest() {
+  try {
+    await speelEindtest({
+      profiel: st.profiel, gebruiker: st.gebruiker, levels: st.levels,
+      naarHuis: async () => { await herlaad(); leerpad(); },
+      naarLevel: async (n) => { await herlaad(); openLevel(n); },
+    });
+  } catch {
+    toast('De eindtest kon niet geladen worden.');
   }
 }
 
@@ -210,8 +239,13 @@ function kluis() {
     h('div', { class: 'kaart', style: { background: 'var(--vlak)', border: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '20px' } },
       wiel, h('b', { style: { color: 'var(--op-vlak)' } }, aantal >= 16 ? 'Alle schijven staan goed!' : `Nog ${16 - aantal} schijven tot de sleutel`)),
     h('h3', {}, 'Jouw code'), h('div', { class: 'code-raster' }, vakjes),
-    h('div', { class: 'kaart', style: { display: 'flex', gap: '12px', alignItems: 'center' } }, svg('slot', 22),
-      h('div', {}, h('b', {}, 'Eindtest: de sleutel'), h('div', { class: 'klein' }, 'Gaat open als alle 16 schijven goed staan')))), navBalk('kluis', ga));
+    (() => {
+      const et = eindtestStand();
+      return h('button', { class: 'kaart', disabled: !et.open || undefined, onclick: openEindtest, style: { display: 'flex', gap: '12px', alignItems: 'center', textAlign: 'left', width: '100%' } },
+        et.open ? h('span', { style: { fontSize: '24px' } }, '🔑') : svg('slot', 22),
+        h('div', {}, h('b', {}, et.geslaagd ? 'De kluis is open' : 'Eindtest: de sleutel'),
+          h('div', { class: 'klein' }, et.geslaagd ? `Geslaagd met ${et.beste} van 20` : et.open ? 'Tik om de eindtest te starten' : 'Gaat open als alle 16 schijven goed staan')));
+    })()), navBalk('kluis', ga));
 }
 
 function spelletjes() {

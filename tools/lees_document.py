@@ -136,3 +136,34 @@ def lees_kraken(md):
         na = re.sub(r'^[.\s]+', '', na).strip()
         uit[n] = {'voorGetal': _ontmd(voor).strip(), 'naGetal': _ontmd(na), 'titel': _ontmd(m.group(3)), 'naKlik': _ontmd(m.group(4))}
     return uit
+
+def lees_eindtoets(md):
+    """Leest de vragenpool van de eindtoets: per thema de basis- en verdiepingsvragen."""
+    start = md.index('\n## Eindtoets: vragenpool')
+    eind = md.index('\n## ', start + 5)
+    themas = []
+    for titel, inhoud in _blokken(md[start:eind], '### '):
+        m = re.match(r'Thema (\d+):\s*(.+)', titel)
+        if not m: continue
+        T = {'nr': int(m.group(1)), 'naam': m.group(2).strip(), 'basis': [], 'verdieping': []}
+        deel = None
+        for stuk in re.split(r'\n(?=\*\*(?:Basis|Verdieping)\*\*\s*\n)', inhoud):
+            kop = stuk.strip().split('\n')[0].strip()
+            if kop == '**Basis**': deel = 'basis'
+            elif kop == '**Verdieping**': deel = 'verdieping'
+            else: continue
+            for s in re.split(r'\n(?=\*\*[BV]\d+\.\*\*)', stuk):
+                vm = re.match(r'\*\*([BV]\d+)\.\*\*\s*(.+?)\n', s.strip() + '\n')
+                if not vm: continue
+                opties, juist = [], None
+                for regel in s.split('\n'):
+                    if regel.startswith('- '):
+                        t = regel[2:].strip()
+                        if t.startswith('**') and t.endswith('**'): juist = len(opties); t = t[2:-2]
+                        opties.append(_ontmd(t))
+                um = re.search(r'\nUitleg:\s*(.+)', s)
+                uitleg = _ontmd(um.group(1)) if um else ''
+                T[deel].append({'code': f"T{T['nr']}-{vm.group(1)}", 'vraag': _ontmd(vm.group(2)), 'opties': opties, 'juist': juist,
+                                'uitleg': uitleg[:1].upper() + uitleg[1:]})
+        themas.append(T)
+    return themas

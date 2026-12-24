@@ -15,7 +15,7 @@ const geslaagd = (juist, totaal) => totaal === 0 || juist / totaal >= 0.8 || (to
 const leesTijd = (tekst) => Math.max(2500, (String(tekst).split(/\s+/).length / 2.6) * 1000);
 
 // Het vak voor het beeld krimpt mee als het scherm te klein is, zodat je niet hoeft te scrollen.
-function pasIn(slot) {
+export function pasIn(slot) {
   const binnen = slot.firstElementChild;
   if (!binnen) return;
   const meet = () => {
@@ -30,7 +30,7 @@ function pasIn(slot) {
   meet();
 }
 
-export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis, naarLevel }) {
+export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis, naarLevel, naarEindtest }) {
   const L = inhoud;
   const st = {
     fase: 0, opwarmer: null,
@@ -347,8 +347,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '18px', paddingTop: '8px' } },
       h('h1', { class: 'feest', style: { textAlign: 'center', fontSize: '24px' } }, K.titel),
       maakWiel({ start: getal, aan: aantal, alleenTonen: true })));
-    if (L.level >= 16) { // na het laatste getal: de eindtest (die komt nog)
-      P.zetKnoppen(h('button', { class: 'knop', disabled: true }, 'De eindtest komt binnenkort'), h('button', { class: 'knop tweede', onclick: naarHuis }, 'Later'));
+    if (L.level >= 16) { // na het laatste getal: de eindtest
+      P.zetKnoppen(naarEindtest ? knop('Naar de eindtest', naarEindtest) : h('button', { class: 'knop', disabled: true }, 'De eindtest komt binnenkort'),
+        h('button', { class: 'knop tweede', onclick: naarHuis }, 'Later'));
     } else {
       P.zetKnoppen(volgende?.beschikbaar ? knop('Volgend level', () => naarLevel(volgende.level))
         : h('button', { class: 'knop', disabled: true }, `Level ${L.level + 1} komt binnenkort`),

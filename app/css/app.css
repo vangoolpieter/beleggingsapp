@@ -231,6 +231,22 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 .klein-tabel { font-size: 11.5px; }
 .klein-tabel th, .klein-tabel td { padding: 6px 3px; }
 
+/* Eindtest */
+.slot.lijst { overflow-y: auto; overscroll-behavior: contain; }
+.thema-rij { display: flex; flex-direction: column; gap: 4px; background: var(--card); border: 1px solid var(--rand); border-radius: 14px; padding: 10px 12px; }
+.thema-rij > span { font-size: 14px; color: var(--zacht); }
+.thema-overzicht { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.thema-bollen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px 4px; width: 100%; }
+.thema-bol { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+.thema-bol span { display: flex; gap: 3px; }
+.thema-bol i { width: 12px; height: 12px; border-radius: 999px; }
+.thema-bol i.juist { background: var(--juist); } .thema-bol i.fout { background: var(--fout); }
+.thema-bol small { font-size: 10px; line-height: 1.15; color: var(--zacht); font-weight: 600; }
+.fout-uitleg { display: flex; flex-direction: column; gap: 6px; }
+.kluis-open { position: relative; display: flex; justify-content: center; }
+.kluis-open img { width: min(70vw, 260px); border-radius: 24px; animation: kluis-open 1.2s cubic-bezier(.2,.8,.2,1.2); }
+@keyframes kluis-open { 0% { transform: scale(.6) rotate(-8deg); opacity: 0 } 100% { transform: none; opacity: 1 } }
+
 /* Leerpad */
 .levelrij { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--card);
   border: 1px solid var(--rand); border-radius: 18px; text-align: left; width: 100%; }

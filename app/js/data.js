@@ -92,6 +92,18 @@ export async function wachtrijLegen() {
 }
 
 export const bewaarAntwoord = (rij) => schrijf({ soort: 'antwoord', rij });
+
+// Welke vragen van de eindtest (level 17) kreeg deze speler al? Zo komen eerst nieuwe vragen.
+export async function laadGesteldeVragen(id, level = 17) {
+  const lokaal = JSON.parse(localStorage.getItem(`kdk-gesteld-${level}`) || '[]');
+  const { data, error } = await sb.from('antwoorden').select('vraag').eq('speler', id).eq('level', level);
+  if (error) return new Set(lokaal);
+  return new Set([...lokaal, ...data.map((r) => r.vraag)]);
+}
+export function onthoudGesteld(codes, level = 17) {
+  const oud = JSON.parse(localStorage.getItem(`kdk-gesteld-${level}`) || '[]');
+  localStorage.setItem(`kdk-gesteld-${level}`, JSON.stringify([...new Set([...oud, ...codes])]));
+}
 export async function bewaarVoortgang(rij) {
   await voerUit({ soort: 'voortgang', rij: { ...rij, bijgewerkt: new Date().toISOString() } });
 }
