@@ -94,7 +94,7 @@
         "eindLabel": "± € 72.000"
        },
        {
-        "naam": "actief fonds via de bank (1,8% per jaar en 2% instap)",
+        "naam": "fonds via de bank (1,8% per jaar en 2% instap)",
         "groei": 7,
         "kost": 1.8,
         "instap": 2,
@@ -114,7 +114,7 @@
      "coach": [
       {
        "id": "l8-b2-1",
-       "tekst": "Twee fondsen beleggen allebei in aandelen uit de hele wereld. Het ene is een brede ETF die 0,2 procent per jaar kost. Het andere is een actief beheerd fonds via de bank: daar kiest een beheerder zelf de aandelen. Dat kost 1,8 procent per jaar, en bij aankoop gaat er eerst nog 2 procent af. Lijkt dat verschil klein?"
+       "tekst": "Twee fondsen beleggen allebei in aandelen uit de hele wereld. Het ene is een brede ETF die 0,2 procent per jaar kost. Het andere is een fonds via de bank dat in dezelfde aandelen belegt, maar 1,8 procent per jaar kost, en bij aankoop gaat er eerst nog 2 procent af. Lijkt dat verschil klein?"
       },
       {
        "id": "l8-b2-2",
@@ -122,7 +122,7 @@
       },
       {
        "id": "l8-b2-3",
-       "tekst": "Hoe kan dat? Kosten gaan niet één keer van je geld af, maar elk jaar opnieuw. Daardoor krimpt niet alleen je bedrag, maar ook de winst die er later op had kunnen groeien. Het is de rentesneeuwbal, maar dan omgekeerd."
+       "tekst": "Hoe kan dat? Kosten gaan niet één keer van je geld af, maar elk jaar opnieuw. Daardoor krimpt niet alleen je bedrag, maar ook de winst die er later op had kunnen groeien. Het is de rentesneeuwbal, maar dan van toepassing op de kosten."
       },
       {
        "id": "l8-b2-4",
