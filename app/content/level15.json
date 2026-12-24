@@ -1,0 +1,331 @@
+{
+ "level": 15,
+ "titel": "Belastingen bij kopen en verkopen",
+ "badge": "Rekenmeester",
+ "badgeIcoon": "🧮",
+ "duur": {
+  "basis": 12,
+  "verdieping": 16
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🥧",
+   "titel": "Wie krijgt welk stukje?",
+   "tekst": "jij · broker · fonds · overheid"
+  },
+  "coach": [
+   {
+    "id": "l15-start-1",
+    "tekst": "Level 15. In level 8 zag je de kosten van beleggen. Vandaag kijken we naar het deel dat naar de overheid gaat: de belastingen. En je ziet waarom vaak kopen en verkopen zo duur uitvalt."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l15-terug-1",
+  "tekst": "Eerst twee vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "De beurstaks",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "lijst",
+      "titel": "Aankoop en verkoop van € 300 in een ETF",
+      "regels": [
+       {
+        "label": "Aankoop: beurstaks 0,12%",
+        "waarde": "€ 0,36"
+       },
+       {
+        "label": "Verkoop: beurstaks 0,12%",
+        "waarde": "€ 0,36"
+       }
+      ],
+      "totaal": {
+       "label": "Samen naar de overheid",
+       "waarde": "€ 0,72"
+      }
+     },
+     "coach": [
+      {
+       "id": "l15-b1-1",
+       "tekst": "Elke keer dat je op de beurs koopt of verkoopt, betaal je in België een kleine belasting: de beurstaks. Voor de meeste ETF’s is dat 0,12 procent van het bedrag. Op 300 euro is dat 36 cent."
+      },
+      {
+       "id": "l15-b1-2",
+       "tekst": "Voor sommige beleggingen is het meer, zoals 0,35 procent voor losse aandelen en voor een goud-ETC. De app rekent het telkens voor je uit."
+      },
+      {
+       "id": "l15-b1-3",
+       "tekst": "Dat lijkt weinig. Maar wie vaak koopt en verkoopt, betaalt het telkens opnieuw, samen met de kosten van de broker. Nog een reden om rustig te blijven zitten."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2",
+    "B1"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "De meerwaardebelasting",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "staven",
+      "titel": "Winst bij verkoop in één jaar: € 12.000",
+      "items": [
+       {
+        "label": "vrijgesteld",
+        "waarde": 10000,
+        "kleur": "juist"
+       },
+       {
+        "label": "belast aan 10%",
+        "waarde": 2000,
+        "kleur": "fout"
+       }
+      ],
+      "eenheid": "€",
+      "onder": [
+       {
+        "label": "belasting",
+        "waarde": "€ 200"
+       }
+      ]
+     },
+     "coach": [
+      {
+       "id": "l15-b2-1",
+       "tekst": "Sinds 2026 is er in België een meerwaardebelasting. Verkoop je aandelen of ETF’s met winst, dan betaal je 10 procent op die winst. Maar elk jaar is de eerste 10.000 euro winst per persoon vrijgesteld. Deze belasting speelt dus pas bij grote bedragen: wie in een jaar minder dan 10.000 euro winst maakt bij verkoop, betaalt niets.",
+       "verdieping": true
+      },
+      {
+       "id": "l15-b2-2",
+       "tekst": "Een voorbeeld: verkoop je in een jaar met 12.000 euro winst, dan is de eerste 10.000 euro vrijgesteld. Op de 2.000 euro die overblijft betaal je 10 procent: 200 euro. Enkel winst die je opbouwt vanaf 1 januari 2026 telt. Beleg je via een Belgische bank of broker, dan houdt die de 10 procent meestal meteen in; de vrijstelling krijg je dan terug via je belastingaangifte. Bij een buitenlandse broker geef je de winst zelf aan. Gebruik je de vrijstelling niet helemaal, dan kan je elk jaar tot 1.000 euro ervan meenemen naar later.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [],
+   "extra": [
+    "V1",
+    "V4"
+   ],
+   "enkelVerdieping": true
+  },
+  {
+   "titel": "Dividend en roerende voorheffing",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "💶",
+       "titel": "Uitkerende ETF",
+       "regels": [
+        "dividend op je rekening",
+        "30% roerende voorheffing"
+       ]
+      },
+      "rechts": {
+       "icoon": "❄️",
+       "titel": "Kapitaliserende ETF",
+       "regels": [
+        "dividend terug in het mandje",
+        "geen roerende voorheffing"
+       ],
+       "accent": true
+      },
+      "titel": "Wat gebeurt er met het dividend?"
+     },
+     "coach": [
+      {
+       "id": "l15-b3-1",
+       "tekst": "In level 3 zag je dat bedrijven soms een deel van hun winst uitkeren als dividend. Krijg je dat dividend uitbetaald, dan houdt de overheid in België 30 procent in. Dat heet roerende voorheffing."
+      },
+      {
+       "id": "l15-b3-2",
+       "tekst": "Een kapitaliserende ETF, zoals IMIE, werkt anders. Het fonds betaalt de dividenden niet uit, maar belegt ze opnieuw. Er is dan geen roerende voorheffing, en je rentesneeuwbal rolt vanzelf verder."
+      },
+      {
+       "id": "l15-b3-3",
+       "tekst": "In het fonds zelf houden sommige landen wel al een belasting in op de dividenden, bijvoorbeeld de VS. Dat kan je niet vermijden.",
+       "verdieping": true
+      },
+      {
+       "id": "l15-b3-4",
+       "tekst": "Bij een obligatie-ETF is het anders. Verkoop je die met winst, dan betaal je op het deel van de winst dat uit rente komt 30 procent roerende voorheffing, en op de rest de meerwaardebelasting. Een Belgische bank of broker houdt dat meestal meteen in; bij een buitenlandse broker geef je het zelf aan.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B3"
+   ],
+   "extra": [
+    "V2"
+   ]
+  },
+  {
+   "titel": "Snelle Sam en Hangmat-Hanne",
+   "kaarten": [
+    {
+     "visual": "samHanne",
+     "coach": [
+      {
+       "id": "l15-b4-1",
+       "tekst": "Sam en Hanne beginnen allebei met 1.000 euro. En om eerlijk te zijn: Sam kiest even goed als de markt. Hij wint niet meer en verliest niet meer. Het enige verschil is hoe vaak ze kopen en verkopen."
+      },
+      {
+       "id": "l15-b4-2",
+       "tekst": "Kijk naar het einde. Hanne heeft na 10 jaar ongeveer 1.925 euro, na haar kleine jaarlijkse kost. Sam heeft ongeveer 780 euro: minder dan waarmee hij begon. Twintig keer per jaar kosten en beurstaks betalen, op aandelen 0,35 procent per keer, vreet zijn winst op. Kijk naar de twee stapels: ongeveer 200 euro ging naar de broker, en ongeveer 650 euro naar de overheid."
+      },
+      {
+       "id": "l15-b4-3",
+       "tekst": "En dan gingen we er nog van uit dat Sam even goed kiest als de markt. In level 9 zag je dat zelfs de meeste experts de markt niet verslaan. Rustig laten staan is dus niet lui. Het is vaak de beste keuze."
+      },
+      {
+       "id": "l15-b4-4",
+       "tekst": "De onderzoekers Barber en Odean bekeken de rekeningen van tienduizenden Amerikaanse beleggers. Het vijfde dat het meest kocht en verkocht, haalde per jaar ruim 6 procentpunt minder dan de markt. Vaak handelen kostte hen dus veel.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B4"
+   ],
+   "extra": [
+    "V3"
+   ]
+  }
+ ],
+ "afsluiting": {
+  "coach": {
+   "id": "l15-einde-1",
+   "tekst": "Level 15 is klaar. Je kent nu de beurstaks en de roerende voorheffing, en je zag dat vaak kopen en verkopen veel kost, terwijl rustig laten staan je geld laat groeien. Nog één level. Tijd voor het vijftiende getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l15-kraak-1",
+   "tekst": "Het voorlaatste getal:"
+  },
+  "titel": "De vijftiende schijf staat goed!",
+  "naKlik": {
+   "id": "l15-kraak-3",
+   "tekst": "Nog één schijf. Eén."
+  },
+  "naGetal": {
+   "id": "l15-kraak-2",
+   "tekst": "Concentratie…"
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Waarom is veel kopen en verkopen meestal niet slim?",
+   "opties": [
+    "Omdat je broker het aantal transacties per jaar beperkt",
+    "Omdat je elke keer kosten en beurstaks betaalt",
+    "Omdat koersen trager stijgen als je vaak handelt"
+   ],
+   "juist": 1,
+   "uitleg": "Kosten en taksen eten bij elke transactie wat van je sneeuwbal op. Daarbovenop lukt timen bijna niemand."
+  },
+  "B2": {
+   "vraag": "Wat is de beurstaks?",
+   "opties": [
+    "Een kleine belasting op elke aankoop en verkoop op de beurs",
+    "Een jaarlijkse belasting op alles wat je bezit op je beleggingsrekening",
+    "De vergoeding die je broker per maand vraagt"
+   ],
+   "juist": 0,
+   "uitleg": "In België betaal je die bij elke transactie, als een klein percentage van het bedrag."
+  },
+  "B3": {
+   "vraag": "Wat is een dividend, en wordt het in België belast?",
+   "opties": [
+    "Een deel van de winst; nee, het is vrij van belasting",
+    "Een deel van de winst; ja, er wordt 30% ingehouden",
+    "Een vaste rente; ja, er wordt 10% ingehouden"
+   ],
+   "juist": 1,
+   "uitleg": "Die 30% heet roerende voorheffing. Daarom kiezen veel beleggers een kapitaliserende ETF, waarbij het dividend niet uitbetaald wordt."
+  },
+  "B4": {
+   "vraag": "Sam koopt elk jaar 10 keer aandelen en verkoopt ze ook 10 keer. Hanne koopt één keer een wereldaandelen-ETF en laat die staan. Ze halen allebei het rendement van de markt. Wie heeft na 10 jaar het meest?",
+   "opties": [
+    "Sam, want hij is actiever met zijn geld bezig",
+    "Hanne, want Sam betaalt bij elke transactie kosten en beurstaks",
+    "Ze hebben evenveel, want ze haalden hetzelfde rendement"
+   ],
+   "juist": 1,
+   "uitleg": "Twintig transacties per jaar kosten elk jaar opnieuw geld. In het voorbeeld in de les starten ze allebei met €1.000. Na 10 jaar heeft Hanne ongeveer €1.925 (na haar jaarlijkse kost van 0,2%) en Sam ongeveer €780. Van Sams kosten ging ongeveer €200 naar de broker en ongeveer €625 naar beurstaks."
+  },
+  "V1": {
+   "vraag": "Je verkoopt in één jaar met €12.000 winst, allemaal opgebouwd na 1 januari 2026. Hoeveel meerwaardebelasting betaal je ongeveer?",
+   "opties": [
+    "€1.200",
+    "€200",
+    "€0"
+   ],
+   "juist": 1,
+   "uitleg": "In 2026 is de eerste €10.000 vrijgesteld. Op de rest, €2.000, betaal je 10%: €200. Enkel winst opgebouwd vanaf 1 januari 2026 telt."
+  },
+  "V2": {
+   "vraag": "Waarom houdt een kapitaliserende ETF in België geen jaarlijkse roerende voorheffing in?",
+   "opties": [
+    "Omdat kapitaliserende ETF’s enkel in bedrijven beleggen die geen dividenden uitkeren",
+    "Omdat het fonds de dividenden herbelegt en niet aan jou uitbetaalt",
+    "Omdat de overheid ETF’s volledig vrijstelt"
+   ],
+   "juist": 1,
+   "uitleg": "Zonder uitbetaling is er geen roerende voorheffing. In het fonds zelf houden sommige landen wel al bronbelasting in op de dividenden, bijvoorbeeld de VS. Dat kan je niet vermijden."
+  },
+  "V3": {
+   "vraag": "Je koopt voor €100 en verkoopt na een maand weer, tien keer per jaar. Wat gebeurt er met je kosten?",
+   "opties": [
+    "Ze blijven gelijk, want je belegt steeds hetzelfde bedrag",
+    "Ze dalen, want je broker geeft korting bij vaak handelen",
+    "Ze lopen op: twintig transacties met kosten en beurstaks"
+   ],
+   "juist": 2,
+   "uitleg": "Elke aankoop en verkoop kost. Wie lang belegd blijft, betaalt die kosten zelden."
+  },
+  "V4": {
+   "vraag": "Sinds 2026 bestaat in België de meerwaardebelasting: een belasting op de winst als je aandelen of ETF’s verkoopt. Wat klopt?",
+   "opties": [
+    "Je betaalt belasting op elke euro winst",
+    "Je betaalt enkel als je jaarlijks meer dan €100.000 verdient met je werk en je beleggingen",
+    "Er is een vrijstelling: een eerste deel van de winst per jaar is niet belast"
+   ],
+   "juist": 2,
+   "uitleg": "De belasting is 10% op de winst boven €10.000 per jaar. Ze speelt dus pas bij grote bedragen. Enkel winst opgebouwd vanaf 1 januari 2026 telt."
+  }
+ },
+ "algemeen": {
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

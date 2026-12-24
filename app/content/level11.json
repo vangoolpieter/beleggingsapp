@@ -1,0 +1,367 @@
+{
+ "level": 11,
+ "titel": "Goud",
+ "badge": "Goudzoeker",
+ "badgeIcoon": "🥇",
+ "duur": {
+  "basis": 13,
+  "verdieping": 16
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🥇",
+   "titel": "Al duizenden jaren gewild"
+  },
+  "coach": [
+   {
+    "id": "l11-start-1",
+    "tekst": "Level 11. Al duizenden jaren willen mensen goud hebben. Vandaag kijken we waarom, en wat het voor een belegger kan doen."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l11-terug-1",
+  "tekst": "Eerst twee vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Goud werkt niet",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🏭",
+       "titel": "Een bedrijf",
+       "regels": [
+        "maakt producten",
+        "maakt winst, betaalt soms dividend"
+       ]
+      },
+      "rechts": {
+       "icoon": "🥇",
+       "titel": "Goud",
+       "regels": [
+        "ligt stil in een kluis",
+        "geen winst, geen rente"
+       ]
+      },
+      "titel": "Werkt het?"
+     },
+     "coach": [
+      {
+       "id": "l11-b1-1",
+       "tekst": "Een bedrijf werkt: het maakt producten, verkoopt ze en maakt misschien winst. Een obligatie betaalt rente. Goud doet niets. Het ligt stil in een kluis."
+      },
+      {
+       "id": "l11-b1-2",
+       "tekst": "De waarde van goud hangt dus alleen af van wat anderen er morgen voor willen betalen. Willen meer mensen goud, dan stijgt de prijs. Willen minder mensen het, dan daalt hij."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "Waarom kopen mensen het dan?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "staven",
+      "titel": "Wereldaandelen en goud in drie jaren",
+      "items": [
+       {
+        "label": "2008 aandelen",
+        "waarde": 38,
+        "tekst": "−38%",
+        "kleur": "fout"
+       },
+       {
+        "label": "2008 goud",
+        "waarde": 11,
+        "tekst": "+11%",
+        "accent": true
+       },
+       {
+        "label": "2013 aandelen",
+        "waarde": 21,
+        "tekst": "+21%",
+        "kleur": "juist"
+       },
+       {
+        "label": "2013 goud",
+        "waarde": 31,
+        "tekst": "−31%",
+        "kleur": "fout"
+       },
+       {
+        "label": "2022 aandelen",
+        "waarde": 13,
+        "tekst": "−13%",
+        "kleur": "fout"
+       },
+       {
+        "label": "2022 goud",
+        "waarde": 6,
+        "tekst": "+6%",
+        "accent": true
+       }
+      ],
+      "voetnoot": "In euro, afgerond (benadering). De app toont later de cijfers uit de koershistoriek."
+     },
+     "coach": [
+      {
+       "id": "l11-b2-1",
+       "tekst": "Goud wordt vaak een veilige haven genoemd. Kijk naar 2008. De wereldbeurs daalde ongeveer 40 procent. Goud steeg dat jaar licht. Wie toen goud had, zag dat deel van zijn geld niet dalen."
+      },
+      {
+       "id": "l11-b2-2",
+       "tekst": "Maar kijk ook naar 2013. Aandelen stegen dat jaar, en goud daalde in euro met bijna een derde. Goud beweegt dus anders dan aandelen. Soms is dat in je voordeel, soms niet."
+      },
+      {
+       "id": "l11-b2-3",
+       "tekst": "Daarom kopen sommige beleggers een klein deel goud naast hun aandelen. Niet omdat goud meer opbrengt, maar omdat het anders beweegt. Sinds 1900 brachten aandelen wereldwijd veel meer op dan goud."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "Lang dalen, snel stijgen",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "lijnen",
+      "titel": "De goudprijs sinds 1980",
+      "series": [
+       {
+        "bron": "goud"
+       }
+      ],
+      "xLabels": [
+       "1980",
+       "2000",
+       "2026"
+      ],
+      "duur": 3000,
+      "markers": [
+       {
+        "positie": 0.217,
+        "label": "1980–2000",
+        "tekst": "1980–2000: twintig jaar na de top was goud nog ongeveer een derde waard. Wie op de top kocht, wachtte meer dan 25 jaar."
+       },
+       {
+        "positie": 0.978,
+        "label": "2024–2026",
+        "tekst": "2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager."
+       }
+      ],
+      "voetnoot": "Goudprijs, benadering op basis van jaarcijfers."
+     },
+     "coach": [
+      {
+       "id": "l11-b3-1",
+       "tekst": "Kijk eerst naar de jaren na 1980. Toen bereikte de goudprijs een top. Twintig jaar later was goud nog maar ongeveer een derde van die waarde. Wie op de top kocht, wachtte meer dan 25 jaar om zijn geld terug te zien."
+      },
+      {
+       "id": "l11-b3-2",
+       "tekst": "Kijk nu naar de laatste jaren. In 2024 steeg goud in euro met ongeveer 35 procent, in 2025 met ruim 40 procent. Begin 2026 stond de prijs op een record. Daarna daalde hij weer, tegen het einde van 2026 met meer dan een kwart."
+      },
+      {
+       "id": "l11-b3-3",
+       "tekst": "Goud kan dus jarenlang dalen, en ook in korte tijd veel stijgen. Na zo’n stijging willen veel mensen goud kopen, omdat ze het in het nieuws zien. Maar een sterke stijging van de laatste jaren zegt niets over de volgende jaren. Daar komen we later nog op terug.",
+       "wachtVoor": true
+      },
+      {
+       "id": "l11-b3-4",
+       "tekst": "Daarom geldt voor goud hetzelfde als voor aandelen: beleg alleen geld dat je lange tijd kan missen, en kies niet omdat iets net veel steeg."
+      },
+      {
+       "id": "l11-b3-5",
+       "tekst": "In die jaren werden de prijzen in de winkel elk jaar hoger, terwijl goud daalde. Over een heel lange periode, 50 jaar of meer, hield goud vaak gelijke tred met de prijzen. Over 10 à 20 jaar lukte dat niet altijd.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B3"
+   ],
+   "extra": [
+    "V2"
+   ]
+  },
+  {
+   "titel": "Goud zonder goudstaaf",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🥇",
+        "titel": "Goud-ETC",
+        "tekst": "volgt de goudprijs · kleine jaarlijkse kost · risicoscore meestal 4 op 7"
+       },
+       {
+        "icoon": "🏦",
+        "titel": "Bij een bewaarder",
+        "tekst": "echte goudstaven in een kluis"
+       }
+      ],
+      "titel": "Goud zonder goudstaaf"
+     },
+     "coach": [
+      {
+       "id": "l11-b4-1",
+       "tekst": "Wie in goud wil beleggen zonder goudstaaf, kan een ETC kopen. Daar bestaan er veel van. Dat is een belegging die de goudprijs volgt. Je hoeft dus geen goudstaaf thuis te bewaren."
+      },
+      {
+       "id": "l11-b4-2",
+       "tekst": "Achter een goud-ETC ligt echt goud, bij een bewaarder in een kluis. Je bezit het goud niet zelf, maar een recht dat de prijs ervan volgt. Een ETC is een schuldbewijs van de uitgever, gedekt door dat goud: je hangt dus ook een beetje af van de uitgever, zoals je later ook bij bitcoin ziet. Let op: voor een ETC betaal je in België een hogere beurstaks dan voor de meeste ETF’s, 0,35 procent in plaats van 0,12 procent.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B4"
+   ],
+   "extra": [
+    "V1",
+    "V3"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "Een crisisjaar met en zonder goud",
+  "type": "goudcrisis",
+  "coach": {
+   "start": {
+    "id": "l11-sim-1",
+    "tekst": "Kies hoeveel goud je wil en kies dan een jaar. Kijk wat er gebeurt."
+   },
+   "naPaarKeer": {
+    "id": "l11-sim-2",
+    "tekst": "In 2008 hielp goud je verlies kleiner te maken. In 2013 kostte het je net geld. Goud maakt het geheel anders, niet automatisch beter."
+   }
+  },
+  "enkelVerdieping": true
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l11-einde-1",
+   "tekst": "Level 11 is klaar. Goud maakt zelf geen winst, beweegt anders dan aandelen en kan ook jarenlang dalen. Tijd voor het elfde getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l11-kraak-1",
+   "tekst": "Level 11 is binnen. Het elfde getal:"
+  },
+  "titel": "Klik! De elfde schijf valt op zijn plaats!",
+  "naKlik": {
+   "id": "l11-kraak-3",
+   "tekst": "Nog 5 schijven tussen jou en de sleutel."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Waarom kopen mensen goud?",
+   "opties": [
+    "Omdat goud elk jaar dividend uitbetaalt",
+    "Omdat het in crisissen vaak zijn waarde houdt of stijgt",
+    "Omdat goud op lange termijn het meest opbracht"
+   ],
+   "juist": 1,
+   "uitleg": "Goud wordt een ‘veilige haven’ genoemd: in sommige crisissen steeg het terwijl aandelen daalden. Dat lukt niet altijd, en sinds 1900 brachten aandelen veel meer op."
+  },
+  "B2": {
+   "vraag": "Wat is het grote verschil tussen goud en een aandeel?",
+   "opties": [
+    "Goud brengt elk jaar meer op dan een aandeel, omdat het schaars is",
+    "Goud maakt zelf geen winst en betaalt geen rente of dividend",
+    "Een aandeel kan dalen, goud niet"
+   ],
+   "juist": 1,
+   "uitleg": "De waarde van goud hangt af van wat anderen ervoor willen betalen. Een bedrijf maakt zelf winst; goud ligt stil in een kluis."
+  },
+  "B3": {
+   "vraag": "Kan goud ook dalen?",
+   "opties": [
+    "Nee, goud daalt enkel als de beurs stijgt",
+    "Ja, maar meestal maar enkele weken",
+    "Ja, soms jarenlang en met meer dan de helft"
+   ],
+   "juist": 2,
+   "uitleg": "Tussen 1980 en 2000 verloor goud een groot deel van zijn waarde. Wie goud koopt, moet dat kunnen verdragen."
+  },
+  "B4": {
+   "vraag": "Iemand wil in goud beleggen, maar geen goudstaaf thuis bewaren. Hoe kan dat?",
+   "opties": [
+    "Met aandelen van een juwelier",
+    "Met een ETC die de goudprijs volgt",
+    "Met een spaarrekening met goudrente"
+   ],
+   "juist": 1,
+   "uitleg": "Een ETC volgt de goudprijs. Het goud ligt bij een bewaarder, je bewaart zelf niets."
+  },
+  "V1": {
+   "vraag": "Wat is een goud-ETC?",
+   "opties": [
+    "Een fonds met aandelen van goudmijnen",
+    "Een belegging die de goudprijs volgt, gedekt door echt goud",
+    "Een spaarrekening met een rente die aan goud gelinkt is"
+   ],
+   "juist": 1,
+   "uitleg": "Bij een goud-ETC ligt er echt goud in een kluis bij een bewaarder. Je bezit het goud niet zelf, maar een recht dat de prijs ervan volgt. Een ETC is een schuldbewijs van de uitgever, gedekt door het goud: je hangt dus ook een beetje af van die uitgever."
+  },
+  "V2": {
+   "vraag": "Beschermt goud altijd tegen inflatie?",
+   "opties": [
+    "Ja, goud steeg elk decennium minstens even snel als de prijzen",
+    "Over 50 jaar of meer vaak wel, maar over 10 à 20 jaar niet altijd",
+    "Nee, goud daalt meestal als de prijzen stijgen, omdat mensen dan hun goud verkopen"
+   ],
+   "juist": 1,
+   "uitleg": "In de jaren 1980 en 1990 werden de prijzen elk jaar hoger, maar goud verloor ongeveer twee derde van zijn waarde. Goud is dus geen zekere bescherming."
+  },
+  "V3": {
+   "vraag": "Iemand stopt een klein deel in goud naast aandelen. Wat is daarvoor een redelijke reden?",
+   "opties": [
+    "Goud zal de aandelen op lange termijn verslaan",
+    "Goud beweegt anders dan aandelen en kan in een crisis helpen",
+    "Goud heeft geen risico, dus het maakt het geheel veilig"
+   ],
+   "juist": 1,
+   "uitleg": "Een klein deel goud kan het geheel anders laten bewegen. Het blijft een belegging die zelf geen winst maakt en even sterk kan schommelen als aandelen. Doe het enkel als je een verlies kan dragen."
+  }
+ },
+ "algemeen": {
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

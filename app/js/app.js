@@ -25,7 +25,10 @@ async function laadAlles() {
   laadBeeldenVoor(st.profiel);
   [st.voortgang, st.code] = await Promise.all([data.laadVoortgang(st.gebruiker.id), data.laadCode(st.gebruiker.id)]);
   const lijst = (await fetch('content/levels.json').then((r) => r.json())).levels;
-  st.levels = lijst.map((l) => ({ ...l, ...(st.voortgang.find((v) => v.level === l.level) || {}) }));
+  // Een level is speelbaar als het klaar is. Is het nog niet vrijgegeven, dan kan enkel de beheerder het al testen.
+  const beheerder = st.profiel?.rol === 'beheerder';
+  st.levels = lijst.map((l) => ({ ...l, beschikbaar: l.klaar && (l.vrijgegeven !== false || beheerder), test: l.klaar && l.vrijgegeven === false,
+    ...(st.voortgang.find((v) => v.level === l.level) || {}) }));
 }
 
 const totaalSterren = () => st.voortgang.reduce((s, v) => s + (v.sterren || 0), 0);
@@ -151,21 +154,24 @@ function leerpad() {
   const nu = volgendLevel();
   const p = st.profiel;
   const tekst = !nu ? 'Alle levels zijn afgewerkt. De eindtest komt eraan.'
-    : nu.klaar ? (st.voortgang.length ? `Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : 'Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.')
+    : nu.beschikbaar ? (st.voortgang.length ? `Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : 'Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.')
       : `Level ${nu.level} is nog in de maak. Je hoort het als het klaar is.`;
   const coach = h('div', { class: 'paneel', style: { display: 'flex', gap: '12px', alignItems: 'flex-end' } },
     h('img', { class: 'avatar', src: avatarSrc(p), alt: p.begeleider_naam || '' }),
     h('div', { style: { flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' } },
       h('div', { class: 'ballon' }, tekst),
-      nu?.klaar ? h('button', { class: 'knop klein-knop', style: { alignSelf: 'flex-start' }, onclick: () => openLevel(nu.level) }, `Start level ${nu.level} · 10 à 20 min`) : null));
+      nu?.beschikbaar ? h('button', { class: 'knop klein-knop', style: { alignSelf: 'flex-start' }, onclick: () => openLevel(nu.level) }, `Start level ${nu.level} · 10 à 20 min`) : null));
   const aantal = gekraakt();
   const kluisKaart = h('button', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left', width: '100%' }, onclick: kluis },
     h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%' } }, h('b', {}, 'Jouw kluis'), h('span', { class: 'klein' }, `${aantal} van 16 getallen gekraakt`)),
     h('div', { class: 'schijfjes', style: { width: '100%' } }, Array.from({ length: 16 }, (_, i) => h('i', { class: i < aantal ? 'aan' : '' }))));
   const rijen = st.levels.map((l) => {
     const isNu = nu && l.level === nu.level;
-    const open = l.afgewerkt || (isNu && l.klaar);
-    const sub = l.afgewerkt ? 'Afgewerkt' : isNu ? (l.klaar ? 'Nu aan de beurt' : 'Binnenkort') : 'Nog op slot';
+    const beheerder = st.profiel?.rol === 'beheerder';
+    // De beheerder kan elk level dat klaar is openen, om te testen; spelers volgen de volgorde.
+    const open = l.afgewerkt || (isNu && l.beschikbaar) || (beheerder && l.klaar);
+    const sub = (l.afgewerkt ? 'Afgewerkt' : isNu ? (l.beschikbaar ? 'Nu aan de beurt' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
+      + (beheerder && l.test ? ' · nog niet vrijgegeven, zonder stem' : '');
     return h('button', { class: `levelrij${isNu ? ' nu' : ''}${!open ? ' dicht' : ''}`, disabled: !open || undefined, onclick: () => openLevel(l.level) },
       h('span', { class: 'nr' }, open ? l.level : svg('slot', 16)),
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, l.titel), h('span', { class: 'sub' }, sub)),

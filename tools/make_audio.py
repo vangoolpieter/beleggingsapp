@@ -35,7 +35,11 @@ def zinnen():
 
     for pad in sorted(glob.glob(os.path.join(ROOT, "app", "content", "level*.json"))):
         with open(pad, encoding="utf-8") as f:
-            zoek(json.load(f))
+            inhoud = json.load(f)
+        # Levels met "stem": false krijgen (nog) geen opnames: die maken we pas als het level helemaal af is.
+        if inhoud.get("stem") is False:
+            continue
+        zoek(inhoud)
     return alles
 
 

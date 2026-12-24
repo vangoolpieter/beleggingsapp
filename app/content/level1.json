@@ -200,7 +200,8 @@
         "id": "l1-sim-5",
         "tekst": "Onthoud vooral dit: het gaat niet om hoeveel euro je hebt, maar om wat je ermee kan kopen."
       }
-    }
+    },
+    "type": "gsm"
   },
   "afsluiting": {
     "coach": {

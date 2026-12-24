@@ -1,0 +1,342 @@
+{
+ "level": 8,
+ "titel": "Kosten eten mee",
+ "badge": "Kostenspeurder",
+ "badgeIcoon": "🔍",
+ "duur": {
+  "basis": 13,
+  "verdieping": 16
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🍰",
+   "titel": "Telkens een klein hapje",
+   "tekst": "Kosten komen elk jaar terug."
+  },
+  "coach": [
+   {
+    "id": "l8-start-1",
+    "tekst": "Level 8. Beleggen kost geld. Vaak maar een klein beetje, maar dat beetje komt elk jaar terug. Vandaag kijken we welke kosten er zijn en wat ze over de jaren doen."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l8-terug-1",
+  "tekst": "Eerst twee vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Drie soorten kosten",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "lijst",
+      "titel": "Aankoop van € 300 in een ETF",
+      "regels": [
+       {
+        "label": "Transactiekost → broker",
+        "waarde": "€ 1,00"
+       },
+       {
+        "label": "Beurstaks → overheid",
+        "waarde": "€ 0,36"
+       },
+       {
+        "label": "Jaarlijkse kost (TER) → beheerder",
+        "waarde": "± € 0,60 per jaar"
+       }
+      ]
+     },
+     "coach": [
+      {
+       "id": "l8-b1-1",
+       "tekst": "Als je belegt, betaal je drie soorten kosten. Ze gaan elk naar iemand anders."
+      },
+      {
+       "id": "l8-b1-2",
+       "tekst": "De transactiekost betaal je aan je broker, telkens als je koopt of verkoopt. Bij sommige brokers is dat 1 euro per aankoop, bij andere meer."
+      },
+      {
+       "id": "l8-b1-3",
+       "tekst": "De beurstaks betaal je aan de overheid, ook bij elke aankoop en verkoop. Voor de meeste ETF’s is dat in België 0,12 procent van het bedrag. Op 300 euro is dat 36 cent."
+      },
+      {
+       "id": "l8-b1-4",
+       "tekst": "En dan is er de jaarlijkse kost. Beleggers noemen die de TER. Dat is een percentage dat de beheerder van het fonds elk jaar afhoudt om het fonds te laten draaien. Je krijgt er geen aparte rekening voor. Ze zit verwerkt in de koers. Daarom vergeet je ze snel.",
+       "wachtVoor": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2"
+   ],
+   "extra": [
+    "V2"
+   ]
+  },
+  {
+   "titel": "Klein percentage, grote som",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "lijnen",
+      "titel": "€ 10.000, 30 jaar, 7% per jaar vóór kosten",
+      "series": [
+       {
+        "naam": "brede ETF (0,2% per jaar)",
+        "groei": 7,
+        "kost": 0.2,
+        "start": 10000,
+        "jaren": 30,
+        "eindLabel": "± € 72.000"
+       },
+       {
+        "naam": "fonds (1,8% per jaar en 2% instap)",
+        "groei": 7,
+        "kost": 1.8,
+        "instap": 2,
+        "start": 10000,
+        "jaren": 30,
+        "kleur": "fout",
+        "eindLabel": "± € 45.000"
+       }
+      ],
+      "xLabels": [
+       "start",
+       "30 jaar"
+      ],
+      "duur": 3000,
+      "voetnoot": "Rekenvoorbeeld, geen voorspelling."
+     },
+     "coach": [
+      {
+       "id": "l8-b2-1",
+       "tekst": "Twee fondsen beleggen allebei in aandelen uit de hele wereld. Het ene is een brede ETF die 0,2 procent per jaar kost. Het andere kost 1,8 procent per jaar, en bij aankoop gaat er eerst nog 2 procent af. Lijkt dat verschil klein?"
+      },
+      {
+       "id": "l8-b2-2",
+       "tekst": "Kijk wat er over 30 jaar gebeurt. De ETF groeit in dit voorbeeld tot ongeveer 72.000 euro. Het duurdere fonds tot ongeveer 45.000 euro. Dat is ongeveer 27.000 euro verschil, terwijl de markt voor allebei hetzelfde deed."
+      },
+      {
+       "id": "l8-b2-3",
+       "tekst": "Hoe kan dat? Kosten gaan niet één keer van je geld af, maar elk jaar opnieuw. Daardoor krimpt niet alleen je bedrag, maar ook de winst die er later op had kunnen groeien. Het is de rentesneeuwbal, maar dan omgekeerd."
+      },
+      {
+       "id": "l8-b2-4",
+       "tekst": "Daarom: kijk naar de jaarlijkse kost voor je koopt. Volgen twee ETF’s dezelfde index, dan is de kost het belangrijkste verschil."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "B3"
+   ],
+   "extra": [
+    "V1"
+   ]
+  },
+  {
+   "titel": "Via de bank of zelf via een broker?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🏦",
+       "titel": "Fonds via de bank",
+       "regels": [
+        "instapkost, bv. 2%",
+        "jaarlijks vaak 1,5 à 2%"
+       ]
+      },
+      "rechts": {
+       "icoon": "💻",
+       "titel": "Brede ETF via een broker",
+       "regels": [
+        "€ 1 à € 3 per aankoop",
+        "beurstaks 0,12%",
+        "jaarlijks vaak 0,1 à 0,3%"
+       ],
+       "accent": true
+      },
+      "titel": "Twee manieren om te beleggen"
+     },
+     "coach": [
+      {
+       "id": "l8-b3-1",
+       "tekst": "Je kan op twee manieren beleggen. Via je bank koop je meestal fondsen van die bank. Daar betaal je vaak een instapkost bij elke aankoop, en elk jaar 1,5 tot 2 procent. Zelf via een broker koop je bijvoorbeeld een brede ETF. Die kost vaak 0,1 tot 0,3 procent per jaar, plus een kleine kost per aankoop. Het verschil is vaak 1 procent of meer, elk jaar opnieuw."
+      },
+      {
+       "id": "l8-b3-2",
+       "tekst": "Waarom kost een bankfonds meer? Vaak kiest een beheerder zelf welke aandelen erin komen, en de bank geeft advies en service. Dat werk kost geld. Of dat extra werk zich gemiddeld terugbetaalt, bekijken we later."
+      },
+      {
+       "id": "l8-b3-3",
+       "tekst": "Zelf beleggen via een broker kost meestal minder. Maar dan doe je het werk zelf: je kiest, je koopt, en je houdt je aan je plan, ook als de beurs daalt."
+      },
+      {
+       "id": "l8-b3-4",
+       "tekst": "Elk fonds en elke ETF heeft een essentiële-informatiedocument, kort EID (in het Engels KID). Daarin staan de kosten en de risicoscore van 1 tot 7. Vraag het op of zoek het op voor je koopt, of je nu via een bank of een broker belegt.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🧮",
+        "titel": "€ 3 op € 50",
+        "tekst": "6% gaat meteen naar kosten"
+       },
+       {
+        "icoon": "🧮",
+        "titel": "€ 3 op € 300",
+        "tekst": "1% gaat naar kosten"
+       }
+      ],
+      "titel": "Vaste kosten bij kleine bedragen"
+     },
+     "coach": [
+      {
+       "id": "l8-b3-5",
+       "tekst": "Let ook op vaste kosten bij kleine bedragen. Betaal je 3 euro om voor 50 euro te kopen, dan gaat 6 procent meteen naar kosten. Bij een aankoop van 300 euro is diezelfde 3 euro 1 procent. Daarom kopen veel beleggers minder vaak, met grotere bedragen."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B4"
+   ],
+   "extra": [
+    "V3"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "De kostenschuif",
+  "type": "kostenschuif",
+  "coach": {
+   "start": {
+    "id": "l8-sim-1",
+    "tekst": "Schuif eens met de kosten en kijk wat er met het eindbedrag gebeurt."
+   },
+   "na": {
+    "id": "l8-sim-2",
+    "tekst": "Zonder kosten groeit 1.000 euro in dit voorbeeld na 20 jaar tot ongeveer 3.870 euro. Met 0,2 procent per jaar wordt het ongeveer 3.730 euro, met 1,8 procent ongeveer 2.760 euro. Hoe langer je belegt, hoe meer de kosten meetellen."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l8-einde-1",
+   "tekst": "Level 8 is klaar. Er zijn drie soorten kosten, de jaarlijkse kost komt elk jaar terug, en bij dezelfde inhoud kies je de goedkoopste. Tijd voor het achtste getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l8-kraak-1",
+   "tekst": "Level 8 is binnen. Het achtste getal:"
+  },
+  "titel": "De achtste schijf staat goed!",
+  "naKlik": {
+   "id": "l8-kraak-3",
+   "tekst": "Halverwege! Nog 8 schijven."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Fonds A kost 1,8% per jaar, fonds B 0,2%. Ze volgen dezelfde index. Wat gebeurt er over 30 jaar?",
+   "opties": [
+    "Het verschil wordt groot: elk jaar gaan er opnieuw kosten af",
+    "Het verschil blijft klein, want het is maar 1,6% per jaar",
+    "Fonds A doet het meestal beter, want duurder is vaak beter beheerd"
+   ],
+   "juist": 0,
+   "uitleg": "Kosten gaan niet één keer van je geld af, maar elk jaar. Daardoor krimpt niet alleen je bedrag, maar ook de winst die er later op had kunnen groeien. Bij dezelfde inhoud wint de goedkoopste."
+  },
+  "B2": {
+   "vraag": "Wat zijn de jaarlijkse beheerskosten van een ETF, ook TER genoemd (total expense ratio)?",
+   "opties": [
+    "Een bedrag dat je één keer betaalt bij aankoop",
+    "Een percentage dat het fonds elk jaar afhoudt voor het beheer",
+    "Een belasting die de overheid elk jaar heft op alles wat in het fonds zit"
+   ],
+   "juist": 1,
+   "uitleg": "De beheerder vraagt een vergoeding om het fonds te laten draaien. Je ziet die niet als aparte rekening: ze zit verwerkt in de koers. Daarom vergeet je ze snel."
+  },
+  "B3": {
+   "vraag": "Twee ETF’s volgen exact dezelfde index. De ene kost 0,20% per jaar, de andere 0,60%. Welke kies je?",
+   "opties": [
+    "De duurste, want die zal beter beheerd zijn",
+    "Het maakt weinig uit, het verschil is klein",
+    "De goedkoopste, want de inhoud is dezelfde"
+   ],
+   "juist": 2,
+   "uitleg": "Als de inhoud gelijk is, is de kost het verschil. Vergelijk dus voor je koopt."
+  },
+  "B4": {
+   "vraag": "Waarom is zelf beleggen via een goedkope broker vaak goedkoper dan via een bankfonds?",
+   "opties": [
+    "Bankfondsen rekenen vaak hogere jaarkosten en instapkosten aan",
+    "Banken mogen geen goedkope ETF’s aan hun klanten verkopen, enkel hun eigen fondsen",
+    "Bankfondsen beleggen vaak riskanter, en dat kost meer"
+   ],
+   "juist": 0,
+   "uitleg": "Bankfondsen kosten vaak 1,5 à 2% per jaar, soms met een instapkost. Een brede ETF kost vaak 0,1 à 0,3% per jaar. Zelf doen is goedkoper, als je weet wat je doet en je aan je plan houdt. Die discipline moet je dan wel zelf opbrengen."
+  },
+  "V1": {
+   "vraag": "Je belegt €10.000 voor 30 jaar, aan 7% per jaar vóór kosten. Twee fondsen met dezelfde inhoud: het ene kost 0,2% per jaar, het andere 1,8%. Hoeveel scheelt het op het einde, ongeveer?",
+   "opties": [
+    "Ongeveer €26.000",
+    "Ongeveer €2.600",
+    "Ongeveer €260"
+   ],
+   "juist": 0,
+   "uitleg": "Het goedkope fonds groeit tot ongeveer €72.000, het dure tot ongeveer €46.000. In de les betaalde het dure fonds ook nog 2% instapkost; daardoor kwam het daar uit op ongeveer €45.000. Je hoeft dat niet zelf uit te rekenen: onthoud dat een klein verschil in kosten over lange tijd een groot verschil in geld wordt."
+  },
+  "V2": {
+   "vraag": "Welke kost betaal je bij elke aankoop én verkoop aan de overheid?",
+   "opties": [
+    "De jaarlijkse kost (TER)",
+    "De beurstaks",
+    "De transactiekost"
+   ],
+   "juist": 1,
+   "uitleg": "De TER gaat naar de fondsbeheerder, de transactiekost naar de broker, de beurstaks naar de overheid."
+  },
+  "V3": {
+   "vraag": "Je broker rekent €3 per aankoop. Je koopt voor €50. Is dat veel of weinig?",
+   "opties": [
+    "Weinig: het is maar €3, dat merk je amper",
+    "Veel: ongeveer 6% gaat naar kosten",
+    "Het maakt niet uit: kosten zijn altijd een vast percentage"
+   ],
+   "juist": 1,
+   "uitleg": "3 / 50 = 6%. Bij kleine bedragen wegen vaste kosten zwaar; beter minder vaak en grotere bedragen."
+  }
+ },
+ "algemeen": {
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

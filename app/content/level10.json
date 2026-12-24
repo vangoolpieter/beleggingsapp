@@ -1,0 +1,395 @@
+{
+ "level": 10,
+ "titel": "Geld uitlenen: obligaties",
+ "badge": "Geldschieter",
+ "badgeIcoon": "📜",
+ "duur": {
+  "basis": 12,
+  "verdieping": 17
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "📝",
+   "titel": "Ik beloof terug te betalen"
+  },
+  "coach": [
+   {
+    "id": "l10-start-1",
+    "tekst": "Level 10. Tot nu toe ging het vooral over aandelen: een stukje eigenaar worden van een bedrijf. Vandaag kijken we naar iets anders. Je wordt geen eigenaar, je leent geld uit."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l10-terug-1",
+  "tekst": "Eerst twee vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Een lening op papier",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "↗️",
+        "titel": "Jaar 0",
+        "tekst": "− € 1.000: je leent uit"
+       },
+       {
+        "icoon": "💶",
+        "titel": "Jaar 1",
+        "tekst": "+ € 30"
+       },
+       {
+        "icoon": "💶",
+        "titel": "Jaar 2",
+        "tekst": "+ € 30"
+       },
+       {
+        "icoon": "💶",
+        "titel": "Jaar 3",
+        "tekst": "+ € 30"
+       },
+       {
+        "icoon": "💶",
+        "titel": "Jaar 4",
+        "tekst": "+ € 30"
+       },
+       {
+        "icoon": "🎉",
+        "titel": "Jaar 5",
+        "tekst": "+ € 30 en je € 1.000 terug",
+        "accent": true
+       }
+      ],
+      "titel": "Een obligatie van € 1.000 aan 3%",
+      "kolommen": 3,
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l10-b1-1",
+       "tekst": "Een obligatie is een lening. Een bedrijf of een land heeft geld nodig en leent het bij beleggers. Jij geeft bijvoorbeeld 1.000 euro. In ruil krijg je elk jaar rente, hier 3 procent of 30 euro. En op een afgesproken dag krijg je je 1.000 euro terug."
+      },
+      {
+       "id": "l10-b1-2",
+       "tekst": "Het verschil met een aandeel: met een aandeel word je mede-eigenaar. Gaat het bedrijf goed, dan kan je aandeel veel meer waard worden. Met een obligatie ben je schuldeiser. Je krijgt de afgesproken rente, niet meer, ook als het bedrijf veel winst maakt."
+      },
+      {
+       "id": "l10-b1-3",
+       "tekst": "En als het bedrijf failliet gaat? Dan worden eerst de schuldeisers betaald, daarna pas de aandeelhouders. Een obligatie is dus meestal minder riskant dan een aandeel van hetzelfde bedrijf. Maar ook een lener kan niet terugbetalen."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "Meer risico, meer rente",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🏛️",
+        "titel": "Sterk land",
+        "tekst": "AAA · lage rente"
+       },
+       {
+        "icoon": "🏢",
+        "titel": "Stabiel bedrijf",
+        "tekst": "A · iets hogere rente"
+       },
+       {
+        "icoon": "🏚️",
+        "titel": "Bedrijf met veel schulden",
+        "tekst": "BB · hogere rente"
+       }
+      ],
+      "titel": "Aan wie leen je?",
+      "opeenvolgend": true,
+      "voetnoot": "Meer kans dat je je geld niet terugkrijgt → meer rente."
+     },
+     "coach": [
+      {
+       "id": "l10-b2-1",
+       "tekst": "Aan wie zou jij liever 1.000 euro lenen: aan een sterk land of aan een bedrijf met veel schulden? De meeste beleggers kiezen het land. Daarom moet het bedrijf meer rente bieden om toch geld te vinden."
+      },
+      {
+       "id": "l10-b2-2",
+       "tekst": "Zo werkt het bij alle obligaties: wie riskanter is om aan uit te lenen, moet meer rente bieden. Een hoge rente is dus geen cadeau, maar een vergoeding voor meer risico."
+      },
+      {
+       "id": "l10-b2-3",
+       "tekst": "Bureaus zoals S&P en Moody’s geven leners een rating, een score voor hoe waarschijnlijk ze terugbetalen. AAA is de hoogste. Vanaf BB spreekt men van een hoog rendement, maar ook van een hoger risico. Een sterk land kan belastingen heffen om terug te betalen. Een bedrijf kan failliet gaan.",
+       "verdieping": true
+      },
+      {
+       "id": "l10-b2-4",
+       "tekst": "Ook landen lenen met obligaties. In België heten die OLO’s. Soms leent de Belgische staat ook rechtstreeks bij gewone spaarders, met een staatsbon. In juni 2026 gaf de staatsbon op 1 jaar 2,5 procent rente. Omdat België een goede rating heeft, ligt die rente lager dan bij een bedrijf met veel schulden.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2"
+   ],
+   "extra": [
+    "V2",
+    "V3",
+    "V4"
+   ]
+  },
+  {
+   "titel": "Een mandje obligaties",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "lijnen",
+      "titel": "€ 100 over 10 jaar",
+      "series": [
+       {
+        "naam": "wereldaandelen",
+        "punten": [
+         100,
+         110.7,
+         119.0,
+         114.1,
+         148.4,
+         157.7,
+         206.8,
+         180.3,
+         215.6,
+         273.0,
+         291.5
+        ]
+       },
+       {
+        "naam": "wereldobligaties",
+        "punten": [
+         100,
+         103.5,
+         105.1,
+         104.4,
+         110.3,
+         114.7,
+         113.1,
+         96.9,
+         102.6,
+         104.3,
+         106.9
+        ],
+        "kleur": "navy"
+       }
+      ],
+      "xLabels": [
+       "2015",
+       "2020",
+       "2025"
+      ],
+      "voetnoot": "In euro, benadering op basis van jaarcijfers. Het verleden is geen belofte voor de toekomst."
+     },
+     "coach": [
+      {
+       "id": "l10-b3-1",
+       "tekst": "Net zoals een aandelen-ETF een mandje aandelen is, is een obligatie-ETF een mandje obligaties. Een wereldobligaties-ETF leent geld uit aan tientallen landen en duizenden bedrijven tegelijk, van goede kwaliteit. Zo hangt je geld niet af van één lener."
+      },
+      {
+       "id": "l10-b3-2",
+       "tekst": "Obligaties schommelen meestal minder dan aandelen. Maar ze brachten op lange termijn ook minder op. Waarom zou je ze dan kopen? Omdat ze je hele belegging rustiger maken. Wie obligaties toevoegt, ruilt wat verwacht rendement in voor minder schommeling."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B3",
+    "B4"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "Als de rente stijgt",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "⬆️",
+        "titel": "De rente stijgt",
+        "tekst": "bestaande obligaties dalen in waarde"
+       },
+       {
+        "icoon": "⬇️",
+        "titel": "De rente daalt",
+        "tekst": "bestaande obligaties stijgen in waarde"
+       }
+      ],
+      "titel": "⚖️ De rentewip"
+     },
+     "coach": [
+      {
+       "id": "l10-b4-1",
+       "tekst": "Je hebt een obligatie die 2 procent rente geeft. Een jaar later geven nieuwe obligaties 4 procent. Wil iemand jouw obligatie nog kopen? Alleen als hij ze goedkoper krijgt. Daarom daalt de waarde van bestaande obligaties als de rente stijgt.",
+       "verdieping": true
+      },
+      {
+       "id": "l10-b4-2",
+       "tekst": "Dat gebeurde in 2022. De rente steeg snel, en een brede obligatie-ETF daalde dat jaar met meer dan 10 procent. Wie een obligatie tot het einde houdt, krijgt wel zijn geld terug, als de lener betaalt. Een obligatie-ETF heeft geen einddatum: hij herstelt vooral doordat hij daarna obligaties met een hogere rente koopt.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [],
+   "extra": [
+    "V1"
+   ],
+   "enkelVerdieping": true
+  }
+ ],
+ "simulatie": {
+  "titel": "De rentewip",
+  "type": "rentewip",
+  "coach": {
+   "start": {
+    "id": "l10-sim-1",
+    "tekst": "Schuif de rente eens omhoog en omlaag. Kijk wat er met de waarde van jouw obligatie gebeurt."
+   },
+   "naSchuiven": {
+    "id": "l10-sim-2",
+    "tekst": "Stijgt de rente, dan daalt de waarde van je obligatie. Daalt de rente, dan stijgt ze. Druk nu op houden tot het einde."
+   },
+   "einde": {
+    "id": "l10-sim-3",
+    "tekst": "Wie niet verkoopt, krijgt gewoon de afgesproken rente en op het einde zijn 1.000 euro terug. De waarde schommelt dus vooral voor wie tussendoor verkoopt."
+   }
+  },
+  "enkelVerdieping": true
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l10-einde-1",
+   "tekst": "Level 10 is klaar. Een obligatie is geld uitlenen voor rente, meer risico vraagt meer rente, en obligaties maken een belegging rustiger. Tijd voor het tiende getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l10-kraak-1",
+   "tekst": "Tien levels ver. Het tiende getal:"
+  },
+  "titel": "De tiende schijf zit op zijn plaats!",
+  "naKlik": {
+   "id": "l10-kraak-3",
+   "tekst": "Nog 6 schijven. Je voelt het, hè?"
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Wat is een obligatie?",
+   "opties": [
+    "Een stukje eigendom van een bedrijf of land",
+    "Een lening aan een bedrijf of land, met rente",
+    "Een spaarrekening bij een bank, met vaste rente"
+   ],
+   "juist": 1,
+   "uitleg": "Je leent geld uit, krijgt rente, en op een afgesproken dag krijg je je geld terug."
+  },
+  "B2": {
+   "vraag": "Bedrijf A is stabiel en heeft weinig schulden, bedrijf B heeft veel schulden. Wie moet meer rente bieden?",
+   "opties": [
+    "Bedrijf B, want het is riskanter om aan B uit te lenen",
+    "Bedrijf A, want het kan het zich permitteren",
+    "Ze bieden evenveel, de markt bepaalt één rente"
+   ],
+   "juist": 0,
+   "uitleg": "Wie meer risico neemt door uit te lenen, vraagt meer rente als beloning."
+  },
+  "B3": {
+   "vraag": "Wat schommelt meestal het minst?",
+   "opties": [
+    "Een wereldaandelen-ETF",
+    "Een ETF van aandelen uit opkomende groeilanden",
+    "Een ETF van obligaties van goede kwaliteit"
+   ],
+   "juist": 2,
+   "uitleg": "Obligaties schommelen meestal minder dan aandelen, maar ze kunnen ook dalen, en brachten op lange termijn minder op."
+  },
+  "B4": {
+   "vraag": "Waarom zou iemand obligaties naast aandelen willen?",
+   "opties": [
+    "Omdat obligaties op lange termijn meer opbrengen",
+    "Om de schommelingen van het geheel wat rustiger te maken",
+    "Omdat obligaties nooit in waarde kunnen dalen"
+   ],
+   "juist": 1,
+   "uitleg": "Obligaties zijn de rustiger motor. Wie ze toevoegt, ruilt wat verwacht rendement in voor minder schommeling."
+  },
+  "V1": {
+   "vraag": "Je hebt een obligatie die 2% rente geeft. Nieuwe obligaties geven nu 4%. Wat gebeurt er met de waarde van jouw obligatie?",
+   "opties": [
+    "Die stijgt, want de rente in het algemeen stijgt",
+    "Die blijft gelijk, want jouw rente staat vast",
+    "Die daalt, want niemand wil 2% als hij 4% kan krijgen"
+   ],
+   "juist": 2,
+   "uitleg": "Daarom daalde een brede obligatie-ETF in 2022 met meer dan 10% toen de rente snel steeg. Wie tot het einde houdt, krijgt wel zijn geld terug als de lener betaalt. Een obligatie-ETF heeft geen einddatum; die herstelt vooral doordat nieuwe obligaties meer rente opbrengen."
+  },
+  "V2": {
+   "vraag": "Wat is een rating, zoals AAA of BBB?",
+   "opties": [
+    "Een score voor hoe waarschijnlijk de lener terugbetaalt",
+    "Een score voor hoeveel rente de obligatie geeft",
+    "Een score voor hoe groot het bedrijf of land is"
+   ],
+   "juist": 0,
+   "uitleg": "Hoe lager de rating, hoe groter de kans dat de lener niet terugbetaalt, en hoe meer rente hij moet bieden."
+  },
+  "V3": {
+   "vraag": "Wat is het verschil tussen bedrijfs- en staatsobligaties, meestal?",
+   "opties": [
+    "Bedrijfsobligaties zijn veiliger, want bedrijven maken winst en landen hebben vaak grote schulden",
+    "Staatsobligaties van sterke landen zijn veiliger, bedrijfsobligaties geven meer rente",
+    "Er is geen verschil, enkel de naam"
+   ],
+   "juist": 1,
+   "uitleg": "Een sterk land kan belastingen heffen om terug te betalen; een bedrijf kan failliet gaan. Meer risico, meer rente."
+  },
+  "V4": {
+   "vraag": "Wat is een staatsbon?",
+   "opties": [
+    "Een korting op je belastingen als je geld spaart bij een Belgische bank",
+    "Een obligatie die de staat rechtstreeks aan gewone spaarders verkoopt",
+    "Een spaarrekening waarvan de rente elke maand verandert"
+   ],
+   "juist": 1,
+   "uitleg": "Met een staatsbon leen je geld aan de Belgische staat, voor een vaste tijd en aan een vaste rente. In juni 2026 gaf de staatsbon op 1 jaar 2,5%. Omdat België een goede rating heeft, ligt die rente lager dan bij een bedrijf met veel schulden."
+  }
+ },
+ "algemeen": {
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

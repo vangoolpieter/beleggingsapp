@@ -1,0 +1,454 @@
+{
+ "level": 7,
+ "titel": "Wat zit er in een wereldaandelen-ETF?",
+ "badge": "Wereldreiziger",
+ "badgeIcoon": "🌍",
+ "duur": {
+  "basis": 14,
+  "verdieping": 17
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🌍",
+   "titel": "Wat zit er in het mandje?"
+  },
+  "coach": [
+   {
+    "id": "l7-start-1",
+    "tekst": "Level 7. Je weet nu dat een ETF een index volgt. Vandaag kijken we in een wereldaandelen-ETF: welke landen en bedrijven zitten erin, en hoeveel van elk?"
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l7-terug-1",
+  "tekst": "Eerst twee vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Een naam zegt niet alles",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🗺️",
+       "titel": "MSCI World (IWDA)",
+       "regels": [
+        "23 ontwikkelde landen",
+        "± 1.300 bedrijven",
+        "zonder China, India, Brazilië"
+       ]
+      },
+      "rechts": {
+       "icoon": "🌍",
+       "titel": "MSCI ACWI IMI (IMIE)",
+       "regels": [
+        "47 landen, ook groeilanden",
+        "± 8.000 bedrijven",
+        "ook kleinere bedrijven"
+       ],
+       "accent": true
+      },
+      "titel": "Twee keer ‘wereld’"
+     },
+     "coach": [
+      {
+       "id": "l7-b1-1",
+       "tekst": "Veel ETF’s hebben ‘wereld’ in hun naam. Toch zit niet in elke ETF met die naam de hele wereld. Kijk naar de index die hij volgt."
+      },
+      {
+       "id": "l7-b1-2",
+       "tekst": "Links zie je de MSCI World. Die bevat grote en middelgrote bedrijven uit 23 ontwikkelde landen. China, India en Brazilië zitten er niet in. Een bekende ETF die deze index volgt, is IWDA."
+      },
+      {
+       "id": "l7-b1-3",
+       "tekst": "Rechts zie je IMIE, een andere wereldaandelen-ETF. Die volgt de MSCI ACWI IMI: 47 landen, ontwikkelde landen en groeilanden, en naast grote ook kleinere bedrijven. Samen ongeveer 8.000 bedrijven."
+      },
+      {
+       "id": "l7-b1-4",
+       "tekst": "Groeilanden, ook opkomende markten genoemd, zijn landen waar de economie nog in ontwikkeling is. Hun beurzen schommelden in het verleden meestal meer dan die van ontwikkelde landen. Meer landen betekent dus meer spreiding, maar niet automatisch minder schommeling."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "B4",
+    "B5"
+   ],
+   "extra": [
+    "V4"
+   ]
+  },
+  {
+   "titel": "Wie weegt het zwaarst?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "staven",
+      "titel": "Waar gaat € 100 in de wereldaandelen-ETF naartoe?",
+      "items": [
+       {
+        "label": "VS",
+        "waarde": 63,
+        "accent": true
+       },
+       {
+        "label": "Japan",
+        "waarde": 6
+       },
+       {
+        "label": "Taiwan",
+        "waarde": 3
+       },
+       {
+        "label": "VK",
+        "waarde": 3
+       },
+       {
+        "label": "Canada",
+        "waarde": 3
+       },
+       {
+        "label": "rest",
+        "waarde": 22
+       }
+      ],
+      "eenheid": "€",
+      "voetnoot": "Afgerond. De app toont later de cijfers uit het laatste factsheet, met de datum erbij."
+     },
+     "coach": [
+      {
+       "id": "l7-b2-1",
+       "tekst": "Stel dat je 100 euro in deze wereldaandelen-ETF steekt. Waar gaat dat geld naartoe? Ongeveer 63 euro gaat naar Amerikaanse bedrijven. Japan krijgt ongeveer 6 euro. Alle andere landen delen de rest."
+      },
+      {
+       "id": "l7-b2-2",
+       "tekst": "Waarom zoveel naar de VS? Elk bedrijf weegt mee volgens zijn beurswaarde: wat al zijn aandelen samen waard zijn. Veel van de grootste bedrijven ter wereld staan op de Amerikaanse beurs. Dus krijgen ze een groter stuk van het mandje."
+      },
+      {
+       "id": "l7-b2-3",
+       "tekst": "Dat gewicht ligt niet vast. Worden Amerikaanse bedrijven samen meer waard, dan weegt de VS zwaarder. Worden bedrijven uit Azië of Europa meer waard, dan wegen die zwaarder. De ETF volgt de markt zoals ze is. En waarom zoveel landen? De beurs van één land kan jaren tegenvallen. Met een wereldaandelen-ETF hang je niet af van één land."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "teller",
+      "titel": "Japan",
+      "stappen": [
+       {
+        "label": "Eind 1989",
+        "tekst": "grootste beurs",
+        "sub": "van de wereld"
+       },
+       {
+        "label": "Daarna",
+        "tekst": "jaren lager"
+       },
+       {
+        "label": "2024",
+        "tekst": "terug even hoog",
+        "sub": "34 jaar wachten"
+       }
+      ],
+      "tempo": 1500
+     },
+     "coach": [
+      {
+       "id": "l7-b2-4",
+       "tekst": "Dat een land zwaar weegt, kan ook veranderen. Eind 1989 was Japan de grootste beurs ter wereld. Daarna zakte de Japanse beurs fors, en pas in 2024 stond ze weer even hoog als in 1989. Wie toen alles in Japan stak, wachtte 34 jaar. Een wereldaandelen-ETF volgt zulke verschuivingen vanzelf.",
+       "verdieping": true
+      },
+      {
+       "id": "l7-b2-5",
+       "tekst": "Daarom verschilt het gewicht van de VS ook tussen ETF’s. In IWDA, met enkel ontwikkelde landen, is het ongeveer 70 procent. In IMIE is het iets minder, ongeveer 63 procent, omdat er ook groeilanden en kleinere bedrijven in zitten.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🇧🇪",
+        "titel": "België",
+        "tekst": "zit erin, met een klein stukje"
+       },
+       {
+        "icoon": "🇪🇺",
+        "titel": "Een Europa-ETF erbij?",
+        "tekst": "extra gewicht op Europa, geen extra spreiding"
+       }
+      ],
+      "titel": "Spreiden gaat over wat erin zit"
+     },
+     "coach": [
+      {
+       "id": "l7-b2-6",
+       "tekst": "En België? Dat zit er ook in, met een klein stukje. De bedrijven uit de BEL20 zitten in het mandje, samen met die uit de Euro Stoxx 50 en de S&P 500."
+      },
+      {
+       "id": "l7-b2-7",
+       "tekst": "Koop je naast een wereldaandelen-ETF nog een Europa-ETF, dan heb je niet dubbel gespreid. Europa zat al in de wereldaandelen-ETF. Je legt dan vooral extra gewicht op Europa. Spreiden gaat over wat erin zit, niet over het aantal ETF’s."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2",
+    "B3"
+   ],
+   "extra": [
+    "V1"
+   ]
+  },
+  {
+   "titel": "Wat volgt elke belegging?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🌍",
+        "titel": "Wereldaandelen-ETF",
+        "tekst": "een index van aandelen uit de hele wereld"
+       },
+       {
+        "icoon": "📄",
+        "titel": "Obligatie-ETF",
+        "tekst": "een index van obligaties"
+       },
+       {
+        "icoon": "💻",
+        "titel": "ETF op de Nasdaq-100",
+        "tekst": "100 grote bedrijven op de Amerikaanse technologiebeurs"
+       },
+       {
+        "icoon": "🥇",
+        "titel": "Goud",
+        "tekst": "volgt de goudprijs"
+       },
+       {
+        "icoon": "₿",
+        "titel": "Bitcoin",
+        "tekst": "volgt de bitcoinprijs"
+       }
+      ],
+      "titel": "Wat volgt elke belegging?",
+      "voetnoot": "Er bestaan duizenden ETF’s; dit zijn maar voorbeelden.",
+      "rijen": true
+     },
+     "coach": [
+      {
+       "id": "l7-b3-1",
+       "tekst": "Elke ETF volgt een index: een lijst met wat erin zit en hoeveel van elk. Dat geldt ook voor de obligatie-ETF, die een lijst van obligaties volgt. Daarover later meer."
+      },
+      {
+       "id": "l7-b3-2",
+       "tekst": "Goud en bitcoin zijn geen bedrijven. Er is dus geen lijst van bedrijven om te volgen. Een belegging in goud volgt de goudprijs, een belegging in bitcoin de bitcoinprijs. Hoe je daarin belegt, leggen we je later nog uit."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "💵⬇️",
+       "titel": "De dollar daalt",
+       "regels": [
+        "de ETF is in euro minder waard"
+       ]
+      },
+      "rechts": {
+       "icoon": "💵⬆️",
+       "titel": "De dollar stijgt",
+       "regels": [
+        "de ETF is in euro meer waard"
+       ]
+      },
+      "titel": "Dollar en euro"
+     },
+     "coach": [
+      {
+       "id": "l7-b3-3",
+       "tekst": "De meeste bedrijven in de wereldaandelen-ETF rekenen in dollar. Jij rekent in euro. Daalt de dollar tegenover de euro, dan is de ETF in euro minder waard, ook als de aandelen zelf niet bewegen. Stijgt de dollar, dan stijgt de ETF in euro mee. Dat effect zie je van jaar tot jaar.",
+       "verdieping": true
+      },
+      {
+       "id": "l7-b3-4",
+       "tekst": "Bij de obligatie-ETF is dat anders. Die is ‘afgedekt naar de euro’: het effect van de wisselkoers wordt grotendeels weggewerkt, tegen een kleine kost. Obligaties schommelen weinig. Zonder afdekking zou de wisselkoers die kleine schommeling overstemmen.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B6"
+   ],
+   "extra": [
+    "V2",
+    "V3"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "De wereldkaart van de beleggingen",
+  "type": "wereldkaart",
+  "coach": {
+   "start": {
+    "id": "l7-sim-1",
+    "tekst": "Tik een belegging aan en kijk welke landen kleuren. Probeer ze allemaal eens."
+   },
+   "na": {
+    "id": "l7-sim-2",
+    "tekst": "De wereldaandelen-ETF kleurt bijna de hele kaart, de Nasdaq-100 bijna alleen de VS. Goud en bitcoin kleuren geen land, want ze volgen een prijs en geen bedrijven. Zo zie je in één oogopslag wat er in elke belegging zit."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l7-einde-1",
+   "tekst": "Level 7 is klaar. Je weet nu wat er in de wereldaandelen-ETF zit, waarom de VS het zwaarst weegt, en wat elke belegging volgt. Tijd voor het zevende getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l7-kraak-1",
+   "tekst": "Weer een stukje van de code:"
+  },
+  "titel": "Schijf zeven valt op zijn plaats!",
+  "naKlik": {
+   "id": "l7-kraak-3",
+   "tekst": "Zeven schijven. De kluis begint te kraken. Nog 9."
+  },
+  "naGetal": {
+   "id": "l7-kraak-2",
+   "tekst": "Aan het wiel!"
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Zitten Chinese en Indiase bedrijven in IWDA?",
+   "opties": [
+    "Ja, het is een wereld-ETF",
+    "Enkel hun allergrootste bedrijven",
+    "Nee, IWDA bevat enkel ontwikkelde landen"
+   ],
+   "juist": 2,
+   "uitleg": "Een naam zegt niet alles. IWDA volgt 23 ontwikkelde landen; opkomende landen zoals China, India en Brazilië zitten er niet in."
+  },
+  "B2": {
+   "vraag": "Welk land weegt het zwaarst in een wereldaandelen-ETF?",
+   "opties": [
+    "De VS",
+    "China",
+    "Japan"
+   ],
+   "juist": 0,
+   "uitleg": "Eind 2025 was ongeveer 70% van IWDA Amerikaans. In IMIE is dat iets minder, ongeveer 63%, omdat er ook groeilanden en kleinere bedrijven in zitten. Daar zitten de grootste bedrijven ter wereld. Historisch haalde de Amerikaanse beurs ook de beste rendementen, maar dat is geen garantie, en dat percentage verandert mee met de markt."
+  },
+  "B3": {
+   "vraag": "Lisa heeft een wereldaandelen-ETF en een Europa-ETF. Ze denkt dat ze daardoor extra gespreid is. Klopt dat?",
+   "opties": [
+    "Ja, twee ETF’s betekent dubbel gespreid",
+    "Nee, Europa zit al in de wereldaandelen-ETF: ze legt vooral extra gewicht op Europa",
+    "Ja, want een wereldaandelen-ETF bevat bijna geen Europese bedrijven, enkel Amerikaanse en Aziatische"
+   ],
+   "juist": 1,
+   "uitleg": "Twee ETF’s kunnen dezelfde bedrijven bevatten. Spreiden gaat over wat erin zit, niet over het aantal ETF’s."
+  },
+  "B4": {
+   "vraag": "Wat is het verschil tussen IWDA en IMIE?",
+   "opties": [
+    "IWDA bevat meer landen dan IMIE",
+    "Ze bevatten dezelfde bedrijven, enkel de kost verschilt",
+    "IMIE bevat ook opkomende landen en kleinere bedrijven"
+   ],
+   "juist": 2,
+   "uitleg": "IMIE volgt bijna 50 landen, ontwikkelde en opkomende, met grote, middelgrote en kleine bedrijven."
+  },
+  "B5": {
+   "vraag": "Welke index volgt de wereldaandelen-ETF IMIE?",
+   "opties": [
+    "De Nasdaq-100-index",
+    "MSCI ACWI IMI: bedrijven van groot tot klein, uit ontwikkelde landen en groeilanden",
+    "MSCI World: enkel grote bedrijven uit ontwikkelde landen"
+   ],
+   "juist": 1,
+   "uitleg": "Elke ETF volgt een index, een lijst van bedrijven of obligaties met hun gewicht. IMIE volgt de MSCI ACWI IMI, met ongeveer 8.000 bedrijven. IWDA volgt de MSCI World, zonder groeilanden en zonder kleine bedrijven."
+  },
+  "B6": {
+   "vraag": "Volgt een belegging in goud een index?",
+   "opties": [
+    "Ja, de index van de grootste goudmijnen",
+    "Nee, die volgt gewoon de goudprijs",
+    "Ja, dezelfde index als een wereldaandelen-ETF"
+   ],
+   "juist": 1,
+   "uitleg": "Goud is geen bedrijf, dus er is geen lijst van bedrijven om te volgen. Een belegging in goud volgt gewoon de goudprijs. Hetzelfde geldt voor bitcoin: die volgt de bitcoinprijs. Hoe je in goud en bitcoin belegt, zie je in level 11 en 12."
+  },
+  "V1": {
+   "vraag": "Waarom weegt de VS zo zwaar in een wereldaandelen-ETF?",
+   "opties": [
+    "Omdat de beheerder van de ETF Amerikaans is",
+    "Omdat Amerikaanse bedrijven het hoogste dividend geven",
+    "Omdat elk bedrijf weegt volgens zijn beurswaarde"
+   ],
+   "juist": 2,
+   "uitleg": "Een indexfonds volgt de markt zoals ze is. Als Amerikaanse bedrijven samen meer waard worden, weegt de VS zwaarder."
+  },
+  "V2": {
+   "vraag": "De wereldaandelen-ETF (IMIE) bevat vooral Amerikaanse bedrijven, die in dollar gewaardeerd worden. De dollar daalt tegenover de euro: voor 1 dollar krijg je minder euro dan vroeger. De aandelen zelf blijven gelijk. Wat gebeurt er met de waarde van de ETF in euro?",
+   "opties": [
+    "Die stijgt, want de euro wordt sterker",
+    "Die daalt, want je krijgt minder euro voor dezelfde dollars",
+    "Die blijft gelijk, want de aandelen veranderen niet"
+   ],
+   "juist": 1,
+   "uitleg": "Stel dat een aandeel 100 dollar waard is. Vroeger kreeg je daarvoor 95 euro, nu nog maar 85 euro. In dollar is het aandeel evenveel waard, maar in euro minder. Omgekeerd: wordt de dollar duurder, dan stijgt de ETF in euro mee."
+  },
+  "V3": {
+   "vraag": "Een wereldobligaties-ETF is soms ‘afgedekt naar de euro’. Wat betekent dat?",
+   "opties": [
+    "Dat hij gegarandeerd geen verlies kan maken, ook niet als de rente stijgt",
+    "Dat hij enkel Europese obligaties bevat",
+    "Dat het effect van wisselkoersen grotendeels weggewerkt wordt"
+   ],
+   "juist": 2,
+   "uitleg": "Afdekken werkt als een verzekering tegen het schommelen van de wisselkoers. Bij obligaties zou de wisselkoers de rustige schommeling overstemmen. Daarom wordt het wisselkoersrisico daar vaak afgedekt, tegen een kleine kost."
+  },
+  "V4": {
+   "vraag": "Wat geldt meestal voor opkomende markten tegenover ontwikkelde markten?",
+   "opties": [
+    "Ze schommelen sterker",
+    "Ze schommelen minder, want ze groeien sneller",
+    "Ze brengen gegarandeerd meer op"
+   ],
+   "juist": 0,
+   "uitleg": "Opkomende markten schommelden historisch meestal sterker en kenden grotere dalingen. Meer landen betekent dus niet automatisch minder schommeling."
+  }
+ },
+ "algemeen": {
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

@@ -1,0 +1,371 @@
+{
+ "level": 6,
+ "titel": "Alle eieren in één mand?",
+ "badge": "Spreider",
+ "badgeIcoon": "🥚",
+ "duur": {
+  "basis": 15,
+  "verdieping": 18
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🧺",
+   "titel": "Alle eieren in één mand?"
+  },
+  "coach": [
+   {
+    "id": "l6-start-1",
+    "tekst": "Level 6. Je weet nu dat koersen op en neer gaan. Vandaag kijken we hoe je ervoor zorgt dat één bedrijf niet je hele belegging bepaalt."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l6-terug-1",
+  "tekst": "Eerst twee vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Eén mand of veel manden",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "keuze",
+      "titel": "Eén mand of tien manden?",
+      "opties": [
+       {
+        "label": "Laat de grote mand vallen",
+        "resultaat": "💥 Alle tien eieren zijn stuk.",
+        "kleur": "fout"
+       },
+       {
+        "label": "Laat één kleine mand vallen",
+        "resultaat": "Eén ei is stuk, de andere negen zijn heel.",
+        "kleur": "juist"
+       }
+      ],
+      "icoon": "🧺🥚",
+      "tekst": "Links één mand met tien eieren, rechts tien manden met elk één ei."
+     },
+     "coach": [
+      {
+       "id": "l6-b1-1",
+       "tekst": "Je kent het spreekwoord: leg niet al je eieren in één mand. Valt die mand, dan zijn ze allemaal stuk. Verdeel je ze over veel manden, dan verlies je er hooguit één."
+      },
+      {
+       "id": "l6-b1-2",
+       "tekst": "Bij beleggen werkt het net zo. Steek je al je geld in één bedrijf, dan hangt alles af van dat ene bedrijf. Daalt de koers of gaat het failliet, dan daalt je hele belegging mee."
+      },
+      {
+       "id": "l6-b1-3",
+       "tekst": "Verdeel je je geld over duizenden bedrijven, dan is elk bedrijf maar een klein stukje van het geheel. Doet één bedrijf het minder, dan zie je dat nauwelijks. Dat heet spreiden."
+      },
+      {
+       "id": "l6-b1-4",
+       "tekst": "Let op: populair is niet hetzelfde als veilig. Een bedrijf waar iedereen het over heeft, kan net zo goed dalen."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "B2"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "Wat is een index?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🇧🇪",
+        "titel": "BEL20",
+        "tekst": "20 grote bedrijven op de beurs van Brussel"
+       },
+       {
+        "icoon": "🇪🇺",
+        "titel": "Euro Stoxx 50",
+        "tekst": "50 grote bedrijven uit de eurozone"
+       },
+       {
+        "icoon": "🇺🇸",
+        "titel": "S&P 500",
+        "tekst": "500 grote Amerikaanse bedrijven"
+       },
+       {
+        "icoon": "🌍",
+        "titel": "Wereldaandelen-ETF",
+        "tekst": "± 8.000 bedrijven uit de hele wereld",
+        "accent": true
+       }
+      ],
+      "titel": "Indexen: lijsten van bedrijven",
+      "kolommen": 2,
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l6-b2-1",
+       "tekst": "Hoe koop je duizenden bedrijven tegelijk? Daarvoor bestaan indexen en ETF’s."
+      },
+      {
+       "id": "l6-b2-2",
+       "tekst": "Een index is een lijst van bedrijven. De BEL20 is een lijst van 20 grote bedrijven op de beurs van Brussel. De Euro Stoxx 50 telt 50 grote bedrijven uit de landen met de euro. De S&P 500 bevat 500 grote Amerikaanse bedrijven. Op het nieuws hoor je vaak: ‘de BEL20 sloot vandaag hoger’. Dat betekent dat de bedrijven op die lijst samen meer waard werden."
+      },
+      {
+       "id": "l6-b2-3",
+       "tekst": "Een ETF is een mandje dat je in één keer koopt via je broker. Een aandelen-ETF volgt zo’n lijst: hij koopt alle bedrijven van de index, in verhouding tot hun grootte. Een groot bedrijf neemt dus een groter stukje van het mandje in dan een klein."
+      },
+      {
+       "id": "l6-b2-4",
+       "tekst": "Een wereldaandelen-ETF zoals IMIE volgt een veel bredere lijst, de MSCI ACWI IMI: ongeveer 8.000 grote, middelgrote en kleine bedrijven uit landen over de hele wereld. Daarin zitten ook de bedrijven van de BEL20, de Euro Stoxx 50 en de S&P 500. Wat er precies in zit, bekijken we later."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B4",
+    "B5",
+    "B6"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "Snap je het niet, beleg er dan niet in",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "✨",
+       "titel": "Glimmend product",
+       "regels": [
+        "Hoe verdient dit geld?",
+        "Snel gestegen, iemand raadt het aan"
+       ]
+      },
+      "rechts": {
+       "icoon": "🌍",
+       "titel": "Brede ETF",
+       "regels": [
+        "Een stukje van ± 8.000 bedrijven",
+        "In een paar zinnen uit te leggen"
+       ],
+       "accent": true
+      },
+      "titel": "Snap je het?"
+     },
+     "coach": [
+      {
+       "id": "l6-b3-1",
+       "tekst": "Je ziet soms beleggingen die snel stegen, of die iemand je aanraadt. Stel jezelf dan één vraag: begrijp ik hoe dit geld verdient? Kan je dat niet in een paar zinnen uitleggen, beleg er dan niet in."
+      },
+      {
+       "id": "l6-b3-2",
+       "tekst": "Een brede ETF is eenvoudig uit te leggen: je bezit een klein stukje van duizenden bedrijven. Daarom kiezen veel beleggers voor zo’n ETF. En welke bedrijven later het best zullen doen, weet niemand op voorhand. Met een brede ETF heb je ze allemaal, dus ook die."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "raster",
+      "titel": "Ongeveer 4 op de 100 aandelen waren steraandelen",
+      "totaal": 100,
+      "kolommen": 20,
+      "aan": 4,
+      "legende": [
+       {
+        "kleur": "accent",
+        "tekst": "steraandeel"
+       }
+      ],
+      "voetnoot": "Amerikaanse beursbedrijven van 1926 tot 2016 (onderzoek van Hendrik Bessembinder)."
+     },
+     "coach": [
+      {
+       "id": "l6-b3-3",
+       "tekst": "Op de beurs waren er tot nu toe telkens een paar steraandelen: bedrijven waarvan het aandeel over de jaren veel meer opbrengt dan het gemiddelde van de markt. Een onderzoek naar alle Amerikaanse beursbedrijven van 1926 tot 2016, ongeveer 26.000, toonde dat ongeveer 4 op de 100 zo’n steraandeel waren. Samen zorgden ze voor alles wat de beurs méér opbracht dan spaargeld. De andere aandelen brachten samen ongeveer evenveel op als spaargeld.",
+       "verdieping": true
+      },
+      {
+       "id": "l6-b3-4",
+       "tekst": "Welke bedrijven de volgende steraandelen worden, weet op voorhand niemand. Wie ze zelf probeert te kiezen, heeft vooral geluk nodig. Beleggers zeggen het zo: zoek niet naar de speld in de hooiberg, koop de hele hooiberg. In een brede ETF zitten de steraandelen bijna zeker in het mandje, welke het ook worden.",
+       "verdieping": true
+      },
+      {
+       "id": "l6-b3-5",
+       "tekst": "Veel beleggers die jarenlang losse aandelen kozen, stappen later over naar brede ETF’s. Ze hoeven dan niet meer zelf de winnaars te zoeken en hangen niet meer af van een paar bedrijven.",
+       "verdieping": true
+      },
+      {
+       "id": "l6-b3-6",
+       "tekst": "Spreiden maakt het risico van één bedrijf klein, maar neemt niet alle risico weg. Daalt de hele markt, dan daalt een gespreid mandje mee. Daarom blijft een lange horizon belangrijk.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B3"
+   ],
+   "extra": [
+    "V1",
+    "V2",
+    "V3"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "5 aandelen of ze allemaal?",
+  "type": "spreiding",
+  "coach": {
+   "start": {
+    "id": "l6-sim-1",
+    "tekst": "Kies vijf bedrijven waarvan jij denkt dat ze het goed zullen doen. Het andere mandje heeft ze allemaal."
+   },
+   "einde": {
+    "id": "l6-sim-2",
+    "tekst": "Kijk naar de twee bedragen. Soms doen jouw vijf het beter dan het hele mandje, soms minder goed. Speel het eens een paar keer."
+   },
+   "naPaarKeer": {
+    "id": "l6-sim-3",
+    "tekst": "Zie je het? Jouw uitkomst verandert telkens veel. Die van het hele mandje verandert veel minder. Met vijf bedrijven hangt je resultaat af van welke je koos. Met allemaal krijg je het gemiddelde van de markt."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l6-einde-1",
+   "tekst": "Level 6 is klaar. Spreiden maakt je minder afhankelijk van één bedrijf, een ETF volgt een index, en wat je niet begrijpt, koop je niet. Tijd voor het zesde getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l6-kraak-1",
+   "tekst": "Level 6 is binnen. Het zesde getal:"
+  },
+  "titel": "De zesde schijf zit op zijn plaats!",
+  "naKlik": {
+   "id": "l6-kraak-3",
+   "tekst": "Je zit op het goede spoor. Nog 10 schijven."
+  },
+  "naGetal": {
+   "id": "l6-kraak-2",
+   "tekst": "Zorg dat niemand meekijkt."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Waarom is een ETF met duizenden bedrijven minder riskant dan één aandeel?",
+   "opties": [
+    "Omdat één bedrijf dat daalt maar een klein stukje van het mandje is",
+    "Omdat de toezichthouder ETF’s beschermt tegen koersdalingen",
+    "Omdat grote bedrijven bijna nooit failliet gaan"
+   ],
+   "juist": 0,
+   "uitleg": "Spreiden maakt je minder afhankelijk van één bedrijf. Een ETF is niet gegarandeerd en kan als geheel ook dalen."
+  },
+  "B2": {
+   "vraag": "Je vriend steekt al zijn geld in één bedrijf dat hij op TikTok zag. Wat is het grootste risico?",
+   "opties": [
+    "Dat hij te weinig winst maakt als het goed gaat",
+    "Dat hij veel verliest als dat ene bedrijf daalt of failliet gaat",
+    "Weinig, want als veel mensen het kopen, blijft de koers meestal stijgen"
+   ],
+   "juist": 1,
+   "uitleg": "Populair is niet hetzelfde als veilig. Alles op één bedrijf zetten is gokken op één uitkomst."
+  },
+  "B3": {
+   "vraag": "Je begrijpt niet hoe een product geld verdient. Wat doe je?",
+   "opties": [
+    "Kopen als het de laatste tijd sterk steeg",
+    "Kopen als iemand die je vertrouwt het aanraadt",
+    "Er niet in beleggen tot je het begrijpt"
+   ],
+   "juist": 2,
+   "uitleg": "Snap je iets niet, beleg er dan niet in. Juist daarom kiezen veel beleggers een eenvoudige, breed gespreide ETF."
+  },
+  "B4": {
+   "vraag": "Wat is een ETF?",
+   "opties": [
+    "Een spaarrekening met een vaste rente",
+    "Een mandje van veel aandelen of obligaties dat je in één keer koopt",
+    "Een fonds waarin een beheerder de beste aandelen uitkiest"
+   ],
+   "juist": 1,
+   "uitleg": "Een ETF volgt meestal een index, bijvoorbeeld alle grote bedrijven van de ontwikkelde landen, en is via een broker te koop."
+  },
+  "B5": {
+   "vraag": "Wat is de BEL20?",
+   "opties": [
+    "Een index: een lijst van 20 grote bedrijven op de beurs van Brussel",
+    "De 20 Belgische aandelen die vorig jaar het meest stegen",
+    "Een ETF die de Belgische staat zelf uitgeeft"
+   ],
+   "juist": 0,
+   "uitleg": "Een index is een lijst van bedrijven. De BEL20 bevat 20 grote Belgische beursbedrijven, de Euro Stoxx 50 telt 50 grote bedrijven uit de eurozone, en de S&P 500 bevat 500 grote Amerikaanse bedrijven. Een aandelen-ETF volgt zo’n lijst."
+  },
+  "B6": {
+   "vraag": "Een ETF volgt de S&P 500. Waarin beleg je dan?",
+   "opties": [
+    "In de 500 grootste bedrijven van de hele wereld",
+    "In 500 grote Amerikaanse bedrijven tegelijk",
+    "In 500 bedrijven die een expert elk jaar uitkiest"
+   ],
+   "juist": 1,
+   "uitleg": "De S&P 500 is een lijst van grote bedrijven uit de VS. Een ETF die hem volgt, koopt ze allemaal, in verhouding tot hun grootte. Een wereldaandelen-ETF zoals IMIE volgt een veel bredere lijst: duizenden bedrijven uit de hele wereld."
+  },
+  "V1": {
+   "vraag": "Onderzoek naar alle Amerikaanse aandelen sinds 1926 toont dat een paar steraandelen (ongeveer 4 op de 100 bedrijven) zorgden voor alles wat de beurs méér opbracht dan spaargeld. Wat betekent dat voor jou?",
+   "opties": [
+    "Wie breed spreidt, heeft die steraandelen vrijwel zeker in zijn mandje",
+    "Zoek zelf die paar steraandelen uit voor ze bekend worden",
+    "Beleg enkel in de grootste bedrijven van vandaag"
+   ],
+   "juist": 0,
+   "uitleg": "Die paar steraandelen zelf op voorhand kiezen is vooral geluk. Beleggers zeggen het zo: zoek niet naar de speld in de hooiberg, maar koop de hele hooiberg. Welke bedrijven het worden, weet op voorhand niemand. Met een brede ETF mis je ze bijna zeker niet."
+  },
+  "V2": {
+   "vraag": "Na jaren losse aandelen stapt een belegger over naar breed gespreide ETF’s. Wat is daarvoor de sterkste reden?",
+   "opties": [
+    "ETF’s stijgen op termijn sneller dan losse aandelen",
+    "ETF’s hebben geen kosten, losse aandelen wel",
+    "Minder afhankelijk zijn van eigen keuzes en van één bedrijf"
+   ],
+   "juist": 2,
+   "uitleg": "Spreiden geeft geen gegarandeerd hoger rendement, wel de beste kans op het marktrendement met minder risico."
+  },
+  "V3": {
+   "vraag": "Neemt spreiden al het risico weg?",
+   "opties": [
+    "Ja, met genoeg bedrijven kan je niet meer verliezen",
+    "Nee, het risico van één bedrijf daalt sterk, maar dat van de markt blijft",
+    "Nee, met meer bedrijven stijgt je risico juist, want je kan ze niet allemaal goed opvolgen"
+   ],
+   "juist": 1,
+   "uitleg": "Als de hele markt daalt, daalt een gespreid mandje mee. Daarom blijft een lange horizon belangrijk."
+  }
+ },
+ "algemeen": {
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

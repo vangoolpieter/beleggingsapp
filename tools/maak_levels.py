@@ -1,0 +1,334 @@
+"""Maakt app/content/level2.json t.e.m. level16.json uit de export van het document (lesteksten, vragenbank,
+kraakteksten), aangevuld met wat het document niet bevat: de beelden per zin, rustpunten, de simulaties,
+en tekstverbeteringen volgens de feedback op level 1 (geen verwijzingen naar latere levelnummers,
+begrippen uitleggen voor ze in een vraag opduiken, ...).
+
+Gebruik: python3 tools/maak_levels.py /pad/naar/export.md
+Schrijft ook tools/tekstwijzigingen.json: welke zinnen veranderden, om het document mee bij te werken.
+"""
+import json, os, sys, math
+sys.path.insert(0, os.path.dirname(__file__))
+import lees_document as ld
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+UIT = os.path.join(HIER, '..', 'app', 'content')
+
+# ---------- Hulpjes voor beelden ----------
+def emoji(icoon, titel, tekst=None): return {'type': 'emoji', 'icoon': icoon, 'titel': titel, **({'tekst': tekst} if tekst else {})}
+def kaarten(items, titel=None, kolommen=None, opeenvolgend=False, voetnoot=None):
+    d = {'type': 'kaarten', 'items': [dict(zip(('icoon', 'titel', 'tekst'), it)) if isinstance(it, tuple) else it for it in items]}
+    if titel: d['titel'] = titel
+    if kolommen: d['kolommen'] = kolommen
+    if opeenvolgend: d['opeenvolgend'] = True
+    if voetnoot: d['voetnoot'] = voetnoot
+    return d
+def vergelijk(links, rechts, titel=None, voetnoot=None):
+    k = lambda t: {'icoon': t[0], 'titel': t[1], 'regels': t[2], **({'accent': True} if len(t) > 3 and t[3] else {})}
+    return {'type': 'vergelijk', 'links': k(links), 'rechts': k(rechts), **({'titel': titel} if titel else {}), **({'voetnoot': voetnoot} if voetnoot else {})}
+def lijst(titel, regels, totaal=None, voetnoot=None):
+    return {'type': 'lijst', 'titel': titel, 'regels': [{'label': a, 'waarde': b} for a, b in regels],
+            **({'totaal': {'label': totaal[0], 'waarde': totaal[1]}} if totaal else {}), **({'voetnoot': voetnoot} if voetnoot else {})}
+def teller(titel, stappen, **kw): return {'type': 'teller', 'titel': titel, 'stappen': stappen, **kw}
+def staven(titel, items, **kw): return {'type': 'staven', 'titel': titel, 'items': items, **kw}
+def stroom(titel, stappen): return {'type': 'stroom', 'titel': titel, 'stappen': [dict(zip(('icoon', 'titel', 'tekst'), s)) | ({'accent': True} if len(s) > 3 else {}) for s in stappen]}
+def keuze(titel, opties, **kw): return {'type': 'keuze', 'titel': titel, 'opties': [{'label': a, 'resultaat': b, **({'kleur': c} if c else {})} for a, b, c in opties], **kw}
+BENADERING = 'In euro, benadering op basis van jaarcijfers. Het verleden is geen belofte voor de toekomst.'
+
+# Reeksen die in de beelden nodig zijn
+WJ = {2015: 10.4, 2016: 10.7, 2017: 7.5, 2018: -4.1, 2019: 30.0, 2020: 6.3, 2021: 31.1, 2022: -12.8, 2023: 19.6, 2024: 26.6, 2025: 6.8}
+OJ = {2015: 1.0, 2016: 3.5, 2017: 1.5, 2018: -0.6, 2019: 5.6, 2020: 4.0, 2021: -1.4, 2022: -14.3, 2023: 5.9, 2024: 1.6, 2025: 2.5}
+def cum(jaar):
+    v, out = 100, [100]
+    for j in range(2016, 2026): v *= 1 + jaar[j] / 100; out.append(round(v, 1))
+    return out
+pos = lambda i, n: round(i / (n - 1), 3)
+
+# ---------- Per level: beelden bij zin-index, rustpunten, simulatie, tekstverbeteringen ----------
+C = {}
+C[2] = dict(
+    start=emoji('❄️', 'Een sneeuwbal van geld', 'Hij rolt vanzelf verder.'),
+    badge='❄️',
+    beelden={1: {0: staven('Winst per jaar op € 100 aan 7%', [{'label': f'j{k}', 'waarde': round(7 * 1.07 ** (k - 1), 2), 'tekst': f'{7 * 1.07 ** (k - 1):.0f}'} for k in range(1, 11)],
+                          eenheid='€', opeenvolgend=True, tempo=300, hoogte=110, onder=[{'label': 'start', 'waarde': '€ 100'}, {'label': 'na 10 jaar', 'waarde': '± € 197'}],
+                          voetnoot='Winst in euro, jaar 1 tot 10. Elk jaar iets meer.'),
+                 5: {'type': 'lijnen', 'titel': '€ 100 aan 7% over 30 jaar', 'series': [
+                     {'naam': 'rente op rente', 'groei': 7, 'start': 100, 'jaren': 30, 'eindLabel': '€ 761'},
+                     {'naam': 'enkelvoudige rente', 'punten': [100 + 7 * j for j in range(31)], 'kleur': 'grijs', 'stippel': True, 'eindLabel': '€ 310'}],
+                     'xLabels': ['start', '15 jaar', '30 jaar']}},
+             2: {0: {'type': 'lijnen', 'titel': 'Anna en Ben: allebei € 100 aan 7%', 'series': [
+                     {'naam': 'Anna (start op 15)', 'punten': [round(100 * 1.07 ** (a - 15), 1) for a in range(15, 66)], 'eindLabel': '± € 2.950'},
+                     {'naam': 'Ben (start op 35)', 'punten': [0 if a < 35 else round(100 * 1.07 ** (a - 35), 1) for a in range(15, 66)], 'kleur': 'navy', 'eindLabel': '± € 760'}],
+                     'xLabels': ['15 jaar', '35', '65 jaar'], 'duur': 3000}}},
+    wacht={1: [3]},
+    sim=dict(type='sneeuwbal', sleutels={'Coach': 'start', 'Coach als de jaren boven 30 gaan': 'steil', 'Coach als de schakelaar op winst opnemen staat': 'opnemen',
+                                         'Coach als het rendement op 0 staat': 'nul', 'Coach als iemand de jaren verdubbelt': 'verdubbel'}),
+    fixes=[('Stel: je belegt 100 euro en je haalt 7 procent per jaar. Na een jaar heb je 7 euro winst.',
+            'Stel: je belegt 100 euro en je haalt 7 procent per jaar. Wat een belegging per jaar opbrengt, heet het rendement. Na een jaar heb je 7 euro winst.'),
+           ('Daarover gaat level 5.', 'Dat leggen we je later nog uit.'),
+           ('Dat zie je terug in level 8.', 'Daar komen we later op terug.')])
+C[3] = dict(
+    start=emoji('🍟', 'Frituur De Gouden Friet', 'Een verzonnen frituur'), badge='🍟',
+    beelden={1: {0: {'type': 'raster', 'titel': 'De frituur in 200 stukjes van € 100', 'totaal': 200, 'kolommen': 20, 'aan': 100, 'jij': 0,
+                     'legende': [{'kleur': 'accent', 'tekst': 'te koop'}, {'kleur': 'navy', 'tekst': 'jouw stukje'}, {'kleur': 'zacht', 'tekst': 'houdt de eigenares'}]},
+                 2: kaarten([('🍟', 'De Gouden Friet', '200 stukjes'), ('🏢', 'Groot bedrijf', 'miljoenen stukjes'), ('🏛️', 'De beurs', 'waar je ze koopt en verkoopt')], 'Van frituur tot beurs', opeenvolgend=True),
+                 3: vergelijk(('🍕', '8 stukken', ['€ 2 per stuk']), ('🍕', '80 stukken', ['€ 0,20 per stuk']), 'Twee even grote pizza’s',
+                              'De hele pizza is in beide gevallen € 16 waard. Wat telt, is wat het hele bedrijf waard is.')},
+             2: {0: stroom('Van friet tot winst', [('💶', 'Omzet', 'alles wat binnenkomt'), ('🥔', 'Kosten', 'aardappelen, olie, loon, huur'),
+                                                 ('⭐', 'Winst', 'wat overblijft', 1), ('🔀', 'Twee keuzes', 'dividend voor de aandeelhouders, of terug in de frituur')]),
+                 3: vergelijk(('📈', 'Voor het dividend', ['aandeel € 100', 'op je rekening € 0'], False), ('💶', 'Na het dividend', ['aandeel ± € 98', 'op je rekening € 2'], True),
+                              'Een dividend is geen gratis geld', 'In beide gevallen heb je samen € 100.')},
+             3: {0: teller('Je stukje van € 100', [{'label': 'Je kocht een stukje', 'waarde': 100}, {'label': 'De tweede frituur loopt niet', 'waarde': 60},
+                                                  {'label': 'Er komen schulden bij', 'waarde': 20}, {'label': 'Failliet', 'waarde': 1, 'sub': 'Meer dan € 100 verlies je niet.'}], eenheid='€', tempo=1300)}},
+    sim=dict(type='frituur', start='Nu ben jij aandeelhouder. Je hebt één aandeel van 100 euro in De Gouden Friet. Vijf jaar lang gebeurt er van alles, en twee keer mag jij mee stemmen.',
+             sleutels={'Coach na een dividend': 'dividend', 'Coach na een investering': 'investering', 'Coach bij een faillissement': 'failliet', 'Coach als de frituur groeit': 'groei'}),
+    fixes=[('Hoe dat werkt, zie je in level 4.', 'Hoe dat werkt, leggen we je later nog uit.'),
+           ('Let wel: jij verdient aan een hogere koers of aan een dividend, niet rechtstreeks aan de winst. Hoe die koers tot stand komt, zie je in level 4.',
+            'Let wel: jij verdient aan een hogere prijs voor je stukje, de koers, of aan een dividend, niet rechtstreeks aan de winst. Hoe die koers tot stand komt, leggen we je later nog uit.'),
+           ('Hoe je dat slim spreidt, leer je in level 6.', 'Hoe je dat slim spreidt, leggen we je later nog uit.'),
+           ('zoals wie het bedrijf geld leende.', 'zoals wie het bedrijf geld leende: de obligatiehouders.'),
+           ('Een lening aan een bedrijf heet een obligatie; die komt in level 10.', 'Een lening aan een bedrijf heet een obligatie; daarover later meer.'),
+           ('Daarom spreid je over veel bedrijven (level 6).', 'Daarom spreid je beter over veel bedrijven.')])
+C[4] = dict(
+    start=emoji('📈', 'Koersen op het scherm', 'Ze gaan op en neer.'), badge='📈',
+    beelden={1: {0: kaarten([('🙋', 'Verkopers', 'willen verkopen'), ('🏛️', 'Euronext Brussel', 'de markt in het midden'), ('🛒', 'Kopers', 'willen kopen')], 'De beurs is een markt',
+                            opeenvolgend=True, voetnoot='Andere beurzen: Amsterdam, Parijs, Frankfurt, New York.')},
+             2: {0: vergelijk(('🛒', 'Kopers bieden', ['€ 98', '€ 99', '€ 100']), ('🙋', 'Verkopers vragen', ['€ 100', '€ 101', '€ 102']), 'Een veiling van het aandeel',
+                              'Ze raken elkaar bij € 100: dat is de koers.'),
+                 2: teller('De koers van De Gouden Friet', [{'label': 'Kopers en verkopers zijn het eens', 'waarde': 100}, {'label': 'Er komen kopers bij', 'waarde': 101},
+                                                           {'label': 'Nog meer kopers', 'waarde': 102}, {'label': 'Meer kopers dan verkopers', 'waarde': 103, 'sub': 'Aan de frituur veranderde niets.'}],
+                           eenheid='€', tempo=1100)},
+             3: {0: kaarten([('🧑', 'Jij', 'geeft een opdracht'), ('🚪', 'De broker', 'brengt ze naar de beurs'), ('🏛️', 'De beurs', 'koper en verkoper vinden elkaar')], 'Zo koop je', opeenvolgend=True),
+                 1: lijst('Kassabon van een aankoop (voorbeeld)', [('Aankoop', '€ 300,00'), ('Transactiekost broker', '€ 1,00'), ('Beurstaks 0,12%', '€ 0,36')], ('Samen', '€ 301,36'))}},
+    sim=dict(type='broker', start='Nu koop je zelf, met nepgeld, in een nagebootste broker-app. Volg telkens het knipperende knopje.',
+             sleutels={'Coach bij stap 2': 'beurs', 'Coach bij stap 3': 'biedLaat', 'Coach bij de limiet van €10,95': 'limietLaag', 'Coach bij de limiet van €11,05': 'limietHoog',
+                       'Coach bij stap 5': 'overzicht', 'Coach na stap 5': 'na'}),
+    fixes=[('Alleen verkoop je hier geen groenten, maar aandelen en ETF’s.',
+            'Alleen verkoop je hier geen groenten, maar aandelen en ETF’s. Een ETF is een mandje met aandelen van veel bedrijven tegelijk; daarover later meer.')])
+n240 = 240
+C[5] = dict(
+    start=emoji('🌊', 'Op en neer, en toch vooruit'), badge='🌊',
+    beelden={1: {0: keuze('Je wereldaandelen-ETF na een maand', [('Verkopen', 'Je hebt nu € 800 cash. Het verlies van € 200 staat vast.', 'fout'),
+                                                                  ('Laten staan', 'Je bezit is nu € 800 waard, maar het verlies staat nog niet vast. De koers kan ook weer stijgen.', None)],
+                          icoon='📉', waarde='€ 1.000 → € 800', tekst='Wat doe je?')},
+             2: {0: {'type': 'lijnen', 'titel': 'Twintig jaar wereldaandelen (start € 1.000)', 'series': [{'bron': 'wereldMaand', 'van': [2006, 1], 'tot': [2025, 12], 'start': 1000}],
+                     'xLabels': ['2006', '2015', '2025'], 'duur': 3000, 'markers': [
+                         {'positie': pos(37, n240), 'label': '2008', 'tekst': '2008: in één jaar ongeveer 40% lager. Het duurde jaren voor het oude niveau terug was.'},
+                         {'positie': pos(170, n240), 'label': '2020', 'tekst': '2020, corona: in een paar weken ongeveer een derde lager. Binnen het jaar was het oude niveau terug.'},
+                         {'positie': pos(200, n240), 'label': '2022', 'tekst': '2022: over het hele jaar ongeveer 13% lager.'}], 'voetnoot': BENADERING}},
+             3: {0: staven('Hoeveel schommelt het meestal per jaar?', [{'label': 'spaargeld', 'waarde': 0.5, 'tekst': '± 0%'}, {'label': 'obligaties', 'waarde': 5, 'tekst': '± 5%'},
+                                                                        {'label': 'aandelen', 'waarde': 15, 'tekst': '± 15%'}, {'label': 'bitcoin', 'waarde': 60, 'tekst': '± 60%', 'accent': True}],
+                         voetnoot='Afgeronde voorbeelden van de normale schommeling per jaar.'),
+                 1: emoji('💰', 'Geld dat je lang kan missen', 'Alleen dat geld beleg je.')}},
+    wacht={2: [2]},
+    sim=dict(type='blijven', start='Nu speel je twintig jaar af als een film. Je start met 1.000 euro. Bij elke grote daling pauzeert de film en kies jij: blijven of verkopen.',
+             sleutels={'Coach bij de eerste pauze': 'pauze', 'Coach als iemand verkoopt': 'verkoopt', 'Coach als iemand blijft': 'blijft', 'Coach op het einde': 'einde'}),
+    fixes=[('Sinds 1900 brachten aandelen wereldwijd meer op dan sparen of obligaties, met dalingen zoals deze onderweg.',
+            'Sinds 1900 brachten aandelen wereldwijd meer op dan sparen of obligaties, met dalingen zoals deze onderweg. Obligaties zijn leningen aan landen of bedrijven; daarover later meer.'),
+           ('aandelen nog meer, en bitcoin het meest.', 'aandelen nog meer, en bitcoin, een digitale munt, het meest.'),
+           ('Deze volgorde is de basis van de risicoladder die je in level 16 terugziet.', 'Deze volgorde zie je later nog terug op de risicoladder.')])
+C[6] = dict(
+    start=emoji('🧺', 'Alle eieren in één mand?'), badge='🥚',
+    beelden={1: {0: keuze('Eén mand of tien manden?', [('Laat de grote mand vallen', '💥 Alle tien eieren zijn stuk.', 'fout'), ('Laat één kleine mand vallen', 'Eén ei is stuk, de andere negen zijn heel.', 'juist')],
+                          icoon='🧺🥚', tekst='Links één mand met tien eieren, rechts tien manden met elk één ei.')},
+             2: {0: kaarten([('🇧🇪', 'BEL20', '20 grote bedrijven op de beurs van Brussel'), ('🇪🇺', 'Euro Stoxx 50', '50 grote bedrijven uit de eurozone'),
+                             ('🇺🇸', 'S&P 500', '500 grote Amerikaanse bedrijven'), {'icoon': '🌍', 'titel': 'Wereldaandelen-ETF', 'tekst': '± 8.000 bedrijven uit de hele wereld', 'accent': True}],
+                            'Indexen: lijsten van bedrijven', kolommen=2, opeenvolgend=True)},
+             3: {0: vergelijk(('✨', 'Glimmend product', ['Hoe verdient dit geld?', 'Snel gestegen, iemand raadt het aan']), ('🌍', 'Brede ETF', ['Een stukje van ± 8.000 bedrijven', 'In een paar zinnen uit te leggen'], True),
+                              'Snap je het?'),
+                 2: {'type': 'raster', 'titel': 'Ongeveer 4 op de 100 aandelen waren steraandelen', 'totaal': 100, 'kolommen': 20, 'aan': 4,
+                     'legende': [{'kleur': 'accent', 'tekst': 'steraandeel'}], 'voetnoot': 'Amerikaanse beursbedrijven van 1926 tot 2016 (onderzoek van Hendrik Bessembinder).'}}},
+    wacht={3: [2]},
+    sim=dict(type='spreiding', sleutels={'Coach bij het kiezen': 'start', 'Coach op het einde': 'einde', 'Coach na een paar keer': 'naPaarKeer'}),
+    fixes=[('In level 7 kijk je wat er precies in zit.', 'Wat er precies in zit, bekijken we later.')])
+C[7] = dict(
+    start=emoji('🌍', 'Wat zit er in het mandje?'), badge='🌍',
+    beelden={1: {0: vergelijk(('🗺️', 'MSCI World (IWDA)', ['23 ontwikkelde landen', '± 1.300 bedrijven', 'zonder China, India, Brazilië']),
+                              ('🌍', 'MSCI ACWI IMI (IMIE)', ['47 landen, ook groeilanden', '± 8.000 bedrijven', 'ook kleinere bedrijven'], True), 'Twee keer ‘wereld’')},
+             2: {0: staven('Waar gaat € 100 in de wereldaandelen-ETF naartoe?', [{'label': 'VS', 'waarde': 63, 'accent': True}, {'label': 'Japan', 'waarde': 6}, {'label': 'Taiwan', 'waarde': 3},
+                                                                                {'label': 'VK', 'waarde': 3}, {'label': 'Canada', 'waarde': 3}, {'label': 'rest', 'waarde': 22}],
+                           eenheid='€', voetnoot='Afgerond. De app toont later de cijfers uit het laatste factsheet, met de datum erbij.'),
+                 3: teller('Japan', [{'label': 'Eind 1989', 'tekst': 'grootste beurs', 'sub': 'van de wereld'}, {'label': 'Daarna', 'tekst': 'jaren lager'},
+                                     {'label': '2024', 'tekst': 'terug even hoog', 'sub': '34 jaar wachten'}], tempo=1500),
+                 5: kaarten([('🇧🇪', 'België', 'zit erin, met een klein stukje'), ('🇪🇺', 'Een Europa-ETF erbij?', 'extra gewicht op Europa, geen extra spreiding')], 'Spreiden gaat over wat erin zit')},
+             3: {0: kaarten([('🌍', 'Wereldaandelen-ETF', 'een index van aandelen uit de hele wereld'), ('📄', 'Obligatie-ETF', 'een index van obligaties'),
+                             ('💻', 'ETF op de Nasdaq-100', '100 grote bedrijven op de Amerikaanse technologiebeurs'), ('🥇', 'Goud', 'volgt de goudprijs'), ('₿', 'Bitcoin', 'volgt de bitcoinprijs')],
+                            'Wat volgt elke belegging?', voetnoot='Er bestaan duizenden ETF’s; dit zijn maar voorbeelden.') | {'rijen': True},
+                 2: vergelijk(('💵⬇️', 'De dollar daalt', ['de ETF is in euro minder waard']), ('💵⬆️', 'De dollar stijgt', ['de ETF is in euro meer waard']), 'Dollar en euro')}},
+    wacht={2: [5]},
+    sim=dict(type='wereldkaart', sleutels={'Coach bij de start': 'start', 'Coach na de opdrachten': 'na'}),
+    fixes=[('Daarover meer in level 10.', 'Daarover later meer.'), ('Hoe je daarin belegt, zie je in level 11 en 12.', 'Hoe je daarin belegt, leggen we je later nog uit.')])
+C[8] = dict(
+    start=emoji('🍰', 'Telkens een klein hapje', 'Kosten komen elk jaar terug.'), badge='🔍',
+    beelden={1: {0: lijst('Aankoop van € 300 in een ETF', [('Transactiekost → broker', '€ 1,00'), ('Beurstaks → overheid', '€ 0,36'), ('Jaarlijkse kost (TER) → beheerder', '± € 0,60 per jaar')])},
+             2: {0: {'type': 'lijnen', 'titel': '€ 10.000, 30 jaar, 7% per jaar vóór kosten', 'series': [
+                     {'naam': 'brede ETF (0,2% per jaar)', 'groei': 7, 'kost': 0.2, 'start': 10000, 'jaren': 30, 'eindLabel': '± € 72.000'},
+                     {'naam': 'fonds (1,8% per jaar en 2% instap)', 'groei': 7, 'kost': 1.8, 'instap': 2, 'start': 10000, 'jaren': 30, 'kleur': 'fout', 'eindLabel': '± € 45.000'}],
+                     'xLabels': ['start', '30 jaar'], 'duur': 3000, 'voetnoot': 'Rekenvoorbeeld, geen voorspelling.'}},
+             3: {0: vergelijk(('🏦', 'Fonds via de bank', ['instapkost, bv. 2%', 'jaarlijks vaak 1,5 à 2%']), ('💻', 'Brede ETF via een broker', ['€ 1 à € 3 per aankoop', 'beurstaks 0,12%', 'jaarlijks vaak 0,1 à 0,3%'], True),
+                              'Twee manieren om te beleggen'),
+                 4: kaarten([('🧮', '€ 3 op € 50', '6% gaat meteen naar kosten'), ('🧮', '€ 3 op € 300', '1% gaat naar kosten')], 'Vaste kosten bij kleine bedragen')}},
+    wacht={1: [3]},
+    sim=dict(type='kostenschuif', sleutels={'Coach bij de start': 'start', 'Coach na de opdracht': 'na'}),
+    fixes=[('Of dat extra werk zich gemiddeld terugbetaalt, zie je in level 9.', 'Of dat extra werk zich gemiddeld terugbetaalt, bekijken we later.')])
+C[9] = dict(
+    start=emoji('🚴', 'Beheerder tegen index', 'Wie wint de wedstrijd?'), badge='🌴',
+    beelden={1: {0: vergelijk(('🧑‍💼', 'Actief beheerd fonds', ['een beheerder kiest', 'jaarlijks ± 1,5 à 2%']), ('📋', 'Indexfonds of ETF', ['koopt de hele lijst', 'jaarlijks ± 0,1 à 0,3%'], True), 'Kiezen of volgen')},
+             2: {0: {'type': 'raster', 'titel': 'Na 15 jaar versloeg ongeveer 1 op 10 fondsen zijn index', 'totaal': 10, 'kolommen': 10, 'aan': 1, 'kleur': 'juist',
+                     'legende': [{'kleur': 'juist', 'tekst': 'versloeg de index'}, {'kleur': 'zacht', 'tekst': 'deed het minder goed'}], 'voetnoot': 'Bron: SPIVA, S&P Dow Jones Indices (Amerikaanse aandelenfondsen).'},
+                 2: teller('De ranglijst schuift', [{'label': 'Dit jaar', 'tekst': '🦊 nummer 1'}, {'label': 'Volgend jaar', 'tekst': '🦊 nummer 6'}, {'label': 'Het jaar erna', 'tekst': '🦊 nummer 4'}],
+                           tempo=1400, voetnoot='Verzonnen voorbeeld.')},
+             3: {0: kaarten([('🌍', 'Brede ETF’s'), ('📅', 'Regelmatig bijleggen'), ('🙉', 'Niet verkopen door nieuws'), ('⏳', 'Tijd')], '🌴 De hangmatbelegger', kolommen=2, opeenvolgend=True)}},
+    sim=dict(type='beheerders', start='Tien verzonnen beheerders en de index starten elk met 1.000 euro. Kijk hoe ze het jaar na jaar doen.',
+             sleutels={'Coach bij de pauze': 'pauze', 'Coach op het einde': 'einde'}),
+    fixes=[])
+C[10] = dict(
+    start=emoji('📝', 'Ik beloof terug te betalen'), badge='📜',
+    beelden={1: {0: kaarten([('↗️', 'Jaar 0', '− € 1.000: je leent uit'), ('💶', 'Jaar 1', '+ € 30'), ('💶', 'Jaar 2', '+ € 30'), ('💶', 'Jaar 3', '+ € 30'), ('💶', 'Jaar 4', '+ € 30'),
+                             {'icoon': '🎉', 'titel': 'Jaar 5', 'tekst': '+ € 30 en je € 1.000 terug', 'accent': True}], 'Een obligatie van € 1.000 aan 3%', kolommen=3, opeenvolgend=True)},
+             2: {0: kaarten([('🏛️', 'Sterk land', 'AAA · lage rente'), ('🏢', 'Stabiel bedrijf', 'A · iets hogere rente'), ('🏚️', 'Bedrijf met veel schulden', 'BB · hogere rente')], 'Aan wie leen je?',
+                            opeenvolgend=True, voetnoot='Meer kans dat je je geld niet terugkrijgt → meer rente.')},
+             3: {0: {'type': 'lijnen', 'titel': '€ 100 over 10 jaar', 'series': [{'naam': 'wereldaandelen', 'punten': cum(WJ)}, {'naam': 'wereldobligaties', 'punten': cum(OJ), 'kleur': 'navy'}],
+                     'xLabels': ['2015', '2020', '2025'], 'voetnoot': BENADERING}},
+             4: {0: kaarten([('⬆️', 'De rente stijgt', 'bestaande obligaties dalen in waarde'), ('⬇️', 'De rente daalt', 'bestaande obligaties stijgen in waarde')], '⚖️ De rentewip')}},
+    sim=dict(type='rentewip', sleutels={'Coach bij de start': 'start', 'Coach na het schuiven': 'naSchuiven', 'Coach op het einde': 'einde'}),
+    fixes=[])
+C[11] = dict(
+    start=emoji('🥇', 'Al duizenden jaren gewild'), badge='🥇',
+    beelden={1: {0: vergelijk(('🏭', 'Een bedrijf', ['maakt producten', 'maakt winst, betaalt soms dividend']), ('🥇', 'Goud', ['ligt stil in een kluis', 'geen winst, geen rente']), 'Werkt het?')},
+             2: {0: staven('Wereldaandelen en goud in drie jaren', [{'label': '2008 aandelen', 'waarde': 38, 'tekst': '−38%', 'kleur': 'fout'}, {'label': '2008 goud', 'waarde': 11, 'tekst': '+11%', 'accent': True},
+                                                                     {'label': '2013 aandelen', 'waarde': 21, 'tekst': '+21%', 'kleur': 'juist'}, {'label': '2013 goud', 'waarde': 31, 'tekst': '−31%', 'kleur': 'fout'},
+                                                                     {'label': '2022 aandelen', 'waarde': 13, 'tekst': '−13%', 'kleur': 'fout'}, {'label': '2022 goud', 'waarde': 6, 'tekst': '+6%', 'accent': True}],
+                         voetnoot='In euro, afgerond (benadering). De app toont later de cijfers uit de koershistoriek.')},
+             3: {0: {'type': 'lijnen', 'titel': 'De goudprijs sinds 1980', 'series': [{'bron': 'goud'}], 'xLabels': ['1980', '2000', '2026'], 'duur': 3000, 'markers': [
+                     {'positie': pos(10, 47), 'label': '1980–2000', 'tekst': '1980–2000: twintig jaar na de top was goud nog ongeveer een derde waard. Wie op de top kocht, wachtte meer dan 25 jaar.'},
+                     {'positie': pos(45, 47), 'label': '2024–2026', 'tekst': '2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager.'}],
+                     'voetnoot': 'Goudprijs, benadering op basis van jaarcijfers.'}},
+             4: {0: kaarten([('🥇', 'Goud-ETC', 'volgt de goudprijs · kleine jaarlijkse kost · risicoscore meestal 4 op 7'), ('🏦', 'Bij een bewaarder', 'echte goudstaven in een kluis')], 'Goud zonder goudstaaf')}},
+    wacht={3: [2]},
+    sim=dict(type='goudcrisis', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
+    fixes=[('In level 14 kom je daar nog op terug.', 'Daar komen we later nog op terug.'),
+           ('zoals je in level 12 ook bij bitcoin ziet', 'zoals je later ook bij bitcoin ziet')])
+C[12] = dict(
+    start=emoji('🪙', 'Bitcoin', 'Een munt die op en neer stuitert'), badge='🌡️',
+    beelden={1: {0: kaarten([('🖥️', 'Duizenden computers', 'houden samen bij wie wat heeft'), ('🔢', 'Maximaal 21 miljoen', 'er kunnen er nooit meer bestaan'), ('🥇', 'Zoals goud', 'geen winst, geen rente')],
+                            'Wat is bitcoin?', opeenvolgend=True)},
+             2: {0: {'type': 'lijnen', 'titel': 'De bitcoinprijs sinds 2015', 'log': True, 'series': [{'bron': 'bitcoin'}], 'xLabels': ['2015', '2020', '2026'], 'duur': 3000, 'markers': [
+                     {'positie': pos(9, 31), 'label': '2018', 'tekst': '2018: meer dan 80% lager dan de top van eind 2017.'},
+                     {'positie': pos(19, 31), 'label': '2022', 'tekst': '2022: ongeveer driekwart lager dan de top van 2021.'},
+                     {'positie': 1, 'label': '2026', 'tekst': 'December 2026: meer dan 60% lager dan het record van oktober 2025.'}],
+                     'voetnoot': 'In euro, benadering. Logaritmische schaal: elke stap omhoog is een vermenigvuldiging.'}},
+             3: {0: kaarten([('₿', 'Bitcoin-ETP', 'volgt de bitcoinprijs · kleine jaarlijkse kost · risicoscore meestal 6 op 7')], 'Bitcoin via de beurs', kolommen=1)}},
+    wacht={2: [2]},
+    sim=dict(type='instap', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
+    fixes=[])
+C[13] = dict(
+    start=emoji('📱', '€ 300 wordt € 5.000!', 'Te mooi om waar te zijn?'), badge='🕵️',
+    beelden={1: {0: kaarten([('🚨', 'Veel winst, geen risico'), ('⏰', 'Haast: beslis vandaag nog')], 'Twee alarmsignalen', kolommen=2, opeenvolgend=True)},
+             2: {0: vergelijk(('🚗', 'Wat je ziet', ['een dure auto', '‘dit aandeel gaat zeker verdubbelen’']), ('🙈', 'Wat je niet ziet', ['de verliezen die hij niet postte', 'een betaling van een bedrijf', 'duizend volgers die tegelijk kopen'], True),
+                              'Een finfluencer'),
+                 2: kaarten([('🗨️', '‘Ik won 40% met dat aandeel’'), ('🗨️', '‘Mijn crypto verdubbelde’'), ('🗨️', '‘Ik zat er net op tijd in’'),
+                             {'icoon': '💭', 'titel': '‘Dat andere aandeel halveerde’', 'tekst': 'zegt niemand'}, {'icoon': '💭', 'titel': '‘Ik verkocht te laat’', 'tekst': 'zegt niemand'}],
+                            'Op een feest', opeenvolgend=True) | {'rijen': True}}},
+    wacht={2: [2]},
+    sim=dict(type='fraude', sleutels={'Coach bij de start': 'start', 'Coach na bericht 1': 'na1', 'Coach na bericht 2': 'na2', 'Coach na bericht 3': 'na3'}),
+    fixes=[])
+C[14] = dict(
+    start=emoji('🧠', 'Verkopen! Kopen!', 'Wat gebeurt er in je hoofd?'), badge='🧘',
+    beelden={1: {0: {'type': 'lijnen', 'titel': '📱 Beurs zakt 30%', 'series': [{'bron': 'wereldMaand', 'van': [2019, 6], 'tot': [2021, 6], 'start': 1000}], 'xLabels': ['2019', '2020', '2021'],
+                     'markers': [{'positie': pos(9, 25), 'label': 'corona', 'tekst': '2020: in een paar weken ongeveer een derde lager, en binnen het jaar terug.'}], 'voetnoot': BENADERING}},
+             2: {0: emoji('🐑🐑🐑', 'Stijgt al maanden!', 'Met de kudde meelopen voelt veilig.')},
+             3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m} (koers {k})', 'waarde': round(50 / k, 1), 'tekst': f"{f'{50 / k:.1f}'.replace('.', ',')} st."}
+                                                                               for m, k in [('jan', 10), ('feb', 8), ('maa', 6), ('apr', 8), ('mei', 10), ('jun', 12)]],
+                         opeenvolgend=True, tempo=450, voetnoot='Verzonnen koersen, ter illustratie.'),
+                 4: 'strategieen'},
+             4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de sneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de sneeuwbal rolt verder', '🏠 verkopen voor een doel'], True),
+                              'Je ETF staat 30% hoger')}},
+    wacht={4: [2]},
+    sim=None, fixes=[])
+C[15] = dict(
+    start=emoji('🥧', 'Wie krijgt welk stukje?', 'jij · broker · fonds · overheid'), badge='🧮',
+    beelden={1: {0: lijst('Aankoop en verkoop van € 300 in een ETF', [('Aankoop: beurstaks 0,12%', '€ 0,36'), ('Verkoop: beurstaks 0,12%', '€ 0,36')], ('Samen naar de overheid', '€ 0,72'))},
+             2: {0: staven('Winst bij verkoop in één jaar: € 12.000', [{'label': 'vrijgesteld', 'waarde': 10000, 'kleur': 'juist'}, {'label': 'belast aan 10%', 'waarde': 2000, 'kleur': 'fout'}],
+                           eenheid='€', onder=[{'label': 'belasting', 'waarde': '€ 200'}])},
+             3: {0: vergelijk(('💶', 'Uitkerende ETF', ['dividend op je rekening', '30% roerende voorheffing']), ('❄️', 'Kapitaliserende ETF', ['dividend terug in het mandje', 'geen roerende voorheffing'], True), 'Wat gebeurt er met het dividend?')},
+             4: {0: 'samHanne'}},
+    sim=None,
+    fixes=[('en ongeveer 625 euro naar de overheid', 'en ongeveer 650 euro naar de overheid')])
+C[16] = dict(
+    start=emoji('🪜', 'De risicoladder', 'Alles op een rij'), badge='🔑',
+    beelden={1: {0: {'type': 'ladder', 'titel': 'De risicoladder', 'treden': [
+                     {'icoon': '🏦', 'naam': 'Spaarrekening', 'level': 'level 1', 'score': 0}, {'icoon': '📄', 'naam': 'Wereldobligaties', 'level': 'level 10', 'score': 2},
+                     {'icoon': '🌍', 'naam': 'Wereldaandelen', 'level': 'level 6 en 7', 'score': 4}, {'icoon': '🥇', 'naam': 'Goud', 'level': 'level 11', 'score': 4},
+                     {'icoon': '💻', 'naam': 'Nasdaq-100', 'level': 'level 7', 'score': 5}, {'icoon': '₿', 'naam': 'Bitcoin', 'level': 'level 12', 'score': 6}],
+                     'voetnoot': 'Bron: het essentiële-informatiedocument (EID) van elke belegging.'}},
+             2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (voorbeeld, 10 jaar)', 'kolommen': ['', 'Score', 'Per jaar', 'Schommeling', 'Slechtste jaar'],
+                     'rijen': [[a, b, c.replace(' ', '\u00a0'), d.replace(' ', '\u00a0'), e.replace(' ', '\u00a0')] for a, b, c, d, e in [
+                         ['Spaarrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 0%', '± 5%', '−14% (2022)'], ['Aandelen', '4/7', '± 11%', '± 14%', '−13% (2022)'],
+                         ['Goud', '4/7', '± 12%', '± 15%', '−1% (2017)'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28% (2022)'], ['Bitcoin', '6/7', '± 55%', '± 60%', '−72% (2018)']]],
+                     'voetnoot': 'Voorbeeldcijfers in euro; de app rekent ze later zelf uit. Het verleden is geen belofte voor de toekomst.'}},
+             3: {0: 'watPast'}},
+    wacht={1: [2]},
+    sim=None, fixes=[])
+
+
+def maak(md):
+    lessen, vragen, kraken = ld.lees_lesteksten(md), ld.lees_vragen(md), ld.lees_kraken(md)
+    wijzigingen = []
+    for n in range(2, 17):
+        L, cfg = lessen[n], C[n]
+        def fix(t, waar):
+            for oud, nieuw in cfg['fixes']:
+                if oud in t:
+                    t = t.replace(oud, nieuw); wijzigingen.append({'level': n, 'waar': waar, 'oud': oud, 'nieuw': nieuw})
+            return t
+        uit = {'level': n, 'titel': L['titel'], 'badge': L.get('badge', ''), 'badgeIcoon': cfg['badge'], 'duur': L['duur'], 'stem': False,
+               'start': {'visual': cfg['start'], 'coach': [{'id': f'l{n}-start-1', 'tekst': fix(L['start']['coach'], 'les')}]},
+               'terugblik': {'id': f'l{n}-terug-1', 'tekst': L.get('terugblik', 'Eerst twee vragen van de vorige levels.')}, 'blokjes': []}
+        for b, B in enumerate(L['blokjes'], 1):
+            zinnen = [z for K in B['kaarten'] for z in K['coach']]
+            beelden = cfg.get('beelden', {}).get(b, {})
+            wacht = set(cfg.get('wacht', {}).get(b, []))
+            kaarten_uit, huidige = [], None
+            for i, z in enumerate(zinnen):
+                if i in beelden or huidige is None:
+                    huidige = {'visual': beelden.get(i), 'coach': []}; kaarten_uit.append(huidige)
+                regel = {'id': f'l{n}-b{b}-{i + 1}', 'tekst': fix(z['tekst'], 'les')}
+                if z['verdieping']: regel['verdieping'] = True
+                if i in wacht and i not in beelden: regel['wachtVoor'] = True
+                huidige['coach'].append(regel)
+            blok = {'titel': B['titel'], 'kaarten': kaarten_uit, 'vragen': B['vragen'], 'extra': B['extra']}
+            if B['enkelVerdieping']: blok['enkelVerdieping'] = True
+            uit['blokjes'].append(blok)
+        S, sc = L['sim'], cfg.get('sim')
+        if S and sc:
+            coach, k = {}, 0
+            if sc.get('start'): coach['start'] = {'id': f'l{n}-sim-0', 'tekst': sc['start']}
+            for r in S['regels']:
+                sleutel = sc['sleutels'].get(r['label'])
+                if sleutel:
+                    k += 1; coach[sleutel] = {'id': f'l{n}-sim-{k}', 'tekst': fix(r['tekst'], 'les')}
+            uit['simulatie'] = {'titel': S['titel'], 'type': sc['type'], 'coach': coach, **({'enkelVerdieping': True} if S['enkelVerdieping'] else {})}
+        uit['afsluiting'] = {'coach': {'id': f'l{n}-einde-1', 'tekst': fix(L['afsluiting'], 'les')}}
+        K = kraken[n]
+        uit['kraken'] = {'voorGetal': {'id': f'l{n}-kraak-1', 'tekst': K['voorGetal']}, 'titel': K['titel'], 'naKlik': {'id': f'l{n}-kraak-3', 'tekst': K['naKlik']},
+                         **({'naGetal': {'id': f'l{n}-kraak-2', 'tekst': K['naGetal']}} if K['naGetal'] else {})}
+        uit['vragen'] = {c: {**v, 'vraag': fix(v['vraag'], 'vragen'), 'uitleg': fix(v['uitleg'], 'vragen'), 'opties': [fix(o, 'vragen') for o in v['opties']]} for c, v in vragen[n].items()}
+        uit['algemeen'] = {'extraIntro': {'id': 'alg-extra-1', 'tekst': 'Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust.'},
+                           'extraLaag': {'id': 'alg-extra-2', 'tekst': 'De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels.'},
+                           'herhaling': {'id': 'alg-herh-1', 'tekst': 'Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde.'},
+                           'herkansing': {'id': 'alg-herk-1', 'tekst': 'Deze vraag kwam al eens. Probeer opnieuw.'}}
+        # Controle: elke tekstverbetering moet ergens gebruikt zijn
+        for oud, _ in cfg['fixes']:
+            if not any(w['oud'] == oud and w['level'] == n for w in wijzigingen): print(f'!! level {n}: verbetering niet gevonden: {oud[:60]}')
+        with open(os.path.join(UIT, f'level{n}.json'), 'w', encoding='utf-8') as f:
+            json.dump(uit, f, ensure_ascii=False, indent=1); f.write('\n')
+    # unieke wijzigingen voor het document
+    uniek = []
+    for w in wijzigingen:
+        if not any(u['oud'] == w['oud'] and u['waar'] == w['waar'] for u in uniek): uniek.append(w)
+    with open(os.path.join(HIER, 'tekstwijzigingen.json'), 'w', encoding='utf-8') as f:
+        json.dump(uniek, f, ensure_ascii=False, indent=1)
+    print(f'{len(range(2, 17))} levels gemaakt, {len(uniek)} tekstwijzigingen.')
+
+if __name__ == '__main__':
+    maak(open(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/doc.md', encoding='utf-8').read())

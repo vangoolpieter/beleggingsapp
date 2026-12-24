@@ -145,6 +145,9 @@ h3 { font-size: 16px; font-weight: 800; }
 .staaf i.accent { background: var(--accent); }
 .staven.compact .staaf b { font-size: 14px; white-space: nowrap; }
 .sim { gap: 8px; padding: 12px 14px; }
+.met-sim { --ballon-h: clamp(80px, 14dvh, 130px); }
+.sim .groot-getal { font-size: 32px; }
+.sim .knop.klein-knop { min-height: 38px; font-size: 14px; padding: 0 12px; }
 .sim .schuif { gap: 0; }
 .sim input[type=range] { height: 28px; }
 .staaf span { font-size: 12.5px; color: var(--zacht); text-align: center; }
@@ -165,6 +168,68 @@ h3 { font-size: 16px; font-weight: 800; }
 input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 .voortgang { height: 14px; border-radius: 8px; background: var(--spoor); overflow: hidden; }
 .voortgang i { display: block; height: 100%; background: var(--accent); border-radius: 8px; transition: width .4s; }
+
+/* Bouwstenen voor de beelden van level 2 en verder */
+.groot-icoon { font-size: 44px; line-height: 1.1; text-align: center; }
+.kaartjes { display: grid; gap: 8px; }
+.kaartje { gap: 4px; }
+.kaartje b { font-size: 15px; line-height: 1.25; }
+.kaartje.accent, .vergelijk-kolom.accent, .stroomstap.accent { background: var(--accent-zacht); outline: 1.5px solid var(--accent); }
+.kaartje-icoon { font-size: 24px; line-height: 1; }
+.kaartje-waarde { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.vergelijk-kolom { gap: 4px; }
+.vergelijk-kolom b { font-size: 16px; line-height: 1.25; }
+.kaartjes.rijen .kaartje { display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; align-items: center; padding: 8px 10px; }
+.kaartjes.rijen .kaartje-icoon { grid-row: span 2; text-align: center; }
+.kaartjes.rijen .kaartje b { font-size: 14.5px; }
+.vergelijk-kolom span { font-size: 13.5px; color: var(--tekst); font-weight: 600; }
+.verborgen-zacht { opacity: 0; }
+.grafiek { width: 100%; height: auto; display: block; overflow: visible; }
+.grafiek .marker { cursor: pointer; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--zacht); font-weight: 600; }
+.legende i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 5px; vertical-align: -1px; background: var(--paneel-rand); }
+.grafiek-info { background: var(--fout-zacht); color: var(--tekst); font-size: 14px; font-weight: 600; text-align: left; }
+.bolletjes { display: grid; gap: 3px; }
+.bolletjes i { aspect-ratio: 1; border-radius: 999px; background: var(--paneel-rand); transition: background .3s; }
+.bon { gap: 6px; }
+.bonregel { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--rand); font-size: 15px; transition: opacity .3s; }
+.bonregel.totaal { border-bottom: 0; border-top: 2px solid var(--tekst); font-weight: 800; }
+.keuzeknoppen { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.keuzeknoppen.kolom { flex-direction: column; align-items: stretch; }
+.knop.tweede.gekozen, .chip.gekozen { border: 2px solid var(--navy); background: var(--accent-zacht); }
+.stroom { display: flex; flex-direction: column; gap: 4px; }
+.stroomstap { background: var(--spoor); border-radius: 12px; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; transition: opacity .3s; }
+.stroompijl { text-align: center; color: var(--zachter); font-weight: 800; line-height: 1; transition: opacity .3s; }
+.verhaal { display: flex; flex-direction: column; gap: 10px; }
+.telefoon-scherm { display: flex; flex-direction: column; gap: 10px; border: 2px solid var(--rand); border-radius: 18px; padding: 12px; min-height: 150px; }
+.zoekveld { border: 1.5px solid var(--rand); border-radius: 12px; padding: 10px 12px; font-weight: 700; color: var(--zacht); }
+.bedrijven { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bedrijf { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; border-radius: 12px; border: 1.5px solid var(--rand); background: var(--card); font-size: 20px; line-height: 1.1; }
+.bedrijf small { font-size: 10.5px; color: var(--zacht); font-weight: 600; }
+.bedrijf em { font-size: 11px; font-style: normal; font-weight: 800; min-height: 13px; }
+.bedrijf.gekozen { border: 2px solid var(--navy); background: var(--accent-zacht); }
+.bedrijf.stijgt em { color: var(--juist); } .bedrijf.daalt em { color: var(--fout); }
+.landen { display: flex; flex-wrap: wrap; gap: 6px; min-height: 60px; }
+.land { padding: 6px 10px; border-radius: 10px; font-weight: 700; font-size: 13.5px; background: color-mix(in srgb, var(--accent) calc(var(--sterkte) * 100%), var(--spoor)); }
+.land small { margin-left: 4px; font-weight: 600; opacity: .8; }
+.beheerders { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 13.5px; }
+.beheerder { display: flex; justify-content: space-between; padding: 4px 8px; border-radius: 8px; background: var(--spoor); }
+.beheerder.index { grid-column: 1 / -1; background: var(--paneel); font-weight: 800; }
+.beheerder.boven b { color: var(--juist); }
+.beheerder.jouw { outline: 2px solid var(--accent); }
+.bericht { background: var(--spoor); border-radius: 14px 14px 14px 4px; padding: 10px 12px; }
+.bericht small { color: var(--zacht); font-weight: 700; }
+.ladder { display: flex; flex-direction: column; gap: 6px; }
+.trede { display: flex; align-items: center; gap: 10px; background: var(--spoor); border-radius: 10px; padding: 3px 10px; transition: opacity .3s; }
+.trede b { font-size: 14px; }
+.trede > div:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.trede small { color: var(--zacht); font-size: 12px; }
+.trede-icoon { font-size: 22px; width: 28px; text-align: center; }
+.streepjes { display: flex; gap: 3px; }
+.streepjes i { width: 7px; height: 16px; border-radius: 2px; background: var(--rand); }
+.streepjes i.aan { background: var(--accent); }
+.klein-tabel { font-size: 11.5px; }
+.klein-tabel th, .klein-tabel td { padding: 6px 3px; }
 
 /* Leerpad */
 .levelrij { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--card);

@@ -60,17 +60,18 @@ export const speler = {
     this.stop();
     if (this.uit) { einde?.('stil'); return; }
     if (!ids?.length) { einde?.('klaar'); return; }
-    const sessie = { ids: [...ids], start, einde, pauze, gepauzeerd: false, env: null };
+    const sessie = { ids: [...ids], start, einde, pauze, gepauzeerd: false, env: null, gespeeld: 0 };
     huidige = sessie;
     const volgende = () => {
       if (huidige !== sessie) return;
       const id = sessie.ids.shift();
-      if (!id) { huidige = null; einde?.('klaar'); return; }
+      // Geen enkele opname gevonden (bv. een level zonder stem): dan geldt de leestijd, zoals met de stem uit.
+      if (!id) { huidige = null; einde?.(sessie.gespeeld ? 'klaar' : 'fout'); return; }
       const url = bestand(this.stem, id);
       sessie.env = null;
       enveloppe(url).then((e) => { if (huidige === sessie && el.src.endsWith(url)) sessie.env = e; });
       el.src = url;
-      el.onended = volgende;
+      el.onended = () => { sessie.gespeeld++; volgende(); };
       el.onerror = volgende;
       el.play().then(() => { if (huidige === sessie && !sessie.gepauzeerd) start?.(); })
         .catch(() => { if (huidige === sessie) { huidige = null; einde?.('fout'); } });

@@ -1,0 +1,508 @@
+{
+ "level": 2,
+ "titel": "De rentesneeuwbal",
+ "badge": "Sneeuwbalmaker",
+ "badgeIcoon": "❄️",
+ "duur": {
+  "basis": 12,
+  "verdieping": 15
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "❄️",
+   "titel": "Een sneeuwbal van geld",
+   "tekst": "Hij rolt vanzelf verder."
+  },
+  "coach": [
+   {
+    "id": "l2-start-1",
+    "tekst": "Level 2. Vandaag maken we een rentesneeuwbal. Geen echte sneeuwbal, wel een van geld. En die rolt vanzelf verder."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l2-terug-1",
+  "tekst": "Eerst even opwarmen met twee vragen van vorige keer."
+ },
+ "blokjes": [
+  {
+   "titel": "Rente op rente",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "staven",
+      "titel": "Winst per jaar op € 100 aan 7%",
+      "items": [
+       {
+        "label": "j1",
+        "waarde": 7.0,
+        "tekst": "7"
+       },
+       {
+        "label": "j2",
+        "waarde": 7.49,
+        "tekst": "7"
+       },
+       {
+        "label": "j3",
+        "waarde": 8.01,
+        "tekst": "8"
+       },
+       {
+        "label": "j4",
+        "waarde": 8.58,
+        "tekst": "9"
+       },
+       {
+        "label": "j5",
+        "waarde": 9.18,
+        "tekst": "9"
+       },
+       {
+        "label": "j6",
+        "waarde": 9.82,
+        "tekst": "10"
+       },
+       {
+        "label": "j7",
+        "waarde": 10.51,
+        "tekst": "11"
+       },
+       {
+        "label": "j8",
+        "waarde": 11.24,
+        "tekst": "11"
+       },
+       {
+        "label": "j9",
+        "waarde": 12.03,
+        "tekst": "12"
+       },
+       {
+        "label": "j10",
+        "waarde": 12.87,
+        "tekst": "13"
+       }
+      ],
+      "eenheid": "€",
+      "opeenvolgend": true,
+      "tempo": 300,
+      "hoogte": 110,
+      "onder": [
+       {
+        "label": "start",
+        "waarde": "€ 100"
+       },
+       {
+        "label": "na 10 jaar",
+        "waarde": "± € 197"
+       }
+      ],
+      "voetnoot": "Winst in euro, jaar 1 tot 10. Elk jaar iets meer."
+     },
+     "coach": [
+      {
+       "id": "l2-b1-1",
+       "tekst": "Stel: je belegt 100 euro en je haalt 7 procent per jaar. Wat een belegging per jaar opbrengt, heet het rendement. Na een jaar heb je 7 euro winst. Die laat je gewoon staan."
+      },
+      {
+       "id": "l2-b1-2",
+       "tekst": "Het tweede jaar krijg je 7 procent op 107 euro. Dat is al iets meer dan 7 euro. Je krijgt dus ook winst op je winst. Dat heet rente op rente, of de rentesneeuwbal."
+      },
+      {
+       "id": "l2-b1-3",
+       "tekst": "Kijk naar de sneeuwbal. Hoe dikker hij wordt, hoe meer sneeuw er elke keer aan blijft plakken. Na 10 jaar is je winst per jaar al bijna het dubbele van in het begin."
+      },
+      {
+       "id": "l2-b1-4",
+       "tekst": "Eerlijk is eerlijk: die 7 procent is een voorbeeld. Echte beleggingen stijgen niet elk jaar even hard, en soms dalen ze. Dat leggen we je later nog uit. Het idee van de sneeuwbal blijft wel kloppen.",
+       "wachtVoor": true
+      },
+      {
+       "id": "l2-b1-5",
+       "tekst": "Nog één ding. De sneeuwbal werkt het best als je de winst laat staan. Haal je elk jaar je winst eraf, dan blijft hij even klein. En hij rolt alleen zolang je belegd blijft: verkoop je, dan stopt hij."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "lijnen",
+      "titel": "€ 100 aan 7% over 30 jaar",
+      "series": [
+       {
+        "naam": "rente op rente",
+        "groei": 7,
+        "start": 100,
+        "jaren": 30,
+        "eindLabel": "€ 761"
+       },
+       {
+        "naam": "enkelvoudige rente",
+        "punten": [
+         100,
+         107,
+         114,
+         121,
+         128,
+         135,
+         142,
+         149,
+         156,
+         163,
+         170,
+         177,
+         184,
+         191,
+         198,
+         205,
+         212,
+         219,
+         226,
+         233,
+         240,
+         247,
+         254,
+         261,
+         268,
+         275,
+         282,
+         289,
+         296,
+         303,
+         310
+        ],
+        "kleur": "grijs",
+        "stippel": true,
+        "eindLabel": "€ 310"
+       }
+      ],
+      "xLabels": [
+       "start",
+       "15 jaar",
+       "30 jaar"
+      ]
+     },
+     "coach": [
+      {
+       "id": "l2-b1-6",
+       "tekst": "Zonder rente op rente heet het enkelvoudige rente: je krijgt elk jaar alleen winst op je startbedrag. 100 euro aan 7 procent wordt dan na 30 jaar 310 euro. Met rente op rente wordt het 761 euro. Hetzelfde geld, dezelfde rente, meer dan dubbel zoveel.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "B4"
+   ],
+   "extra": [
+    "V1"
+   ]
+  },
+  {
+   "titel": "Tijd is de motor",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "lijnen",
+      "titel": "Anna en Ben: allebei € 100 aan 7%",
+      "series": [
+       {
+        "naam": "Anna (start op 15)",
+        "punten": [
+         100.0,
+         107.0,
+         114.5,
+         122.5,
+         131.1,
+         140.3,
+         150.1,
+         160.6,
+         171.8,
+         183.8,
+         196.7,
+         210.5,
+         225.2,
+         241.0,
+         257.9,
+         275.9,
+         295.2,
+         315.9,
+         338.0,
+         361.7,
+         387.0,
+         414.1,
+         443.0,
+         474.1,
+         507.2,
+         542.7,
+         580.7,
+         621.4,
+         664.9,
+         711.4,
+         761.2,
+         814.5,
+         871.5,
+         932.5,
+         997.8,
+         1067.7,
+         1142.4,
+         1222.4,
+         1307.9,
+         1399.5,
+         1497.4,
+         1602.3,
+         1714.4,
+         1834.4,
+         1962.8,
+         2100.2,
+         2247.3,
+         2404.6,
+         2572.9,
+         2753.0,
+         2945.7
+        ],
+        "eindLabel": "± € 2.950"
+       },
+       {
+        "naam": "Ben (start op 35)",
+        "punten": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         100.0,
+         107.0,
+         114.5,
+         122.5,
+         131.1,
+         140.3,
+         150.1,
+         160.6,
+         171.8,
+         183.8,
+         196.7,
+         210.5,
+         225.2,
+         241.0,
+         257.9,
+         275.9,
+         295.2,
+         315.9,
+         338.0,
+         361.7,
+         387.0,
+         414.1,
+         443.0,
+         474.1,
+         507.2,
+         542.7,
+         580.7,
+         621.4,
+         664.9,
+         711.4,
+         761.2
+        ],
+        "kleur": "navy",
+        "eindLabel": "± € 760"
+       }
+      ],
+      "xLabels": [
+       "15 jaar",
+       "35",
+       "65 jaar"
+      ],
+      "duur": 3000
+     },
+     "coach": [
+      {
+       "id": "l2-b2-1",
+       "tekst": "Dit zijn Anna en Ben. Ze beleggen allebei 100 euro, met hetzelfde rendement. Het enige verschil: Anna begint op haar vijftiende, Ben pas op zijn vijfendertigste."
+      },
+      {
+       "id": "l2-b2-2",
+       "tekst": "Op hun vijfenzestigste heeft Ben ongeveer 760 euro. Anna heeft er bijna 3.000. Bijna vier keer zoveel, met precies hetzelfde startbedrag."
+      },
+      {
+       "id": "l2-b2-3",
+       "tekst": "Hoe kan dat? De sneeuwbal groeit het snelst op het einde, als hij al groot is. Anna heeft twintig jaar extra, en net die laatste jaren zijn de beste. Daarom is vroeg beginnen het grootste voordeel."
+      },
+      {
+       "id": "l2-b2-4",
+       "tekst": "Er is een handige vuistregel om te schatten hoe snel geld verdubbelt: 72 gedeeld door het rendement. Aan 7 procent duurt dat ongeveer 10 jaar, aan 6 procent ongeveer 12 jaar. Het is een schatting, geen exacte berekening.",
+       "verdieping": true
+      },
+      {
+       "id": "l2-b2-5",
+       "tekst": "De sneeuwbal werkt ook in de andere richting. Wat er elk jaar van afgaat, zoals kosten, wordt over vele jaren ook groot. Daar komen we later op terug.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B3",
+    "B2"
+   ],
+   "extra": [
+    "V2",
+    "V3"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "Maak je eigen rentesneeuwbal",
+  "type": "sneeuwbal",
+  "coach": {
+   "start": {
+    "id": "l2-sim-1",
+    "tekst": "Nu ben jij aan zet. Kies een startbedrag, een rendement en een aantal jaren. Kijk hoe groot jouw rentesneeuwbal wordt."
+   },
+   "steil": {
+    "id": "l2-sim-2",
+    "tekst": "Zie je hoe steil de lijn op het einde wordt? Dat is de sneeuwbal op volle snelheid."
+   },
+   "opnemen": {
+    "id": "l2-sim-3",
+    "tekst": "Kijk wat er gebeurt: de bal blijft even groot. Zonder winst op winst geen sneeuwbal."
+   },
+   "nul": {
+    "id": "l2-sim-4",
+    "tekst": "Zonder rendement rolt er niets. Dan is het gewoon een spaarpot op je kamer."
+   },
+   "verdubbel": {
+    "id": "l2-sim-5",
+    "tekst": "Twee keer zoveel tijd geeft veel meer dan twee keer zoveel geld. Probeer het maar eens van 20 naar 40 jaar."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l2-einde-1",
+   "tekst": "Level 2 is klaar. Onthoud: vroeg beginnen en de winst laten staan, de rest doet de tijd. Hoe vroeger je begint, hoe meer tijd je hebt. Tijd voor het tweede getal van de code."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l2-kraak-1",
+   "tekst": "Level 2 is binnen. Je hebt het tweede getal van de code ontcijferd:"
+  },
+  "titel": "Getal gekraakt! De tweede schijf zit op zijn plaats.",
+  "naKlik": {
+   "id": "l2-kraak-3",
+   "tekst": "Hoor je dat? Nog 14 schijven en de kluis kan met de sleutel open."
+  },
+  "naGetal": {
+   "id": "l2-kraak-2",
+   "tekst": "Draai het in op het wiel en zet de tweede schijf op zijn plaats."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Je belegt €100 en laat de opbrengst elk jaar staan. Je haalt elk jaar ongeveer hetzelfde percentage rendement. Wat gebeurt er met je winst per jaar?",
+   "opties": [
+    "Die blijft elk jaar ongeveer even groot",
+    "Die wordt elk jaar een beetje groter",
+    "Die wordt elk jaar een beetje kleiner"
+   ],
+   "juist": 1,
+   "uitleg": "Je krijgt ook rendement op de winst van de vorige jaren. Zo wordt je winst elk jaar wat groter, zoals een sneeuwbal die van een berg rolt en onderweg steeds dikker wordt. Dat heet rente op rente, of de rentesneeuwbal. Met de schuifbalken in dit level zie je het gebeuren."
+  },
+  "B2": {
+   "vraag": "Wat helpt de sneeuwbal het meest?",
+   "opties": [
+    "Een fonds kiezen dat vorig jaar het meest steeg",
+    "Vroeg beginnen en de opbrengst laten staan",
+    "Vaak kopen en verkopen op het juiste moment"
+   ],
+   "juist": 1,
+   "uitleg": "Tijd is de motor van samengestelde rente. Achter de winnaar van vorig jaar aanlopen en vaak handelen werken meestal tegen."
+  },
+  "B3": {
+   "vraag": "Anna belegt €100 op haar 15de, Ben hetzelfde bedrag op zijn 35ste. Ze laten het allebei staan tot hun 65ste en halen 7% per jaar. Hoeveel meer heeft Anna dan Ben, ongeveer?",
+   "opties": [
+    "Ongeveer €20 meer",
+    "Ongeveer €200 meer",
+    "Ongeveer €2.000 meer"
+   ],
+   "juist": 2,
+   "uitleg": "Anna’s geld heeft 20 jaar langer om te groeien, en net in die laatste jaren groeit de sneeuwbal het snelst. Anna heeft ongeveer €2.950, Ben ongeveer €760. Met de schuifbalken in dit level zie je het zelf gebeuren; je hoeft het niet uit te rekenen."
+  },
+  "B4": {
+   "vraag": "Je haalt elk jaar je winst van de rekening om uit te geven. Wat gebeurt er met de sneeuwbal?",
+   "opties": [
+    "Hij rolt even snel, want je startbedrag blijft staan",
+    "Hij rolt trager, want je winst groeit niet mee",
+    "Hij rolt sneller, want je spreidt je geld beter"
+   ],
+   "juist": 1,
+   "uitleg": "De sneeuwbal werkt het best als je de opbrengst laat staan, zodat ook die opnieuw kan groeien."
+  },
+  "V1": {
+   "vraag": "Wat is het verschil tussen enkelvoudige en samengestelde rente?",
+   "opties": [
+    "Enkelvoudige rente is voor sparen, samengestelde enkel voor aandelen",
+    "Bij samengestelde rente krijg je ook rente op eerder ontvangen rente",
+    "Bij samengestelde rente betaal je ook rente op je kosten"
+   ],
+   "juist": 1,
+   "uitleg": "Bij enkelvoudige rente krijg je elk jaar rente op je startbedrag alleen. Bij samengestelde rente groeit ook de rente zelf mee. Hoe langer je belegt, hoe groter het verschil wordt."
+  },
+  "V2": {
+   "vraag": "Met de ‘regel van 72’ schat je hoe lang het duurt voor je geld verdubbelt: 72 gedeeld door het rendement. Na hoeveel jaar verdubbelt je geld bij 6%?",
+   "opties": [
+    "Ongeveer 12 jaar",
+    "Ongeveer 6 jaar",
+    "Ongeveer 17 jaar"
+   ],
+   "juist": 0,
+   "uitleg": "72 / 6 = 12. Het is een vuistregel om snel te schatten, niet exact."
+  },
+  "V3": {
+   "vraag": "Je belegt €100 aan 7% per jaar. Na ongeveer 10 jaar is het verdubbeld tot €200. Hoeveel heb je ongeveer na 20 jaar?",
+   "opties": [
+    "Ongeveer €300, want er komt opnieuw €100 bij",
+    "Ongeveer €400, want het verdubbelt opnieuw",
+    "Ongeveer €270, want de groei vertraagt na 10 jaar"
+   ],
+   "juist": 1,
+   "uitleg": "Na 10 jaar groeit de sneeuwbal verder vanaf €200, en die verdubbelt opnieuw tot ongeveer €400 (precies: €387). Zo werkt rente op rente: de groei in euro wordt elk jaar groter."
+  }
+ },
+ "algemeen": {
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}
