@@ -112,28 +112,89 @@
     },
     {
      "visual": {
-      "type": "kaarten",
-      "titel": "De top 3 van dit jaar: hun plaats de jaren erna",
-      "rijen": true,
-      "opeenvolgend": true,
-      "items": [
-       {
-        "icoon": "🦊",
-        "titel": "Vos",
-        "tekst": "nr. 1 → nr. 6 → nr. 4"
-       },
-       {
-        "icoon": "🦉",
-        "titel": "Uil",
-        "tekst": "nr. 2 → nr. 9 → nr. 5"
-       },
-       {
-        "icoon": "🐻",
-        "titel": "Beer",
-        "tekst": "nr. 3 → nr. 7 → nr. 2"
-       }
+      "type": "ranglijst",
+      "titel": "Tien beheerders: wie staat bovenaan?",
+      "deelnemers": {
+       "Vos": "🦊",
+       "Uil": "🦉",
+       "Beer": "🐻",
+       "Hert": "🦌",
+       "Kat": "🐱",
+       "Haas": "🐰",
+       "Egel": "🦔",
+       "Pinguïn": "🐧",
+       "Panda": "🐼",
+       "Wolf": "🐺"
+      },
+      "jaren": [
+       [
+        "Vos",
+        "Uil",
+        "Beer",
+        "Hert",
+        "Kat",
+        "Haas",
+        "Egel",
+        "Pinguïn",
+        "Panda",
+        "Wolf"
+       ],
+       [
+        "Panda",
+        "Haas",
+        "Wolf",
+        "Egel",
+        "Hert",
+        "Vos",
+        "Beer",
+        "Kat",
+        "Uil",
+        "Pinguïn"
+       ],
+       [
+        "Kat",
+        "Beer",
+        "Pinguïn",
+        "Vos",
+        "Uil",
+        "Wolf",
+        "Panda",
+        "Hert",
+        "Haas",
+        "Egel"
+       ],
+       [
+        "Hert",
+        "Egel",
+        "Uil",
+        "Haas",
+        "Pinguïn",
+        "Panda",
+        "Kat",
+        "Vos",
+        "Wolf",
+        "Beer"
+       ],
+       [
+        "Egel",
+        "Wolf",
+        "Panda",
+        "Kat",
+        "Vos",
+        "Hert",
+        "Beer",
+        "Uil",
+        "Haas",
+        "Pinguïn"
+       ]
       ],
-      "voetnoot": "Dit jaar → volgend jaar → het jaar erna, bij 10 beheerders. De winnaars van dit jaar staan later vaak ergens in het midden."
+      "markt": [
+       12,
+       -4,
+       18,
+       7,
+       9
+      ]
      },
      "coach": [
       {

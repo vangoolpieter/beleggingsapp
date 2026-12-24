@@ -553,7 +553,61 @@ function wereld(spec) {
   return bewegend(el, speel);
 }
 
-const BOUWSTENEN = { plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
+// Een ranglijst die jaar na jaar herschikt: elke rij schuift naar zijn nieuwe plaats.
+// De top 3 van het eerste jaar blijft goud omrand, met hun spoor van plaatsen; de medailles gaan naar wie dat jaar bovenaan staat.
+function ranglijst(spec) {
+  const jaren = spec.jaren; // [[naam, ...] van plaats 1 tot laatste] per jaar
+  const wie = spec.deelnemers; // { naam: icoon }
+  const n = jaren[0].length, RIJ = 23, tempo = spec.tempo || 2600;
+  const volgers = jaren[0].slice(0, 3);
+  const plaats = (j, naam) => jaren[j].indexOf(naam);
+  const pct = (j, r) => { const m = spec.markt[j]; const v = Math.round((m + (n / 2 - 0.5 - r) * 1.7) * 10) / 10; return `${v > 0 ? '+' : ''}${v.toLocaleString('nl-BE')}%`; };
+  const medaille = ['🥇', '🥈', '🥉'];
+  const kolom = h('div', { class: 'rl-nrs' }, ...jaren[0].map((_, r) => h('div', { class: 'rl-nr', style: { height: RIJ + 'px' } }, r < 3 ? medaille[r] : String(r + 1))));
+  const rijen = {};
+  const veld = h('div', { class: 'rl-veld', style: { height: n * RIJ + 'px' } });
+  jaren[0].forEach((naam) => {
+    const volgt = volgers.includes(naam);
+    const spoor = h('span', { class: 'rl-spoor' });
+    const waarde = h('span', { class: 'rl-pct' });
+    const rij = h('div', { class: 'rl-rij' + (volgt ? ' volgt' : ''), style: { height: (RIJ - 3) + 'px' } },
+      h('span', { class: 'rl-icoon', 'aria-hidden': 'true' }, wie[naam]), h('span', { class: 'rl-naam' }, naam), spoor, waarde);
+    rijen[naam] = { rij, spoor, waarde, volgt };
+    veld.append(rij);
+  });
+  const jaarLabel = h('div', { class: 'rl-jaar' });
+  const stippen = h('div', { class: 'rl-stippen' }, ...jaren.map(() => h('i')));
+  const teller = h('div', { class: 'rl-teller' });
+  function toon(j, zacht) {
+    jaarLabel.textContent = `Jaar ${j + 1}`;
+    [...stippen.children].forEach((d, k) => d.classList.toggle('aan', k <= j));
+    Object.entries(rijen).forEach(([naam, o]) => {
+      const r = plaats(j, naam);
+      o.rij.style.transition = zacht ? 'transform .9s cubic-bezier(.5,0,.2,1)' : 'none';
+      o.rij.style.transform = `translateY(${r * RIJ}px)`;
+      o.rij.classList.toggle('top', r < 3);
+      o.waarde.textContent = pct(j, r);
+      o.waarde.classList.toggle('neg', pct(j, r).startsWith('-'));
+      if (o.volgt) o.spoor.textContent = jaren.slice(0, j + 1).map((_, k) => plaats(k, naam) + 1).join(' → ');
+    });
+    const nog = volgers.filter((v) => plaats(j, v) < 3).length;
+    teller.innerHTML = '';
+    if (j > 0) teller.append(h('b', {}, `${nog} van 3`), ` van de eerste top 3 staat in jaar ${j + 1} nog in de top 3.`);
+    else teller.append('Goud omrand: de top 3 van jaar 1. Volg ze.');
+  }
+  toon(0, false);
+  const el = h('div', { class: 'kaart visual ranglijst' },
+    h('div', { class: 'rl-kop' }, h('h3', {}, spec.titel), h('div', { class: 'rl-rechts' }, jaarLabel, stippen)),
+    h('div', { class: 'rl-lijst' }, kolom, veld), teller, voet(spec));
+  let timers = [];
+  return bewegend(el, () => {
+    timers.forEach(clearTimeout); timers = [];
+    toon(0, false);
+    jaren.forEach((_, j) => { if (j) timers.push(setTimeout(() => { if (el.isConnected) toon(j, true); }, j * tempo)); });
+  });
+}
+
+const BOUWSTENEN = { ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {

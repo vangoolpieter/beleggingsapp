@@ -405,3 +405,32 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .badge-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
 .badge-strip span { aspect-ratio: 1; border-radius: 8px; background: var(--rand); display: grid; place-items: center; font-size: 17px; line-height: 1; }
 .badge-strip span.heb { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
+/* Ontwerpregel lesscherm: het beeld krijgt zijn eigen hoogte en staat vlak onder de ballon (vaste tussenruimte).
+   De ballon groeit in de overige ruimte tot de helft van het scherm; wat dan nog overblijft, komt boven de knop. */
+.scherm.les:has(> .slot:not(:empty)) > .slot { flex: 0 1 auto; justify-content: flex-start; }
+
+/* Ranglijst (level 9) */
+.ranglijst .rl-kop { display: flex; align-items: center; justify-content: space-between; }
+.rl-jaar { font-weight: 800; font-size: 15px; text-align: right; }
+.rl-rechts { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none; }
+.ranglijst .rl-kop h3 { margin: 0; }
+.ranglijst { gap: 8px; }
+.rl-stippen { display: flex; gap: 5px; }
+.rl-stippen i { width: 12px; height: 6px; border-radius: 3px; background: var(--rand); transition: background .4s; }
+.rl-stippen i.aan { background: var(--accent); }
+.rl-lijst { display: flex; gap: 6px; }
+.rl-nrs { width: 26px; flex: none; }
+.rl-nr { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--zacht); }
+.rl-veld { position: relative; flex: 1; }
+.rl-rij { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 7px; padding: 0 9px;
+  border-radius: 8px; background: var(--vlak, rgba(127,127,160,.12)); opacity: .55; font-size: 13.5px; border: 2px solid transparent; }
+.rl-rij.top { opacity: .8; }
+.rl-rij.volgt { opacity: 1; border-color: #f5c542; background: rgba(245,197,66,.14); z-index: 2; }
+.rl-icoon { font-size: 16px; }
+.rl-naam { font-weight: 700; }
+.rl-spoor { font-size: 12px; color: var(--zacht); font-weight: 700; flex: 1; text-align: right; white-space: nowrap; overflow: hidden; }
+.rl-rij:not(.volgt) .rl-spoor { flex: 1; }
+.rl-pct { font-size: 12.5px; font-weight: 800; color: var(--juist); min-width: 50px; text-align: right; }
+.rl-pct.neg { color: var(--fout); }
+.rl-teller { font-size: 14px; min-height: 2.5em; line-height: 1.25; }
+.rl-teller b { color: #f5c542; }
