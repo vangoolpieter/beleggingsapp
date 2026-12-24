@@ -9,8 +9,10 @@ const NS = 'http://www.w3.org/2000/svg';
 const s = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
 let teller = 0;
 
-export function maakWiel({ start = 0, aan = 0, onWijzig, alleenTonen = false } = {}) {
+export function maakWiel({ start = 0, aan = 0, onWijzig, alleenTonen = false, knoppen = true, doel = null, onJuist } = {}) {
+  // doel: zodra het wiel op dit getal staat, valt het meteen vast (onJuist)
   let waarde = start;
+  let vast = alleenTonen;
   const id = `w${++teller}`;
   const labels = [];
   const svg = s('svg', { viewBox: '0 0 300 300', class: `wiel${alleenTonen ? ' tonen' : ''}` });
@@ -52,9 +54,9 @@ export function maakWiel({ start = 0, aan = 0, onWijzig, alleenTonen = false } =
     draai.append(s('line', { x1: 150 + r1 * Math.cos(hoek), y1: 150 + r1 * Math.sin(hoek), x2: 150 + r2 * Math.cos(hoek), y2: 150 + r2 * Math.sin(hoek),
       stroke: 'var(--wiel-tekst)', 'stroke-width': i % 10 === 0 ? 2.4 : 1.2, 'stroke-linecap': 'round' }));
     if (i % 10 === 0) {
-      const rt = 73;
+      const rt = 70;
       const x = 150 + rt * Math.cos(hoek), y = 150 + rt * Math.sin(hoek);
-      const t = s('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 14, 'font-weight': 800, fill: 'var(--wiel-tekst)' });
+      const t = s('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 15, 'font-weight': 800, fill: 'var(--wiel-tekst)' });
       t.textContent = String(i);
       labels.push([t, x, y]);
       draai.append(t);
@@ -76,9 +78,11 @@ export function maakWiel({ start = 0, aan = 0, onWijzig, alleenTonen = false } =
     getal.textContent = String(waarde).padStart(2, '0');
     if (bericht) onWijzig?.(waarde);
     if (bericht && navigator.vibrate) try { navigator.vibrate(4); } catch { /* niet overal */ }
+    if (bericht && doel !== null && waarde === doel && !vast) { vast = true; onJuist?.(); }
   };
+  // Stap voor stap draaien, zodat je het juiste getal nooit overslaat.
+  const stappen = (n) => { const r = Math.sign(n); for (let k = 0; k < Math.abs(n) && !vast; k++) zet(waarde + r); };
 
-  let vast = alleenTonen;
   if (!alleenTonen) {
     // Slepen: de hoek van de vinger t.o.v. het midden bepaalt hoeveel het wiel draait.
     let vorige = null;
@@ -95,14 +99,14 @@ export function maakWiel({ start = 0, aan = 0, onWijzig, alleenTonen = false } =
       vorige = nu;
       rest += -d / 3.6; // met de klok mee draaien = lager getal onder het pijltje
       const stap = Math.trunc(rest);
-      if (stap) { rest -= stap; zet(waarde + stap); }
+      if (stap) { rest -= stap; stappen(stap); }
     });
     const los = () => { vorige = null; rest = 0; };
     svg.addEventListener('pointerup', los); svg.addEventListener('pointercancel', los);
     svg.addEventListener('keydown', (e) => {
       if (vast) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { zet(waarde + 1); e.preventDefault(); }
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { zet(waarde - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { stappen(1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { stappen(-1); e.preventDefault(); }
     });
   }
 
@@ -119,8 +123,9 @@ export function maakWiel({ start = 0, aan = 0, onWijzig, alleenTonen = false } =
 
   zet(start, false);
   const schijf = h('div', { class: 'wiel-schijf' }, svg);
+  if (!knoppen && !alleenTonen) svg.classList.add('groot');
   const el = h('div', { class: 'wiel-wrap' }, schijf,
-    alleenTonen ? null : h('div', { class: 'wiel-knoppen' }, houdKnop('Eén lager', -1), getal, houdKnop('Eén hoger', 1)));
+    alleenTonen || !knoppen ? null : h('div', { class: 'wiel-knoppen' }, houdKnop('Eén lager', -1), getal, houdKnop('Eén hoger', 1)));
   el.waarde = () => waarde;
   el.zetLampjes = zetLampjes;
 

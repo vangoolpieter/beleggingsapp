@@ -410,17 +410,14 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const P = pagina();
     const aantalVoor = code.filter((c) => c.gekraakt && c.level !== L.level).length;
     const vorig = code.find((c) => c.level === L.level - 1 && c.gekraakt)?.getal ?? 0; // het wiel staat nog op het vorige getal
-    const wiel = maakWiel({ start: vorig, aan: aantalVoor });
-    P.zetSlot(wiel);
-    const vast = knop('Zet de schijf vast', () => {
-      if (wiel.waarde() !== rij.getal) { toast(`Nog niet: draai het wiel naar ${rij.getal}.`); return; }
-      vast.disabled = true;
-      document.querySelector('.toast')?.remove();
+    // Draai het wiel; zodra het op het juiste getal staat, valt de schijf meteen vast.
+    const wiel = maakWiel({ start: vorig, aan: aantalVoor, knoppen: false, doel: rij.getal, onJuist: () => {
       wiel.vergrendel(aantalVoor); // klik, het volgende lampje gaat aan, sprankels
       data.markeerGekraakt(gebruiker.id, L.level);
       setTimeout(() => gekraakt(aantalVoor + 1, rij.getal), 1500);
-    });
-    P.zetKnoppen(vast);
+    } });
+    P.zetSlot(wiel);
+    P.zetKnoppen();
     P.blok.zeg({ ids: [K.voorGetal.id, getalId(rij.getal), K.naGetal?.id].filter(Boolean), tekst: `${K.voorGetal.tekst} **${rij.getal}**.${K.naGetal ? ` ${K.naGetal.tekst}` : ''}` });
   }
 
