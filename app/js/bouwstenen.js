@@ -235,7 +235,70 @@ function stroom(spec) {
   });
 }
 
-const BOUWSTENEN = { emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom };
+// Balkjes van het slechtste tot het beste resultaat (bv. per beleggingsduur), met een duidelijke nullijn.
+function bereik(spec) {
+  const W = 300, H = 200, mt = 18, mb = 40;
+  const lo = Math.min(0, ...spec.items.map((i) => i.min)), hi = Math.max(...spec.items.map((i) => i.max));
+  const y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (H - mt - mb);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', role: 'img', 'aria-label': spec.titel });
+  svg.append(s('line', { x1: 0, x2: W, y1: y(0), y2: y(0), stroke: 'var(--tekst)', 'stroke-width': 1.5 }));
+  const t0 = s('text', { x: 2, y: y(0) - 4, 'font-size': 10, fill: 'var(--zacht)' }); t0.textContent = '0%'; svg.append(t0);
+  const kol = (W - 30) / spec.items.length;
+  const balken = spec.items.map((it, k) => {
+    const x = 30 + k * kol + kol * 0.25, w = kol * 0.5;
+    const g = s('g');
+    const neg = s('rect', { x, width: w, y: y(0), height: 0, rx: 3, fill: 'var(--fout)' });
+    const pos = s('rect', { x, width: w, y: y(0), height: 0, rx: 3, fill: 'var(--juist)' });
+    const tMax = s('text', { x: x + w / 2, y: y(it.max) - 5, 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', fill: 'var(--tekst)' });
+    tMax.textContent = `${it.max > 0 ? '+' : ''}${it.max}${spec.eenheid || ''}`;
+    const binnen = it.min > 0;  // een balk die volledig boven nul zweeft: ondergrens in de balk zelf
+    const tMin = s('text', { x: x + w / 2, y: binnen ? y(it.min) - 4 : y(it.min) + 13, 'font-size': binnen ? 10 : 11, 'font-weight': 800, 'text-anchor': 'middle', fill: binnen ? '#fff' : 'var(--fout)' });
+    tMin.textContent = `${it.min > 0 ? '+' : it.min < 0 ? '−' : ''}${Math.abs(it.min)}${spec.eenheid || ''}`;
+    const lab = s('text', { x: x + w / 2, y: H - 4, 'font-size': 11, 'text-anchor': 'middle', fill: 'var(--zacht)', 'font-weight': 700 });
+    lab.textContent = it.label;
+    g.append(neg, pos, tMax, tMin, lab); svg.append(g);
+    return { it, neg, pos, tMax, tMin };
+  });
+  const zet = (aan) => balken.forEach(({ it, neg, pos, tMax, tMin }, k) => {
+    const doe = () => {
+      const bovenkant = Math.max(it.min, 0), onderkant = Math.min(it.max, 0);
+      pos.setAttribute('y', y(it.max)); pos.setAttribute('height', Math.max(0, y(bovenkant) - y(it.max)));
+      neg.setAttribute('y', y(onderkant)); neg.setAttribute('height', Math.max(0, y(it.min) - y(onderkant)));
+      tMax.style.opacity = 1; tMin.style.opacity = 1;
+    };
+    if (!aan) { pos.setAttribute('height', 0); neg.setAttribute('height', 0); pos.setAttribute('y', y(0)); neg.setAttribute('y', y(0)); tMax.style.opacity = 0; tMin.style.opacity = 0; return; }
+    setTimeout(doe, 200 + k * 500);
+  });
+  zet(false);
+  const el = h('div', { class: 'kaart visual bereik' }, kop(spec), svg,
+    h('div', { class: 'legende' }, h('span', {}, h('i', { style: { background: 'var(--juist)' } }), 'winst'), h('span', {}, h('i', { style: { background: 'var(--fout)' } }), 'verlies')), voet(spec));
+  return bewegend(el, () => { zet(false); setTimeout(() => zet(true), 60); });
+}
+
+// Een puntenwolk: elke belegging als bolletje, schommeling tegenover rendement.
+function puntenwolk(spec) {
+  const W = 300, H = 200, ml = 26, mb = 24, mt = 10, mr = 10;
+  const x = (v) => ml + (v / spec.xMax) * (W - ml - mr), y = (v) => mt + (1 - v / spec.yMax) * (H - mt - mb);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', role: 'img', 'aria-label': spec.titel });
+  svg.append(s('line', { x1: ml, x2: W - mr, y1: y(0), y2: y(0), stroke: 'var(--rand)' }), s('line', { x1: ml, x2: ml, y1: mt, y2: y(0), stroke: 'var(--rand)' }));
+  svg.append(s('line', { x1: x(0), y1: y(0), x2: x(spec.xMax), y2: y(spec.yMax), stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-dasharray': '5 5', opacity: 0.6 }));
+  const ax = s('text', { x: W - mr, y: H - 6, 'font-size': 10, 'text-anchor': 'end', fill: 'var(--zacht)' }); ax.textContent = `${spec.xLabel} →`;
+  const ay = s('text', { x: 4, y: mt + 4, 'font-size': 10, fill: 'var(--zacht)', transform: `rotate(90 4 ${mt + 4})` }); ay.textContent = `${spec.yLabel} →`;
+  svg.append(ax, ay);
+  const punten = spec.punten.map((p) => {
+    const g = s('g', { style: 'transition: opacity .4s' });
+    const ic = s('text', { x: x(p.x), y: y(p.y) + 6, 'font-size': 18, 'text-anchor': 'middle' }); ic.textContent = p.icoon;
+    const dx = p.dx ?? (p.x > spec.xMax * 0.75 ? -14 : 14);
+    const lab = s('text', { x: x(p.x) + dx, y: y(p.y) + 4 + (p.dy || 0), 'font-size': 10.5, 'font-weight': 700, fill: 'var(--tekst)', 'text-anchor': dx < 0 ? 'end' : 'start' });
+    lab.textContent = `${p.label} (${p.y}%)`;
+    g.append(ic, lab); svg.append(g); return g;
+  });
+  const el = h('div', { class: 'kaart visual' }, kop(spec), svg,
+    spec.buiten ? h('div', { class: 'klein', style: { fontWeight: 700 } }, `${spec.buiten.icoon} ${spec.buiten.tekst}`) : null, voet(spec));
+  return bewegend(el, () => { punten.forEach((g) => { g.style.opacity = 0; }); punten.forEach((g, k) => setTimeout(() => { g.style.opacity = 1; }, 250 + k * 450)); });
+}
+
+const BOUWSTENEN = { emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {

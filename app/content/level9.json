@@ -38,6 +38,7 @@
        "titel": "Actief beheerd fonds",
        "regels": [
         "een beheerder kiest",
+        "meer werk, meer kosten",
         "jaarlijks ± 1,5 à 2%"
        ]
       },
@@ -45,21 +46,22 @@
        "icoon": "📋",
        "titel": "Indexfonds of ETF",
        "regels": [
-        "koopt de hele lijst",
+        "passief: volgt een index",
+        "niemand kiest, lage kosten",
         "jaarlijks ± 0,1 à 0,3%"
        ],
        "accent": true
       },
-      "titel": "Kiezen of volgen"
+      "titel": "Actief of passief"
      },
      "coach": [
       {
        "id": "l9-b1-1",
-       "tekst": "Er zijn twee soorten fondsen. Bij een actief beheerd fonds kiest een beheerder welke aandelen hij koopt en verkoopt. Hij probeert zo meer op te brengen dan de markt."
+       "tekst": "Er zijn twee soorten fondsen. Een fonds is een mandje met aandelen of obligaties van veel bedrijven, dat iemand voor jou beheert. Bij een actief beheerd fonds kiest een beheerder welke aandelen hij koopt en verkoopt. Hij probeert zo meer op te brengen dan de markt. Dat werk kost geld: zulke fondsen zijn meestal duurder."
       },
       {
        "id": "l9-b1-2",
-       "tekst": "Een indexfonds of ETF kiest niet. Hij volgt een index en koopt alle bedrijven die erin staan. Hij probeert de markt niet te verslaan, maar haalt het rendement van de markt, min een kleine kost."
+       "tekst": "Een indexfonds of ETF kiest niet. Hij volgt een index en koopt alle bedrijven die erin staan. Dat heet passief beheren. Omdat niemand moet kiezen en onderzoeken, zijn de kosten laag. Hij probeert de markt niet te verslaan, maar haalt het rendement van de markt, min een kleine kost."
       },
       {
        "id": "l9-b1-3",

@@ -127,16 +127,80 @@
       },
       {
        "id": "l5-b2-3",
-       "tekst": "Sinds 1900 brachten aandelen wereldwijd meer op dan sparen of obligaties, met dalingen zoals deze onderweg. Obligaties zijn leningen aan landen of bedrijven; daarover later meer. Dat is wat er gebeurde. Het is geen belofte voor de toekomst.",
-       "wachtVoor": true
-      },
+       "tekst": "Sinds 1900 brachten aandelen wereldwijd meer op dan sparen of obligaties, met dalingen zoals deze onderweg. Obligaties zijn leningen aan landen of bedrijven; daarover later meer. Dat is wat er gebeurde. Het is geen belofte voor de toekomst."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "bereik",
+      "titel": "Slechtste en beste rendement per jaar, naargelang je belegd bleef",
+      "eenheid": "%",
+      "items": [
+       {
+        "label": "1 jaar",
+        "min": -39,
+        "max": 47
+       },
+       {
+        "label": "5 jaar",
+        "min": -3,
+        "max": 28
+       },
+       {
+        "label": "10 jaar",
+        "min": -1,
+        "max": 19
+       },
+       {
+        "label": "20 jaar",
+        "min": 6,
+        "max": 17
+       }
+      ],
+      "voetnoot": "S&P 500 met dividenden, in dollar, 1950–2021. Bron: J.P. Morgan Asset Management, Guide to the Markets. Het verleden is geen garantie."
+     },
+     "coach": [
       {
        "id": "l5-b2-4",
-       "tekst": "Hoeveel was dat? Volgens het UBS Global Investment Returns Yearbook groeiden aandelen wereldwijd sinds 1900 met ongeveer 5 procent per jaar bovenop de inflatie. Dat is een gemiddelde over meer dan 100 jaar, met grote verschillen tussen periodes. Een groot deel van het rendement komt ook van een klein aantal sterke dagen, vaak vlak na een grote daling. Wie in zo’n periode uitstapt en een paar van die dagen mist, haalt over de jaren een veel lager rendement.",
-       "verdieping": true
+       "tekst": "Hoe langer je belegd bleef, hoe kleiner de kans op verlies. Wie sinds 1950 maar één jaar in de Amerikaanse beurs belegde, kon eindigen tussen min 39 en plus 47 procent. Wie twintig jaar bleef, haalde in de slechtste periode nog ongeveer 6 procent per jaar. Dat is geen garantie: in Japan duurde het 34 jaar voor de beurs terug op haar top stond."
       },
       {
        "id": "l5-b2-5",
+       "tekst": "Hoeveel was dat? Volgens het UBS Global Investment Returns Yearbook groeiden aandelen wereldwijd sinds 1900 met ongeveer 5 procent per jaar bovenop de inflatie. Dat is een gemiddelde over meer dan 100 jaar, met grote verschillen tussen periodes. Een groot deel van het rendement komt ook van een klein aantal sterke dagen, vaak vlak na een grote daling. Wie in zo’n periode uitstapt en een paar van die dagen mist, haalt over de jaren een veel lager rendement.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🐂",
+       "titel": "Stierenmarkt",
+       "regels": [
+        "de koersen stijgen lang",
+        "de stier stoot zijn hoorns omhoog"
+       ],
+       "accent": true
+      },
+      "rechts": {
+       "icoon": "🐻",
+       "titel": "Berenmarkt",
+       "regels": [
+        "minstens 20% onder de top",
+        "de beer slaat zijn klauwen omlaag"
+       ]
+      },
+      "titel": "Een weetje"
+     },
+     "coach": [
+      {
+       "id": "l5-b2-6",
+       "tekst": "Een weetje. Zakt de beurs minstens 20 procent onder haar top, dan spreken beleggers van een berenmarkt. Een lange periode waarin de koersen stijgen, heet een stierenmarkt. Denk aan hoe ze vechten: een stier stoot zijn hoorns omhoog, een beer slaat zijn klauwen naar beneden."
+      },
+      {
+       "id": "l5-b2-7",
        "tekst": "En kon iemand die dalingen op voorhand zien aankomen? Achteraf lijkt het logisch. Op voorhand voorspelde niemand ze betrouwbaar, en ook niet wanneer het herstel zou komen. Daarom verandert een langetermijnbelegger zijn plan niet door het nieuws van één dag."
       }
      ]
@@ -147,7 +211,9 @@
     "B3",
     "B5"
    ],
-   "extra": []
+   "extra": [
+    "V5"
+   ]
   },
   {
    "titel": "Niet alles schommelt even veel",
@@ -367,6 +433,16 @@
    ],
    "juist": 1,
    "uitleg": "Deze volgorde zie je later nog terug op de risicoladder."
+  },
+  "V5": {
+   "vraag": "Wat is een berenmarkt?",
+   "opties": [
+    "Een daling van minstens 20% vanaf de top",
+    "Een periode waarin de koersen lang stijgen",
+    "Een beurs waar je enkel kan verkopen"
+   ],
+   "juist": 0,
+   "uitleg": "Zakt de beurs minstens 20% onder haar top, dan spreken beleggers van een berenmarkt. Een lange periode van stijgingen heet een stierenmarkt."
   }
  },
  "algemeen": {

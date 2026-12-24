@@ -109,7 +109,7 @@
       },
       {
        "id": "l2-b1-2",
-       "tekst": "Het tweede jaar krijg je 7 procent op 107 euro. Dat is al iets meer dan 7 euro. Je krijgt dus ook winst op je winst. Dat heet rente op rente, of de rentesneeuwbal."
+       "tekst": "Het tweede jaar krijg je 7 procent op 107 euro. Dat is al iets meer dan 7 euro. Je krijgt dus ook winst op je winst. Dat heet rente op rente, of samengestelde rente. Wij noemen het de rentesneeuwbal."
       },
       {
        "id": "l2-b1-3",
@@ -344,14 +344,247 @@
       {
        "id": "l2-b2-3",
        "tekst": "Hoe kan dat? De sneeuwbal groeit het snelst op het einde, als hij al groot is. Anna heeft twintig jaar extra, en net die laatste jaren zijn de beste. Daarom is vroeg beginnen het grootste voordeel."
-      },
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "lijnen",
+      "titel": "Elke maand € 50, vanaf je 15de",
+      "series": [
+       {
+        "naam": "aandelen (7%)",
+        "punten": [
+         0,
+         619,
+         1281,
+         1990,
+         2748,
+         3560,
+         4428,
+         5357,
+         6351,
+         7415,
+         8553,
+         9770,
+         11073,
+         12467,
+         13959,
+         15555,
+         17263,
+         19091,
+         21046,
+         23138,
+         25377,
+         27772,
+         30335,
+         33078,
+         36012,
+         39152,
+         42512,
+         46107,
+         49953,
+         54069,
+         58473,
+         63185,
+         68227,
+         73622,
+         79394,
+         85571,
+         92180,
+         99251,
+         106818,
+         114914,
+         123577
+        ],
+        "eindLabel": "± € 124.000"
+       },
+       {
+        "naam": "obligaties (3%)",
+        "punten": [
+         0,
+         608,
+         1235,
+         1880,
+         2545,
+         3229,
+         3934,
+         4660,
+         5408,
+         6179,
+         6972,
+         7790,
+         8632,
+         9499,
+         10392,
+         11312,
+         12260,
+         13236,
+         14241,
+         15276,
+         16343,
+         17441,
+         18573,
+         19738,
+         20938,
+         22175,
+         23448,
+         24760,
+         26111,
+         27502,
+         28936,
+         30412,
+         31932,
+         33499,
+         35112,
+         36773,
+         38485,
+         40248,
+         42063,
+         43933,
+         45859
+        ],
+        "kleur": "navy",
+        "eindLabel": "± € 46.000"
+       },
+       {
+        "naam": "spaarrekening (1%)",
+        "punten": [
+         0,
+         603,
+         1212,
+         1826,
+         2447,
+         3075,
+         3708,
+         4348,
+         4994,
+         5647,
+         6306,
+         6972,
+         7644,
+         8324,
+         9009,
+         9702,
+         10402,
+         11109,
+         11823,
+         12544,
+         13272,
+         14007,
+         14750,
+         15500,
+         16258,
+         17023,
+         17796,
+         18577,
+         19366,
+         20162,
+         20966,
+         21779,
+         22599,
+         23428,
+         24265,
+         25111,
+         25964,
+         26827,
+         27698,
+         28577,
+         29466
+        ],
+        "kleur": "grijs"
+       },
+       {
+        "naam": "zelf ingelegd",
+        "punten": [
+         0,
+         600,
+         1200,
+         1800,
+         2400,
+         3000,
+         3600,
+         4200,
+         4800,
+         5400,
+         6000,
+         6600,
+         7200,
+         7800,
+         8400,
+         9000,
+         9600,
+         10200,
+         10800,
+         11400,
+         12000,
+         12600,
+         13200,
+         13800,
+         14400,
+         15000,
+         15600,
+         16200,
+         16800,
+         17400,
+         18000,
+         18600,
+         19200,
+         19800,
+         20400,
+         21000,
+         21600,
+         22200,
+         22800,
+         23400,
+         24000
+        ],
+        "kleur": "grijs",
+        "stippel": true,
+        "dik": 1.6
+       }
+      ],
+      "xLabels": [
+       "15",
+       "35 jaar",
+       "45",
+       "55 jaar"
+      ],
+      "duur": 3200,
+      "markers": [
+       {
+        "reeks": 0,
+        "positie": 0.5,
+        "label": "20 jaar",
+        "tekst": "Na 20 jaar (12.000 ingelegd): spaarrekening ± € 13.000, obligaties ± € 16.000, aandelen ± € 25.000."
+       },
+       {
+        "reeks": 0,
+        "positie": 0.75,
+        "label": "30 jaar",
+        "tekst": "Na 30 jaar (18.000 ingelegd): spaarrekening ± € 21.000, obligaties ± € 29.000, aandelen ± € 58.000."
+       },
+       {
+        "reeks": 0,
+        "positie": 1,
+        "label": "40 jaar",
+        "tekst": "Na 40 jaar (24.000 ingelegd): spaarrekening ± € 30.000, obligaties ± € 46.000, aandelen ± € 124.000."
+       }
+      ],
+      "voetnoot": "Rekenvoorbeeld met 1%, 3% en 7% per jaar. Geen voorspelling: echte rendementen gaan op en neer."
+     },
+     "coach": [
       {
        "id": "l2-b2-4",
+       "tekst": "Nog een voorbeeld. Stel dat je vanaf je vijftiende elke maand 50 euro opzij legt. Na 40 jaar heb je zelf 24.000 euro ingelegd. Op een spaarrekening wordt dat ongeveer 30.000 euro. In obligaties, dat zijn leningen aan landen of bedrijven, ongeveer 46.000 euro. En in aandelen ongeveer 124.000 euro. Het verschil groeit vooral in de laatste jaren."
+      },
+      {
+       "id": "l2-b2-5",
        "tekst": "Er is een handige vuistregel om te schatten hoe snel geld verdubbelt: 72 gedeeld door het rendement. Aan 7 procent duurt dat ongeveer 10 jaar, aan 6 procent ongeveer 12 jaar. Het is een schatting, geen exacte berekening.",
        "verdieping": true
       },
       {
-       "id": "l2-b2-5",
+       "id": "l2-b2-6",
        "tekst": "De sneeuwbal werkt ook in de andere richting. Wat er elk jaar van afgaat, zoals kosten, wordt over vele jaren ook groot. Daar komen we later op terug.",
        "verdieping": true
       }
@@ -424,7 +657,7 @@
     "Die wordt elk jaar een beetje kleiner"
    ],
    "juist": 1,
-   "uitleg": "Je krijgt ook rendement op de winst van de vorige jaren. Zo wordt je winst elk jaar wat groter, zoals een sneeuwbal die van een berg rolt en onderweg steeds dikker wordt. Dat heet rente op rente, of de rentesneeuwbal. Met de schuifbalken in dit level zie je het gebeuren."
+   "uitleg": "Je krijgt ook rendement op de winst van de vorige jaren. Zo wordt je winst elk jaar wat groter, zoals een sneeuwbal die van een berg rolt en onderweg steeds dikker wordt. Dat heet rente op rente, of samengestelde rente: de rentesneeuwbal. Met de schuifbalken in dit level zie je het gebeuren."
   },
   "B2": {
    "vraag": "Wat helpt de sneeuwbal het meest?",

@@ -173,13 +173,72 @@
       {
        "id": "l16-b2-1",
        "tekst": "Vergelijk het rendement met de schommeling. Wat meer opbracht, schommelde meestal ook meer. Meer rendement zonder meer risico bestaat niet. Dat zag je ook in level 13."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "puntenwolk",
+      "titel": "Meer schommeling, meer rendement",
+      "xLabel": "schommeling",
+      "yLabel": "rendement per jaar",
+      "xMax": 20,
+      "yMax": 20,
+      "punten": [
+       {
+        "icoon": "🏦",
+        "label": "sparen",
+        "x": 0,
+        "y": 1,
+        "dx": 2,
+        "dy": -16
+       },
+       {
+        "icoon": "📄",
+        "label": "obligaties",
+        "x": 5,
+        "y": 0
+       },
+       {
+        "icoon": "🌍",
+        "label": "aandelen",
+        "x": 14,
+        "y": 11,
+        "dx": 14,
+        "dy": 10
+       },
+       {
+        "icoon": "🥇",
+        "label": "goud",
+        "x": 15,
+        "y": 12,
+        "dx": -14,
+        "dy": -8
+       },
+       {
+        "icoon": "💻",
+        "label": "Nasdaq-100",
+        "x": 18,
+        "y": 19
+       }
+      ],
+      "buiten": {
+       "icoon": "₿",
+       "tekst": "bitcoin: ± 60% schommeling, ± 55% per jaar, ver buiten de grafiek"
       },
+      "voetnoot": "Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen belofte voor de toekomst."
+     },
+     "coach": [
       {
        "id": "l16-b2-2",
-       "tekst": "Let op met deze cijfers. Tien jaar is kort, en een volgende periode kan er helemaal anders uitzien. In level 11 en 12 zag je hoe snel goud en bitcoin na een sterke stijging ook weer kunnen dalen. Bij bitcoin verschilden de jaren sterk: van meer dan 70 procent verlies tot jaren waarin de prijs verdubbelde."
+       "tekst": "Zet je de beleggingen op een grafiek, dan zie je het meteen. Hoe meer een belegging schommelde, hoe meer ze gemiddeld opbracht. Rendement krijg je niet gratis: je betaalt ervoor met schommeling."
       },
       {
        "id": "l16-b2-3",
+       "tekst": "Let op met deze cijfers. Tien jaar is kort, en een volgende periode kan er helemaal anders uitzien. In level 11 en 12 zag je hoe snel goud en bitcoin na een sterke stijging ook weer kunnen dalen. Bij bitcoin verschilden de jaren sterk: van meer dan 70 procent verlies tot jaren waarin de prijs verdubbelde."
+      },
+      {
+       "id": "l16-b2-4",
        "tekst": "Over één jaar kan alles gebeuren, van een grote daling tot een grote stijging. Pas over veel jaren komt het gemiddelde meestal dichterbij. Daarom zeggen deze gemiddelden weinig over volgend jaar.",
        "verdieping": true
       }
