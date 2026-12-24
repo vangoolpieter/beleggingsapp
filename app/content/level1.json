@@ -104,7 +104,8 @@
             },
             {
               "id": "l1-b2-3",
-              "tekst": "Hoe ging dat vroeger? Sinds 1900 bleef spaargeld in België gemiddeld net onder de inflatie. Aandelen groeiden in die tijd veel sneller, maar die gingen ook vaak op en neer. Dat leggen we je later nog uit."
+              "tekst": "Hoe ging dat vroeger? Sinds 1900 bleef spaargeld in België gemiddeld net onder de inflatie. Aandelen groeiden in die tijd veel sneller, maar die gingen ook vaak op en neer. Dat leggen we je later nog uit.",
+              "wachtVoor": true
             },
             {
               "id": "l1-b2-4",

@@ -76,7 +76,8 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   const knop = (tekst, onclick, extra = {}) => h('button', { class: 'knop', onclick, ...extra }, tekst);
 
   // Uitleg: de zinnen lopen door in dezelfde ballon. Met de stem aan gaat de volgende zin vanzelf verder
-  // als de vorige uit is; met de stem uit na de leestijd. "Verder" springt meteen naar de volgende zin.
+  // als de vorige uit is; met de stem uit na de leestijd. Op rustpunten wacht de tekst op "Verder".
+  // "Verder" springt ook meteen naar de volgende zin.
   // Een nieuw beeld komt bij de zin die erover gaat, en de animatie start pas als die zin uitgesproken is.
   function lesPagina(stappen, klaar, opties = {}) {
     const lijst = stappen.filter(Boolean);
@@ -92,7 +93,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       if (reden === 'gestopt' || !P.blok.isConnected) return;
       const door = () => {
         teStarten?.start?.(); teStarten = null;
-        if (i < lijst.length - 1) wacht = setTimeout(volgende, reden === 'klaar' ? 600 : 0);
+        const nz = lijst[i + 1];
+        // Rustpunt: voor een nieuw beeld, of waar de inhoud dat aangeeft (wachtVoor), wacht de tekst op "Verder".
+        if (nz && !nz.wachtVoor && !(nz.visual && nz.visual !== beeldNaam)) wacht = setTimeout(volgende, reden === 'klaar' ? 600 : 0);
         else verderKnop.classList.add('wenkt');
       };
       clearTimeout(wacht);
@@ -101,6 +104,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     function volgende() {
       clearTimeout(wacht);
       if (!P.blok.isConnected) return;
+      verderKnop.classList.remove('wenkt');
       teStarten?.start?.(); // wie doorspringt, ziet het vorige beeld toch nog bewegen
       teStarten = null;
       i++;
