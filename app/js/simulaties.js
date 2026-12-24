@@ -19,7 +19,7 @@ function schuif({ label, min, max, stap, waarde, toon, opWijzig }) {
   el.zet = (v) => { inp.value = v; w.textContent = toon(v); };
   return el;
 }
-const vak = (label, waardeEl) => h('div', { class: 'vakje' }, h('span', {}, label), waardeEl);
+const vak = (label, ...waarde) => h('div', { class: 'vakje' }, h('span', {}, label), ...waarde);
 
 // Een eenvoudige lijngrafiek die opnieuw getekend kan worden.
 function miniGrafiek({ hoogte = 120 } = {}) {
@@ -256,7 +256,7 @@ function blijven(sim, ctx) {
 
 // ---------- Level 6: 5 aandelen of ze allemaal? ----------
 const BEDRIJVEN = [['🚲', 'Fietsfabriek'], ['🍫', 'Chocoladehuis'], ['☀️', 'Zonnepark'], ['🎮', 'Spellenmaker'], ['🍕', 'Pizzaketen'], ['🚚', 'Pakjesdienst'],
-  ['💊', 'Apotheek+'], ['👟', 'Sportschoen'], ['🏗️', 'Bouwbedrijf'], ['📱', 'Appmaker'], ['🧃', 'Sapperij'], ['✈️', 'Vliegtuigdelen'], ['🏦', 'Spaarbank'],
+  ['💊', 'Apotheek+'], ['👟', 'Sportschoen'], ['🏗️', 'Bouwbedrijf'], ['📱', 'Appmaker'], ['🧃', 'Sapfabriek'], ['✈️', 'Vliegtuigonderdelen'], ['🏦', 'Spaarbank'],
   ['🐶', 'Dierenvoer'], ['⚡', 'Batterijfabriek'], ['🎬', 'Filmstudio'], ['🧸', 'Speelgoedwinkel'], ['🛢️', 'Oliebedrijf'], ['🤖', 'Robotbouwer'], ['☕', 'Koffiebrander']];
 function spreiding(sim, ctx) {
   let gekozen = new Set(); let speelbeurten = 0;
@@ -265,32 +265,52 @@ function spreiding(sim, ctx) {
     if (gespeeld) return;
     if (gekozen.has(i)) gekozen.delete(i); else if (gekozen.size < 5) gekozen.add(i);
     knoppen.forEach((k, j) => k.classList.toggle('gekozen', gekozen.has(j))); speelKnop.disabled = gekozen.size !== 5;
-    speelKnop.textContent = gekozen.size === 5 ? 'Speel 10 jaar' : `Kies er nog ${5 - gekozen.size}`;
+    speelKnop.textContent = gekozen.size === 5 ? 'Speel 1 jaar' : `Kies er nog ${5 - gekozen.size}`;
   } }, h('span', { 'aria-hidden': 'true' }, ic), h('small', {}, naam), h('em', {})));
   raster.append(...knoppen);
   const uitslag = h('div', { class: 'rij verborgen' });
+  const verschil = h('div', { class: 'melding verborgen' });
   let gespeeld = false;
   const speelKnop = h('button', { class: 'knop klein-knop', disabled: true, onclick: () => {
     if (gespeeld) { // nog eens: nieuwe uitkomsten, zelfde of nieuwe keuze
       gespeeld = false; knoppen.forEach((k) => { k.classList.remove('stijgt', 'daalt'); k.querySelector('em').textContent = ''; });
-      uitslag.classList.add('verborgen'); speelKnop.textContent = 'Speel 10 jaar'; speelKnop.disabled = gekozen.size !== 5; return;
+      uitslag.classList.add('verborgen'); verschil.classList.add('verborgen'); knoppen.forEach((k) => k.querySelector('.ster')?.remove()); speelKnop.textContent = 'Speel 1 jaar'; speelKnop.disabled = gekozen.size !== 5; return;
     }
-    // Verzonnen koersverloop over 10 jaar: een paar stijgen veel, de meeste gemiddeld, enkele dalen of gaan failliet.
-    const uit = BEDRIJVEN.map(() => {
-      if (Math.random() < 0.1) return 0.05;
-      let v = 1; for (let j = 0; j < 10; j++) v *= Math.exp(0.055 + 0.28 * (Math.random() + Math.random() + Math.random() - 1.5) * 1.4);
-      return v;
+    // Eén jaar, zoals de beurs meestal is: één uitschieter die ongeveer verdubbelt, de rest tussen −50% en +20%,
+    // met meer verliezers dan je denkt. Alle 20 samen halen gemiddeld ongeveer +7%, het langjarige gemiddelde van aandelen.
+    const ster = Math.floor(Math.random() * BEDRIJVEN.length);
+    const uit = BEDRIJVEN.map((_, i) => {
+      if (i === ster) return 1.8 + Math.random() * 0.4;
+      const r = Math.random();
+      if (r < 0.08) return 0.5 + Math.random() * 0.2;            // zware daler: −50% tot −30%
+      if (r < 0.6) return 0.86 + Math.random() * 0.12;           // kleine daler: −14% tot −2%
+      return 1.1 + Math.random() * 0.1;                           // stijger: +10% tot +20%
     });
-    knoppen.forEach((k, i) => { k.classList.add(uit[i] >= 1 ? 'stijgt' : 'daalt'); k.querySelector('em').textContent = e0(uit[i] * 200); });
+    // Bijsturen tot het gemiddelde van alle 20 ongeveer +7% is, zonder de grenzen te overschrijden
+    const doel = 1.05 + Math.random() * 0.04; // ongeveer +7%, telkens een beetje anders
+    for (let k = 0; k < 6; k++) {
+      const gem = uit.reduce((a, v) => a + v, 0) / uit.length;
+      const d = doel - gem;
+      uit.forEach((v, i) => { if (i !== ster) uit[i] = Math.min(1.2, Math.max(0.5, v + d)); });
+    }
+    const pct = (v) => `${v >= 1 ? '+' : '−'}${Math.round(Math.abs(v - 1) * 100)}%`;
+    knoppen.forEach((k, i) => {
+      k.classList.add(uit[i] >= 1 ? 'stijgt' : 'daalt'); k.querySelector('em').textContent = pct(uit[i]);
+      if (i === ster) k.append(h('b', { class: 'ster', 'aria-label': 'uitschieter' }, '⭐'));
+    });
     const mijn = [...gekozen].reduce((a, i) => a + 200 * uit[i], 0);
     const alles = uit.reduce((a, v) => a + 50 * v, 0);
-    uitslag.replaceChildren(vak('Jouw 5 bedrijven', h('b', {}, e0(mijn))), vak('Alle 20 samen', h('b', {}, e0(alles))));
+    const tov = (v) => { const d = v - 1000; return h('div', { class: 'klein', style: { fontWeight: 800, color: d >= 0 ? 'var(--juist)' : 'var(--fout)' } }, `${d >= 0 ? '+' : '−'}${e0(Math.abs(d))}`); };
+    uitslag.replaceChildren(vak('Jouw 5 bedrijven', h('b', {}, e0(mijn)), tov(mijn)), vak('Alle 20 samen', h('b', {}, e0(alles)), tov(alles)));
     uitslag.classList.remove('verborgen');
+    const vs = mijn - alles;
+    verschil.className = `melding ${vs >= 0 ? 'goed' : 'tekort'}`; verschil.style.textAlign = 'center';
+    verschil.textContent = Math.abs(vs) < 1 ? 'Even veel als alle 20 samen.' : `Jouw 5 deden ${e0(Math.abs(vs))} ${vs > 0 ? 'beter' : 'slechter'} dan alle 20 samen${gekozen.has(ster) ? ', met de uitschieter erbij' : ''}.`;
     gespeeld = true; speelbeurten++; speelKnop.textContent = '↻ Nog eens';
     ctx.zeg(speelbeurten >= 3 ? 'naPaarKeer' : 'einde', speelbeurten < 3);
   } }, 'Kies er nog 5');
   return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '€ 200 per gekozen bedrijf, of € 1.000 over alle 20'),
-    raster, uitslag, speelKnop);
+    raster, uitslag, verschil, speelKnop);
 }
 
 // ---------- Level 7: de wereldkaart van de beleggingen ----------
