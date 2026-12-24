@@ -106,10 +106,6 @@
               "id": "l1-b2-3",
               "tekst": "Hoe ging dat vroeger? Sinds 1900 bleef spaargeld in België gemiddeld net onder de inflatie. Aandelen groeiden in die tijd veel sneller, maar die gingen ook vaak op en neer. Dat leggen we je later nog uit.",
               "wachtVoor": true
-            },
-            {
-              "id": "l1-b2-4",
-              "tekst": "Daarom staat cash in deze app niet als belegging, maar als maatstaf. Je ziet telkens wat je geld had gedaan als het gewoon was blijven staan."
             }
           ]
         },
@@ -263,7 +259,7 @@
         "Een spaarrekening brengt meestal meer op dan de inflatie"
       ],
       "juist": 1,
-      "uitleg": "Spaargeld groeit traag. In België bleef het sinds 1900 gemiddeld net onder de inflatie, terwijl aandelen veel sneller groeiden. Daarom staat cash in de app als maatstaf naast de beleggingen: zo zie je wat je geld deed als je niets deed."
+      "uitleg": "Spaargeld groeit traag. In België bleef het sinds 1900 gemiddeld net onder de inflatie, terwijl aandelen veel sneller groeiden."
     },
     "B5": {
       "vraag": "Welk is het beste spaardoel?",

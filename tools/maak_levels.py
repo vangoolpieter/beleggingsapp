@@ -52,7 +52,7 @@ def maand50(pct, jaren=40):
 # ---------- Per level: beelden bij zin-index, rustpunten, simulatie, tekstverbeteringen ----------
 C = {}
 C[2] = dict(
-    start=emoji('❄️', 'Een sneeuwbal van geld', 'Hij rolt vanzelf verder.'),
+    start=emoji('❄️', 'De rentesneeuwbal', 'Hij rolt vanzelf verder.'),
     badge='❄️',
     beelden={1: {0: staven('Winst per jaar op € 100 aan 7%', [{'label': f'j{k}', 'waarde': round(7 * 1.07 ** (k - 1), 2), 'tekst': f'{7 * 1.07 ** (k - 1):.0f}'} for k in range(1, 11)],
                           eenheid='€', opeenvolgend=True, tempo=300, hoogte=110, onder=[{'label': 'start', 'waarde': '€ 100'}, {'label': 'na 10 jaar', 'waarde': '± € 197'}],
@@ -152,7 +152,7 @@ C[7] = dict(
                               ('🌍', 'MSCI ACWI IMI (IMIE)', ['47 landen, ook groeilanden', '± 8.000 bedrijven', 'ook kleinere bedrijven'], True), 'Twee keer ‘wereld’')},
              2: {0: staven('Waar gaat € 100 in de wereldaandelen-ETF naartoe?', [{'label': 'VS', 'waarde': 63, 'accent': True}, {'label': 'Japan', 'waarde': 6}, {'label': 'Taiwan', 'waarde': 3},
                                                                                 {'label': 'VK', 'waarde': 3}, {'label': 'Canada', 'waarde': 3}, {'label': 'rest', 'waarde': 22}],
-                           eenheid='€', voetnoot='Afgerond. De app toont later de cijfers uit het laatste factsheet, met de datum erbij.'),
+                           eenheid='€', voetnoot='Afgerond.'),
                  3: teller('Japan', [{'label': 'Eind 1989', 'tekst': 'grootste beurs', 'sub': 'van de wereld'}, {'label': 'Daarna', 'tekst': 'jaren lager'},
                                      {'label': '2024', 'tekst': 'terug even hoog', 'sub': '34 jaar wachten'}], tempo=1500),
                  5: kaarten([('🇧🇪', 'België', 'zit erin, met een klein stukje'), ('🇪🇺', 'Een Europa-ETF erbij?', 'extra gewicht op Europa, geen extra spreiding')], 'Spreiden gaat over wat erin zit')},
@@ -204,7 +204,7 @@ C[11] = dict(
              2: {0: staven('Wereldaandelen en goud in drie jaren', [{'label': '2008 aandelen', 'waarde': 38, 'tekst': '−38%', 'kleur': 'fout'}, {'label': '2008 goud', 'waarde': 11, 'tekst': '+11%', 'accent': True},
                                                                      {'label': '2013 aandelen', 'waarde': 21, 'tekst': '+21%', 'kleur': 'juist'}, {'label': '2013 goud', 'waarde': 31, 'tekst': '−31%', 'kleur': 'fout'},
                                                                      {'label': '2022 aandelen', 'waarde': 13, 'tekst': '−13%', 'kleur': 'fout'}, {'label': '2022 goud', 'waarde': 6, 'tekst': '+6%', 'accent': True}],
-                         voetnoot='In euro, afgerond (benadering). De app toont later de cijfers uit de koershistoriek.')},
+                         voetnoot='In euro, afgerond (benadering).')},
              3: {0: {'type': 'lijnen', 'titel': 'De goudprijs sinds 1980', 'series': [{'bron': 'goud'}], 'xLabels': ['1980', '2000', '2026'], 'duur': 3000, 'markers': [
                      {'positie': pos(10, 47), 'label': '1980–2000', 'tekst': '1980–2000: twintig jaar na de top was goud nog ongeveer een derde waard. Wie op de top kocht, wachtte meer dan 25 jaar.'},
                      {'positie': pos(45, 47), 'label': '2024–2026', 'tekst': '2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager.'}],
@@ -246,7 +246,7 @@ C[14] = dict(
                                                                                for m, k in [('jan', 10), ('feb', 8), ('maa', 6), ('apr', 8), ('mei', 10), ('jun', 12)]],
                          opeenvolgend=True, tempo=450, voetnoot='Verzonnen koersen, ter illustratie.'),
                  4: 'strategieen'},
-             4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de sneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de sneeuwbal rolt verder', '🏠 verkopen voor een doel'], True),
+             4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel'], True),
                               'Je ETF staat 30% hoger')}},
     wacht={4: [2]},
     sim=None, fixes=[])
@@ -270,7 +270,7 @@ C[16] = dict(
                      'rijen': [[a, b, c.replace(' ', '\u00a0'), d.replace(' ', '\u00a0'), e.replace(' ', '\u00a0')] for a, b, c, d, e in [
                          ['Spaarrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 0%', '± 5%', '−14% (2022)'], ['Aandelen', '4/7', '± 11%', '± 14%', '−13% (2022)'],
                          ['Goud', '4/7', '± 12%', '± 15%', '−1% (2017)'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28% (2022)'], ['Bitcoin', '6/7', '± 55%', '± 60%', '−72% (2018)']]],
-                     'voetnoot': 'Voorbeeldcijfers in euro; de app rekent ze later zelf uit. Het verleden is geen belofte voor de toekomst.'},
+                     'voetnoot': 'Voorbeeldcijfers in euro. Het verleden is geen belofte voor de toekomst.'},
                  1: {'type': 'puntenwolk', 'titel': 'Meer schommeling, meer rendement', 'xLabel': 'schommeling', 'yLabel': 'rendement per jaar', 'xMax': 20, 'yMax': 20, 'punten': [
                      {'icoon': '🏦', 'label': 'sparen', 'x': 0, 'y': 1, 'dx': 2, 'dy': -16}, {'icoon': '📄', 'label': 'obligaties', 'x': 5, 'y': 0}, {'icoon': '🌍', 'label': 'aandelen', 'x': 14, 'y': 11, 'dx': 14, 'dy': 10},
                      {'icoon': '🥇', 'label': 'goud', 'x': 15, 'y': 12, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 18, 'y': 19}],

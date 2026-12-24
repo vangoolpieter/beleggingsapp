@@ -12,13 +12,13 @@
   "visual": {
    "type": "emoji",
    "icoon": "❄️",
-   "titel": "Een sneeuwbal van geld",
+   "titel": "De rentesneeuwbal",
    "tekst": "Hij rolt vanzelf verder."
   },
   "coach": [
    {
     "id": "l2-start-1",
-    "tekst": "Level 2. Vandaag maken we een rentesneeuwbal. Geen echte sneeuwbal, wel een van geld. En die rolt vanzelf verder."
+    "tekst": "Level 2. Vandaag leer je de rentesneeuwbal kennen. Die rolt vanzelf verder, en hoe langer hij rolt, hoe groter hij wordt."
    }
   ]
  },
@@ -113,16 +113,16 @@
       },
       {
        "id": "l2-b1-3",
-       "tekst": "Kijk naar de sneeuwbal. Hoe dikker hij wordt, hoe meer sneeuw er elke keer aan blijft plakken. Na 10 jaar is je winst per jaar al bijna het dubbele van in het begin."
+       "tekst": "Kijk naar de rentesneeuwbal. Hoe dikker hij wordt, hoe meer sneeuw er elke keer aan blijft plakken. Na 10 jaar is je winst per jaar al bijna het dubbele van in het begin."
       },
       {
        "id": "l2-b1-4",
-       "tekst": "Eerlijk is eerlijk: die 7 procent is een voorbeeld. Echte beleggingen stijgen niet elk jaar even hard, en soms dalen ze. Dat leggen we je later nog uit. Het idee van de sneeuwbal blijft wel kloppen.",
+       "tekst": "Eerlijk is eerlijk: die 7 procent is een voorbeeld. Echte beleggingen stijgen niet elk jaar even hard, en soms dalen ze. Dat leggen we je later nog uit. Het idee van de rentesneeuwbal blijft wel kloppen.",
        "wachtVoor": true
       },
       {
        "id": "l2-b1-5",
-       "tekst": "Nog één ding. De sneeuwbal werkt het best als je de winst laat staan. Haal je elk jaar je winst eraf, dan blijft hij even klein. En hij rolt alleen zolang je belegd blijft: verkoop je, dan stopt hij."
+       "tekst": "Nog één ding. De rentesneeuwbal werkt het best als je de winst laat staan. Haal je elk jaar je winst eraf, dan blijft hij even klein. En hij rolt alleen zolang je belegd blijft: verkoop je, dan stopt hij."
       }
      ]
     },
@@ -343,7 +343,7 @@
       },
       {
        "id": "l2-b2-3",
-       "tekst": "Hoe kan dat? De sneeuwbal groeit het snelst op het einde, als hij al groot is. Anna heeft twintig jaar extra, en net die laatste jaren zijn de beste. Daarom is vroeg beginnen het grootste voordeel."
+       "tekst": "Hoe kan dat? De rentesneeuwbal groeit het snelst op het einde, als hij al groot is. Anna heeft twintig jaar extra, en net die laatste jaren zijn de beste. Daarom is vroeg beginnen het grootste voordeel."
       }
      ]
     },
@@ -580,12 +580,7 @@
       },
       {
        "id": "l2-b2-5",
-       "tekst": "Er is een handige vuistregel om te schatten hoe snel geld verdubbelt: 72 gedeeld door het rendement. Aan 7 procent duurt dat ongeveer 10 jaar, aan 6 procent ongeveer 12 jaar. Het is een schatting, geen exacte berekening.",
-       "verdieping": true
-      },
-      {
-       "id": "l2-b2-6",
-       "tekst": "De sneeuwbal werkt ook in de andere richting. Wat er elk jaar van afgaat, zoals kosten, wordt over vele jaren ook groot. Daar komen we later op terug.",
+       "tekst": "De rentesneeuwbal werkt ook in de andere richting. Wat er elk jaar van afgaat, zoals kosten, wordt over vele jaren ook groot. Daar komen we later op terug.",
        "verdieping": true
       }
      ]
@@ -611,11 +606,11 @@
    },
    "steil": {
     "id": "l2-sim-2",
-    "tekst": "Zie je hoe steil de lijn op het einde wordt? Dat is de sneeuwbal op volle snelheid."
+    "tekst": "Zie je hoe steil de lijn op het einde wordt? Dat is de rentesneeuwbal op volle snelheid."
    },
    "opnemen": {
     "id": "l2-sim-3",
-    "tekst": "Kijk wat er gebeurt: de bal blijft even groot. Zonder winst op winst geen sneeuwbal."
+    "tekst": "Kijk wat er gebeurt: de bal blijft even groot. Zonder winst op winst geen rentesneeuwbal."
    },
    "nul": {
     "id": "l2-sim-4",
@@ -657,10 +652,10 @@
     "Die wordt elk jaar een beetje kleiner"
    ],
    "juist": 1,
-   "uitleg": "Je krijgt ook rendement op de winst van de vorige jaren. Zo wordt je winst elk jaar wat groter, zoals een sneeuwbal die van een berg rolt en onderweg steeds dikker wordt. Dat heet rente op rente, of samengestelde rente: de rentesneeuwbal. Met de schuifbalken in dit level zie je het gebeuren."
+   "uitleg": "Je krijgt ook rendement op de winst van de vorige jaren. Zo wordt je winst elk jaar wat groter. Dat heet rente op rente, of samengestelde rente: de rentesneeuwbal, die onderweg steeds dikker wordt. Met de schuifbalken in dit level zie je het gebeuren."
   },
   "B2": {
-   "vraag": "Wat helpt de sneeuwbal het meest?",
+   "vraag": "Wat helpt de rentesneeuwbal het meest?",
    "opties": [
     "Een fonds kiezen dat vorig jaar het meest steeg",
     "Vroeg beginnen en de opbrengst laten staan",
@@ -677,17 +672,17 @@
     "Ongeveer €2.000 meer"
    ],
    "juist": 2,
-   "uitleg": "Anna’s geld heeft 20 jaar langer om te groeien, en net in die laatste jaren groeit de sneeuwbal het snelst. Anna heeft ongeveer €2.950, Ben ongeveer €760. Met de schuifbalken in dit level zie je het zelf gebeuren; je hoeft het niet uit te rekenen."
+   "uitleg": "Anna’s geld heeft 20 jaar langer om te groeien, en net in die laatste jaren groeit de rentesneeuwbal het snelst. Anna heeft ongeveer €2.950, Ben ongeveer €760. Met de schuifbalken in dit level zie je het zelf gebeuren; je hoeft het niet uit te rekenen."
   },
   "B4": {
-   "vraag": "Je haalt elk jaar je winst van de rekening om uit te geven. Wat gebeurt er met de sneeuwbal?",
+   "vraag": "Je haalt elk jaar je winst van de rekening om uit te geven. Wat gebeurt er met de rentesneeuwbal?",
    "opties": [
     "Hij rolt even snel, want je startbedrag blijft staan",
     "Hij rolt trager, want je winst groeit niet mee",
     "Hij rolt sneller, want je spreidt je geld beter"
    ],
    "juist": 1,
-   "uitleg": "De sneeuwbal werkt het best als je de opbrengst laat staan, zodat ook die opnieuw kan groeien."
+   "uitleg": "De rentesneeuwbal werkt het best als je de opbrengst laat staan, zodat ook die opnieuw kan groeien."
   },
   "V1": {
    "vraag": "Wat is het verschil tussen enkelvoudige en samengestelde rente?",
@@ -700,14 +695,14 @@
    "uitleg": "Bij enkelvoudige rente krijg je elk jaar rente op je startbedrag alleen. Bij samengestelde rente groeit ook de rente zelf mee. Hoe langer je belegt, hoe groter het verschil wordt."
   },
   "V2": {
-   "vraag": "Met de ‘regel van 72’ schat je hoe lang het duurt voor je geld verdubbelt: 72 gedeeld door het rendement. Na hoeveel jaar verdubbelt je geld bij 6%?",
+   "vraag": "Je belegt €100 aan 7% per jaar en laat alles staan. In welke periode groeit je bedrag in euro het meest?",
    "opties": [
-    "Ongeveer 12 jaar",
-    "Ongeveer 6 jaar",
-    "Ongeveer 17 jaar"
+    "Tussen jaar 1 en 10",
+    "Tussen jaar 11 en 20",
+    "Tussen jaar 21 en 30"
    ],
-   "juist": 0,
-   "uitleg": "72 / 6 = 12. Het is een vuistregel om snel te schatten, niet exact."
+   "juist": 2,
+   "uitleg": "Je krijgt rendement op een steeds groter bedrag. In de eerste 10 jaar komt er ongeveer €97 bij, in de laatste 10 jaar ongeveer €374. De rentesneeuwbal groeit het snelst op het einde."
   },
   "V3": {
    "vraag": "Je belegt €100 aan 7% per jaar. Na ongeveer 10 jaar is het verdubbeld tot €200. Hoeveel heb je ongeveer na 20 jaar?",
@@ -717,7 +712,7 @@
     "Ongeveer €270, want de groei vertraagt na 10 jaar"
    ],
    "juist": 1,
-   "uitleg": "Na 10 jaar groeit de sneeuwbal verder vanaf €200, en die verdubbelt opnieuw tot ongeveer €400 (precies: €387). Zo werkt rente op rente: de groei in euro wordt elk jaar groter."
+   "uitleg": "Na 10 jaar groeit de rentesneeuwbal verder vanaf €200, en die verdubbelt opnieuw tot ongeveer €400 (precies: €387). Zo werkt rente op rente: de groei in euro wordt elk jaar groter."
   }
  },
  "algemeen": {

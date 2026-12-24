@@ -234,7 +234,7 @@
        "titel": "Verkopen zonder doel",
        "regels": [
         "geld terug op de bank",
-        "de sneeuwbal stopt",
+        "de rentesneeuwbal stopt",
         "kosten en beurstaks"
        ]
       },
@@ -242,7 +242,7 @@
        "icoon": "❄️",
        "titel": "Laten staan tot je het nodig hebt",
        "regels": [
-        "de sneeuwbal rolt verder",
+        "de rentesneeuwbal rolt verder",
         "🏠 verkopen voor een doel"
        ],
        "accent": true

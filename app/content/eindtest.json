@@ -207,7 +207,7 @@
       "Je betaalt minder kosten aan je broker"
      ],
      "juist": 1,
-     "uitleg": "Tijd is de motor van de sneeuwbal."
+     "uitleg": "Tijd is de motor van de rentesneeuwbal."
     },
     {
      "code": "T2-B2",
@@ -218,7 +218,7 @@
       "In de laatste jaren"
      ],
      "juist": 2,
-     "uitleg": "Je krijgt rendement op een steeds groter bedrag. Daarom groeit je geld in de laatste jaren het snelst, zoals een sneeuwbal die steeds dikker wordt."
+     "uitleg": "Je krijgt rendement op een steeds groter bedrag. Daarom groeit je geld in de laatste jaren het snelst. Dat is de rentesneeuwbal."
     },
     {
      "code": "T2-B3",
@@ -262,24 +262,24 @@
       "Rente die je bank samen met de overheid bepaalt"
      ],
      "juist": 0,
-     "uitleg": "Zo groeit je geld elk jaar sneller, zoals een sneeuwbal."
+     "uitleg": "Zo groeit je geld elk jaar sneller. Dat is de rentesneeuwbal."
     }
    ],
    "verdieping": [
     {
      "code": "T2-V1",
-     "vraag": "Met de regel van 72: na hoeveel jaar verdubbelt je geld bij 9% per jaar?",
+     "vraag": "Zonder rente op rente wordt €100 aan 7% per jaar na 30 jaar €310. Hoeveel wordt het ongeveer met rente op rente?",
      "opties": [
-      "Ongeveer 6 jaar",
-      "Ongeveer 12 jaar",
-      "Ongeveer 8 jaar"
+      "Ongeveer €420",
+      "Ongeveer €2.100",
+      "Ongeveer €760"
      ],
      "juist": 2,
-     "uitleg": "72 / 9 = 8."
+     "uitleg": "Met rente op rente groeit ook de winst zelf mee. Na 30 jaar heb je ongeveer €761, meer dan dubbel zoveel."
     },
     {
      "code": "T2-V2",
-     "vraag": "Sara begint op 16, Tom op 26. Beiden beleggen één keer €100 aan 7% per jaar, tot hun 66ste. Tip: met de regel van 72 verdubbelt geld aan 7% ongeveer om de 10 jaar. Wat klopt?",
+     "vraag": "Sara begint op 16, Tom op 26. Beiden beleggen één keer €100 aan 7% per jaar, tot hun 66ste. Tip: aan 7% per jaar verdubbelt geld ongeveer om de 10 jaar. Wat klopt?",
      "opties": [
       "Sara heeft ongeveer 10% meer",
       "Sara heeft ongeveer dubbel zoveel",
@@ -301,7 +301,7 @@
     },
     {
      "code": "T2-V4",
-     "vraag": "Je verkoopt na elke daling en koopt later terug. Wat doet dat met de sneeuwbal?",
+     "vraag": "Je verkoopt na elke daling en koopt later terug. Wat doet dat met de rentesneeuwbal?",
      "opties": [
       "Je onderbreekt hem en mist vaak het herstel",
       "Je beschermt hem tegen grote dalingen",
@@ -827,12 +827,12 @@
      "code": "T6-B3",
      "vraag": "1% kosten per jaar lijkt klein. Wat gebeurt er over 30 jaar?",
      "opties": [
-      "Het verschil wordt groot, want het gaat elk jaar van je sneeuwbal af",
+      "Het verschil wordt groot, want het gaat elk jaar van je rentesneeuwbal af",
       "Het blijft klein, want het is maar 1%",
       "Het valt weg, want een hoger rendement compenseert de kosten op lange termijn"
      ],
      "juist": 0,
-     "uitleg": "Kosten groeien mee met je bedrag en remmen de sneeuwbal elk jaar."
+     "uitleg": "Kosten groeien mee met je bedrag en remmen de rentesneeuwbal elk jaar."
     },
     {
      "code": "T6-B4",
