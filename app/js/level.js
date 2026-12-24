@@ -13,6 +13,10 @@ import * as data from './data.js';
 const geslaagd = (juist, totaal) => totaal === 0 || juist / totaal >= 0.8 || (totaal === 4 && juist >= 3);
 // Hoe lang iemand ongeveer nodig heeft om een zin te lezen als de stem uit staat.
 const leesTijd = (tekst) => Math.max(2500, (String(tekst).split(/\s+/).length / 2.6) * 1000);
+// Rustpunten: na zoveel alinea's wacht de tekst op "Verder". Een nieuw beeld komt pas als het vorige
+// minstens zo lang te zien was, zodat zijn animatie kon afspelen.
+const ALINEAS_PER_RUST = 3;
+const MIN_BEELD_MS = 4000;
 
 // Het vak voor het beeld krimpt mee als het scherm te klein is, zodat je niet hoeft te scrollen.
 export function pasIn(slot) {
@@ -133,7 +137,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   function tekenLes(lijst, klaar, opties) {
     const P = pagina(opties);
     let i = -1; let beeldNaam = null; let teStarten = null; let wacht = null;
+    let sindsRust = 0; let beeldSinds = Date.now(); let keuzeOpen = null; // keuzeOpen: een beeld waarin je nog moet kiezen
     const verderKnop = knop('Verder', () => {
+      sindsRust = 0; keuzeOpen = null;
       if (i < lijst.length - 1) volgende();
       else { stopAlles(); klaar(); }
     });
@@ -141,11 +147,18 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const naZin = (reden) => {
       if (reden === 'gestopt' || !P.blok.isConnected) return;
       const door = () => {
-        teStarten?.start?.(); teStarten = null;
+        if (teStarten?.start) { teStarten.start(); beeldSinds = Date.now(); }
+        teStarten = null;
+        sindsRust++;
         const nz = lijst[i + 1];
-        // Rustpunt: voor een nieuw beeld, of waar de inhoud dat aangeeft (wachtVoor), wacht de tekst op "Verder".
-        if (nz && !nz.wachtVoor && !(nz.visual && nz.visual !== beeldNaam)) wacht = setTimeout(volgende, reden === 'klaar' ? 600 : 0);
-        else verderKnop.classList.add('wenkt');
+        const rust = () => verderKnop.classList.add('wenkt');
+        // Rustpunt: op het einde, na ALINEAS_PER_RUST alinea's, of waar de inhoud dat vraagt (wachtVoor).
+        if (!nz || nz.wachtVoor || sindsRust >= ALINEAS_PER_RUST) return rust();
+        // Een beeld waarin je zelf kiest: de tekst gaat pas verder als je gekozen hebt.
+        if (keuzeOpen) { keuzeOpen.wachter = () => { wacht = setTimeout(volgende, 1800); }; return rust(); }
+        const nieuwBeeld = nz.visual && nz.visual !== beeldNaam;
+        const pauze = reden === 'klaar' ? 600 : 0;
+        wacht = setTimeout(volgende, nieuwBeeld ? Math.max(pauze, MIN_BEELD_MS - (Date.now() - beeldSinds)) : pauze);
       };
       clearTimeout(wacht);
       if (reden === 'klaar') door(); else wacht = setTimeout(door, leesTijd(lijst[i].tekst));
@@ -162,6 +175,16 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         beeldNaam = z.visual;
         teStarten = maakBeeld(z.visual);
         P.zetSlot(teStarten);
+        beeldSinds = Date.now();
+        keuzeOpen = null;
+        if (z.visual?.type === 'keuze') { // wacht op een keuze; een tik op een knop zet de tekst weer in gang
+          const k = { wachter: null }; keuzeOpen = k;
+          teStarten.addEventListener('click', (e) => {
+            if (!e.target.closest('button') || keuzeOpen !== k) return;
+            keuzeOpen = null; sindsRust = 0; verderKnop.classList.remove('wenkt');
+            k.wachter?.();
+          });
+        }
       }
       P.blok.zeg(z, naZin);
     }

@@ -78,7 +78,6 @@ C[2] = dict(
                          {'reeks': 0, 'positie': 0.75, 'label': '30 jaar', 'tekst': 'Na 30 jaar (18.000 ingelegd): spaarrekening ± € 21.000, obligaties ± € 29.000, aandelen ± € 58.000.'},
                          {'reeks': 0, 'positie': 1, 'label': '40 jaar', 'tekst': 'Na 40 jaar (24.000 ingelegd): spaarrekening ± € 30.000, obligaties ± € 46.000, aandelen ± € 124.000.'}],
                      'voetnoot': 'Rekenvoorbeeld met 1%, 3% en 7% per jaar. Geen voorspelling: echte rendementen gaan op en neer.'}}},
-    wacht={1: [3]},
     sim=dict(type='sneeuwbal', sleutels={'Coach': 'start', 'Coach als de jaren boven 30 gaan': 'steil', 'Coach als de schakelaar op winst opnemen staat': 'opnemen',
                                          'Coach als het rendement op 0 staat': 'nul', 'Coach als iemand de jaren verdubbelt': 'verdubbel'}),
     fixes=[])
@@ -149,7 +148,6 @@ C[6] = dict(
                               'Snap je het?'),
                  2: {'type': 'raster', 'titel': 'Ongeveer 4 op de 100 aandelen waren steraandelen', 'totaal': 100, 'kolommen': 20, 'aan': 4,
                      'legende': [{'kleur': 'accent', 'tekst': 'steraandeel'}], 'voetnoot': 'Amerikaanse beursbedrijven van 1926 tot 2016 (onderzoek van Hendrik Bessembinder).'}}},
-    wacht={3: [2]},
     sim=dict(type='spreiding', sleutels={'Coach bij het kiezen': 'start', 'Coach op het einde': 'einde', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])
 C[7] = dict(
@@ -172,7 +170,6 @@ C[7] = dict(
                              ('💻', 'ETF op de Nasdaq-100', '100 grote bedrijven op de Amerikaanse technologiebeurs'), ('🥇', 'Goud', 'volgt de goudprijs'), ('₿', 'Bitcoin', 'volgt de bitcoinprijs')],
                             'Wat volgt elke belegging?', voetnoot='Er bestaan duizenden ETF’s; dit zijn maar voorbeelden.') | {'rijen': True},
                  2: vergelijk(('💵⬇️', 'De dollar daalt', ['de ETF is in euro minder waard']), ('💵⬆️', 'De dollar stijgt', ['de ETF is in euro meer waard']), 'Dollar en euro')}},
-    wacht={2: [5]},
     sim=dict(type='wereldkaart', sleutels={'Coach bij de start': 'start', 'Coach na de opdrachten': 'na'}),
     fixes=[])
 C[8] = dict(
@@ -185,7 +182,6 @@ C[8] = dict(
              3: {0: vergelijk(('🏦', 'Fonds via de bank', ['instapkost, bv. 2%', 'jaarlijks vaak 1,5 à 2%']), ('💻', 'Brede ETF via een broker', ['€ 1 à € 3 per aankoop', 'beurstaks 0,12%', 'jaarlijks vaak 0,1 à 0,3%'], True),
                               'Twee manieren om te beleggen'),
                  4: kaarten([('🧮', '€ 3 op € 50', '6% gaat meteen naar kosten'), ('🧮', '€ 3 op € 300', '1% gaat naar kosten')], 'Vaste kosten bij kleine bedragen')}},
-    wacht={1: [3]},
     sim=dict(type='kostenschuif', sleutels={'Coach bij de start': 'start', 'Coach na de opdracht': 'na'}),
     fixes=[])
 C[9] = dict(
@@ -225,7 +221,6 @@ C[11] = dict(
                      {'positie': pos(45, 47), 'label': '2024–2026', 'tekst': '2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager.'}],
                      'voetnoot': 'Goudprijs, benadering op basis van jaarcijfers.'}},
              4: {0: kaarten([('🥇', 'Goud-ETC', 'volgt de goudprijs · kleine jaarlijkse kost · risicoscore meestal 4 op 7'), ('🏦', 'Bij een bewaarder', 'echte goudstaven in een kluis')], 'Goud zonder goudstaaf')}},
-    wacht={3: [2]},
     sim=dict(type='goudcrisis', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])
 C[12] = dict(
@@ -238,7 +233,6 @@ C[12] = dict(
                      {'positie': 1, 'label': '2026', 'tekst': 'December 2026: meer dan 60% lager dan het record van oktober 2025.'}],
                      'voetnoot': 'In euro, benadering. Logaritmische schaal: elke stap omhoog is een vermenigvuldiging.'}},
              3: {0: kaarten([('₿', 'Bitcoin-ETP', 'volgt de bitcoinprijs · kleine jaarlijkse kost · risicoscore meestal 6 op 7')], 'Bitcoin via de beurs', kolommen=1)}},
-    wacht={2: [2]},
     sim=dict(type='instap', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])
 C[13] = dict(
@@ -249,7 +243,6 @@ C[13] = dict(
                  2: kaarten([('🗨️', '‘Ik won 40% met dat aandeel’'), ('🗨️', '‘Mijn crypto verdubbelde’'), ('🗨️', '‘Ik zat er net op tijd in’'),
                              {'icoon': '💭', 'titel': '‘Dat andere aandeel halveerde’', 'tekst': 'zegt niemand'}, {'icoon': '💭', 'titel': '‘Ik verkocht te laat’', 'tekst': 'zegt niemand'}],
                             'Op een feest', opeenvolgend=True) | {'rijen': True}}},
-    wacht={2: [2]},
     sim=dict(type='fraude', sleutels={'Coach bij de start': 'start', 'Coach na bericht 1': 'na1', 'Coach na bericht 2': 'na2', 'Coach na bericht 3': 'na3'}),
     fixes=[])
 C[14] = dict(
@@ -263,7 +256,6 @@ C[14] = dict(
                  4: 'strategieen'},
              4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel'], True),
                               'Je ETF staat 30% hoger')}},
-    wacht={4: [2]},
     sim=None, fixes=[])
 C[15] = dict(
     start=emoji('🥧', 'Wie krijgt welk stukje?', 'jij · broker · fonds · overheid'), badge='🧮',
@@ -292,7 +284,6 @@ C[16] = dict(
                      'buiten': {'icoon': '₿', 'tekst': 'bitcoin: ± 60% schommeling, ± 55% per jaar, ver buiten de grafiek'},
                      'voetnoot': 'Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen belofte voor de toekomst.'}},
              3: {0: 'watPast'}},
-    wacht={1: [2]},
     sim=None, fixes=[])
 
 
