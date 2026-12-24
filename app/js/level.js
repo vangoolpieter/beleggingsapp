@@ -215,7 +215,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     scherm((naVerder) => tekenVraag(v, code, soort, volgorde, label, bewaard, naVerder || ((juist) => klaar(juist))));
   }
   function tekenVraag(v, code, soort, volgorde, label, bewaard, klaar) {
-    const P = pagina({ stemming: 'denkt' });
+    const P = pagina({ stemming: 'denkt', klasse: 'vraag-scherm' });
     P.blok.vervang(v.vraag, { stemming: 'denkt', label });
     let gekozen = null;
     const opties = volgorde.map((o, i) => h('button', { class: 'optie', 'aria-pressed': 'false', onclick: () => {

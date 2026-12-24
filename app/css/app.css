@@ -385,3 +385,7 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .land-gewicht { font-weight: 800; }
 .land-gewicht.zacht { font-weight: 600; color: var(--zacht); }
 .sim .chips .chip { padding: 5px 11px; font-size: 13px; }
+/* Bij een vraag: de ballon zo groot als de tekst, de antwoorden er meteen onder. */
+.scherm.les.vraag-scherm > .begeleider { flex: none; min-height: 0; }
+.scherm.les.vraag-scherm > .begeleider .ballon.vast { min-height: 72px; max-height: 45dvh; }
+.scherm.les.vraag-scherm > .slot { justify-content: flex-start; }

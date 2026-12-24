@@ -541,12 +541,12 @@
   "V1": {
    "vraag": "Waarom weegt de VS zo zwaar in een wereldaandelen-ETF?",
    "opties": [
-    "Omdat de ETF in Amerika gemaakt wordt",
-    "Omdat Amerikaanse bedrijven het hoogste dividend geven",
-    "Omdat elk bedrijf weegt volgens zijn beurswaarde"
+    "Omdat de ETF in Amerika gemaakt wordt en daar het meest verkocht wordt",
+    "Omdat Amerikaanse bedrijven het hoogste dividend geven aan hun aandeelhouders",
+    "Omdat elk bedrijf weegt volgens zijn beurswaarde, en veel van de grootste bedrijven Amerikaans zijn"
    ],
    "juist": 2,
-   "uitleg": "Een indexfonds volgt de markt zoals ze is. Als Amerikaanse bedrijven samen meer waard worden, weegt de VS zwaarder."
+   "uitleg": "Een indexfonds volgt de markt zoals ze is. Een groot bedrijf weegt zwaarder dan een klein. Veel van de grootste bedrijven ter wereld zijn Amerikaans, dus weegt de VS zwaar. Worden Amerikaanse bedrijven samen meer waard, dan weegt de VS nog zwaarder."
   },
   "V2": {
    "vraag": "De wereldaandelen-ETF (IMIE) bevat vooral Amerikaanse bedrijven, die in dollar gewaardeerd worden. De dollar daalt tegenover de euro: voor 1 dollar krijg je minder euro dan vroeger. De aandelen zelf blijven gelijk. Wat gebeurt er met de waarde van de ETF in euro?",
