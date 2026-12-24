@@ -89,9 +89,9 @@ function frituur(sim, ctx) {
     verhaal.replaceChildren(h('p', { style: { margin: 0 } }, h('b', {}, `Jaar ${st.jaar}. `), tekst),
       h('div', { class: 'keuzeknoppen kolom' }, keuzes.map(([label, actie]) => h('button', { class: 'knop tweede klein-knop', onclick: actie }, label))));
   };
-  const start = () => { st = { waarde: 100, dividend: 0, jaar: 1, tweede: false }; toon(); jaar1(); };
+  const start = () => { st = { waarde: 1000, dividend: 0, jaar: 1, tweede: false }; toon(); jaar1(); };
   const jaar1 = () => stap('Een warme zomer, veel klanten. De frituur maakt winst. Waarvoor stem jij?', [
-    ['Winst uitdelen als dividend', () => { st.dividend += 8; toon(); ctx.zeg('dividend', true); jaar2(); }],
+    ['Winst uitdelen als dividend', () => { st.dividend += 80; toon(); ctx.zeg('dividend', true); jaar2(); }],
     ['Investeren in een nieuwe frietmachine', () => { st.waarde *= 1.08; toon(); ctx.zeg('investering', true); jaar2(); }]]);
   const jaar2 = () => { st.jaar = 2; stap('Naast de frituur opent een nieuwe hamburgerzaak. De winst daalt.', [['Verder', () => { st.waarde *= 0.88; toon(); jaar3(); }]]); };
   const jaar3 = () => { st.jaar = 3; stap('De eigenares twijfelt. Waarvoor stem jij?', [
@@ -99,9 +99,9 @@ function frituur(sim, ctx) {
     ['Voorzichtig blijven', () => { st.tweede = false; jaar45(); }]]); };
   const jaar45 = () => {
     st.jaar = 4;
-    if (!st.tweede) { st.waarde *= 1.04 * 1.04; st.dividend += 6; toon(); return einde('De frituur blijft klein en maakt elk jaar een beetje winst. Je kreeg nog wat dividend.', 'dividend'); }
+    if (!st.tweede) { st.waarde *= 1.04 * 1.04; st.dividend += 60; toon(); return einde('De frituur blijft klein en maakt elk jaar een beetje winst. Je kreeg nog wat dividend.', 'dividend'); }
     if (Math.random() < 0.5) { st.waarde *= 1.35 * 1.2; toon(); return einde('De tweede frituur loopt goed. Kopers willen meer betalen voor jouw stukje.', 'groei'); }
-    st.waarde = 3; toon(); return einde('De tweede frituur verliest geld. Er komen schulden bij en de frituur gaat bijna failliet.', 'failliet');
+    st.waarde = 30; toon(); return einde('De tweede frituur verliest geld. Er komen schulden bij en de frituur gaat bijna failliet.', 'failliet');
   };
   const einde = (tekst, sleutel) => {
     st.jaar = 5;
@@ -110,7 +110,7 @@ function frituur(sim, ctx) {
       h('button', { class: 'linkknop', onclick: start }, '↻ Speel nog eens'));
     ctx.zeg(sleutel, true);
   };
-  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '🍟 Jouw aandeel in De Gouden Friet (verzonnen)'),
+  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '🍟 Jouw aandeel in De Gouden Friet'),
     h('div', { class: 'rij' }, vak('Waarde van je aandeel', waarde), vak('Dividend gekregen', div)), verhaal);
   start();
   return el;

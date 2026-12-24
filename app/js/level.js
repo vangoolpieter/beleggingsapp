@@ -463,6 +463,10 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     P.blok.zeg(O.coachVoor);
   }
 
+  // Een vraag uit een vorig level: zinnen die naar dat level verwijzen (de schuifbalken, 'later meer') vallen weg.
+  const zonderVerwijzing = (t) => t.replace(/; daarover later meer/g, '')
+    .split(/(?<=[.!?])\s+/).filter((z) => !/schuifbalk|in dit level|simulatie|later nog uit|later meer|in level \d/i.test(z)).join(' ');
+
   // Terugblik (level 2 en verder): 2 vragen uit eerdere levels, die niet meetellen.
   // Eén uit het vorige level en één uit een ouder level, zodat oudere leerstof terugkomt.
   async function terugblik() {
@@ -485,7 +489,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const volgende = () => {
       if (i >= vragen.length) return alleBlokjes(naBlokjes);
       const q = vragen[i++];
-      vraag(`L${q.n}-${q.c}`, 'terugblik', volgende, q.v);
+      vraag(`L${q.n}-${q.c}`, 'terugblik', volgende, { ...q.v, uitleg: zonderVerwijzing(q.v.uitleg) });
     };
     lesPagina([L.terugblik], volgende);
   }

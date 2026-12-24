@@ -298,7 +298,100 @@ function puntenwolk(spec) {
   return bewegend(el, () => { punten.forEach((g) => { g.style.opacity = 0; }); punten.forEach((g, k) => setTimeout(() => { g.style.opacity = 1; }, 250 + k * 450)); });
 }
 
-const BOUWSTENEN = { emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk };
+// Het verloop van één waarde als verhaal: de lijn tekent zich stuk per stuk en stopt bij elke gebeurtenis,
+// met het label in de grafiek. Onderaan een vloer (bv. € 0) met een eigen uitleg.
+function verloop(spec) {
+  const W = 300, H = 210, ml = 14, mr = 14, mt = 20, mb = 44;
+  const pts = spec.punten; // [{ waarde, label? }]
+  const hi = Math.max(...pts.map((p) => p.waarde)) * 1.08, lo = Math.min(0, ...pts.map((p) => p.waarde));
+  const x = (i) => ml + (i / (pts.length - 1)) * (W - ml - mr);
+  const y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (H - mt - mb);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', role: 'img', 'aria-label': spec.titel });
+  const vloerY = y(spec.vloer ?? 0);
+  svg.append(s('line', { x1: ml, x2: W - mr, y1: vloerY, y2: vloerY, stroke: 'var(--fout)', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  const lijn = s('polyline', { fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', points: '' });
+  svg.append(lijn);
+  const lagen = pts.map((p, i) => {
+    const g = s('g', { style: 'opacity:0; transition: opacity .35s' });
+    const cx = x(i), cy = y(p.waarde);
+    g.append(s('circle', { cx, cy, r: 4.5, fill: 'var(--accent)', stroke: 'var(--card)', 'stroke-width': 2 }));
+    const waarde = s('text', { x: cx + (i === pts.length - 1 ? -6 : 6), y: cy - 8, 'font-size': 12, 'font-weight': 800, fill: 'var(--tekst)', 'text-anchor': i === pts.length - 1 ? 'end' : 'start' });
+    waarde.textContent = `€ ${p.waarde.toLocaleString('nl-BE')}`;
+    g.append(waarde);
+    if (p.label) { // de gebeurtenis onder de grafiek, recht onder het punt, met een stippellijn ernaartoe
+      if (cy < vloerY - 6) g.append(s('line', { x1: cx, x2: cx, y1: cy + 6, y2: vloerY - 2, stroke: 'var(--zacht)', 'stroke-dasharray': '2 3', 'stroke-width': 1 }));
+      const anker = i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle';
+      const lx = i === 0 ? cx - 6 : i === pts.length - 1 ? cx + 6 : cx;
+      p.label.split('\n').forEach((r, k) => {
+        const t = s('text', { x: lx, y: vloerY + 16 + k * 12, 'font-size': 10.5, 'font-weight': 700, fill: 'var(--tekst)', 'text-anchor': anker });
+        t.textContent = r; g.append(t);
+      });
+    }
+    svg.append(g); return g;
+  });
+  const vloerTekst = h('div', { class: 'vloer-tekst', style: { opacity: 0, transition: 'opacity .4s' } }, spec.vloerTekst);
+  let timers = [];
+  const speel = () => {
+    timers.forEach(clearTimeout); timers = [];
+    lagen.forEach((g) => { g.style.opacity = 0; }); vloerTekst.style.opacity = 0; lijn.setAttribute('points', '');
+    let tot = []; const stap = spec.tempo || 2200;
+    pts.forEach((p, i) => {
+      timers.push(setTimeout(() => {
+        if (!lijn.isConnected) return;
+        const van = tot.length ? tot[tot.length - 1] : null; const naar = [x(i), y(p.waarde)];
+        if (!van) { tot.push(naar); lijn.setAttribute('points', naar.join(',')); lagen[i].style.opacity = 1; return; }
+        const t0 = performance.now(), duur = 700;
+        const anim = (t) => {
+          const f = Math.min(1, (t - t0) / duur);
+          const tussen = [van[0] + (naar[0] - van[0]) * f, van[1] + (naar[1] - van[1]) * f];
+          lijn.setAttribute('points', [...tot, tussen].map((q) => q.join(',')).join(' '));
+          if (f < 1) requestAnimationFrame(anim); else { tot.push(naar); lagen[i].style.opacity = 1; if (i === pts.length - 1) vloerTekst.style.opacity = 1; }
+        };
+        requestAnimationFrame(anim);
+      }, 300 + i * stap));
+    });
+  };
+  const el = h('div', { class: 'kaart visual' }, kop(spec), svg, vloerTekst, voet(spec));
+  return bewegend(el, speel);
+}
+
+// Twee even grote pizza's: de ene in weinig grote stukken, de andere in veel kleine. Voor hetzelfde geld
+// licht bij allebei evenveel pizza op.
+function pizza(spec) {
+  const W = 300, H = 150, r = 58;
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', role: 'img', 'aria-label': spec.titel });
+  const taart = (cx, n, aanN) => {
+    const g = s('g');
+    g.append(s('circle', { cx, cy: 72, r: r + 4, fill: '#E9B36A' }));
+    g.append(s('circle', { cx, cy: 72, r, fill: '#F6D27A' }));
+    for (let k = 0; k < n; k++) {
+      const a = -Math.PI / 2 + (k / n) * 2 * Math.PI;
+      g.append(s('line', { x1: cx, y1: 72, x2: cx + r * Math.cos(a), y2: 72 + r * Math.sin(a), stroke: '#C98F43', 'stroke-width': n > 20 ? 0.6 : 1.6 }));
+    }
+    const stukken = [];
+    for (let k = 0; k < aanN; k++) {
+      const a0 = -Math.PI / 2 + (k / n) * 2 * Math.PI, a1 = -Math.PI / 2 + ((k + 1) / n) * 2 * Math.PI;
+      const d = `M${cx},72 L${cx + r * Math.cos(a0)},${72 + r * Math.sin(a0)} A${r},${r} 0 0 1 ${cx + r * Math.cos(a1)},${72 + r * Math.sin(a1)} Z`;
+      const p = s('path', { d, fill: 'var(--accent)', stroke: '#B0702A', 'stroke-width': 0.5, style: 'opacity:0; transition: opacity .25s' }); g.append(p); stukken.push(p);
+    }
+    svg.append(g); return stukken;
+  };
+  const links = taart(78, spec.links.stukken, spec.links.aan), rechts = taart(222, spec.rechts.stukken, spec.rechts.aan);
+  const onder = (cx, t, t2) => { const a = s('text', { x: cx, y: H - 2, 'font-size': 11.5, 'font-weight': 800, 'text-anchor': 'middle', fill: 'var(--tekst)' }); a.textContent = t; svg.append(a); };
+  onder(78, spec.links.label); onder(222, spec.rechts.label);
+  const uitleg = h('div', { class: 'vergelijk-uitleg', style: { opacity: 0, transition: 'opacity .4s', fontWeight: 700, textAlign: 'center' } }, spec.conclusie);
+  let timers = [];
+  const speel = () => {
+    timers.forEach(clearTimeout); timers = []; [...links, ...rechts].forEach((p) => { p.style.opacity = 0; }); uitleg.style.opacity = 0;
+    links.forEach((p, k) => timers.push(setTimeout(() => { p.style.opacity = 1; }, 500 + k * 250)));
+    rechts.forEach((p, k) => timers.push(setTimeout(() => { p.style.opacity = 1; }, 1500 + k * 180)));
+    timers.push(setTimeout(() => { uitleg.style.opacity = 1; }, 1500 + rechts.length * 180 + 400));
+  };
+  const el = h('div', { class: 'kaart visual' }, kop(spec), svg, uitleg, voet(spec));
+  return bewegend(el, speel);
+}
+
+const BOUWSTENEN = { emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {

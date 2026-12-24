@@ -12,8 +12,7 @@
   "visual": {
    "type": "emoji",
    "icoon": "🍟",
-   "titel": "Frituur De Gouden Friet",
-   "tekst": "Een verzonnen frituur"
+   "titel": "Frituur De Gouden Friet"
   },
   "coach": [
    {
@@ -33,10 +32,10 @@
     {
      "visual": {
       "type": "raster",
-      "titel": "De frituur in 200 stukjes van € 100",
-      "totaal": 200,
-      "kolommen": 20,
-      "aan": 100,
+      "titel": "De frituur in 100 stukjes van € 1.000",
+      "totaal": 100,
+      "kolommen": 10,
+      "aan": 40,
       "jij": 0,
       "legende": [
        {
@@ -56,11 +55,11 @@
      "coach": [
       {
        "id": "l3-b1-1",
-       "tekst": "Dit is Frituur De Gouden Friet. De eigenares wil een tweede zaak openen, maar daarvoor heeft ze 10.000 euro nodig. Ze heeft een idee: ze verdeelt haar frituur in tweehonderd stukjes van 100 euro en verkoopt er honderd. De andere honderd houdt ze zelf."
+       "tekst": "Dit is Frituur De Gouden Friet. De eigenares wil een tweede zaak openen, maar daarvoor heeft ze 40.000 euro nodig. Ze heeft een idee: ze verdeelt haar frituur in honderd stukjes van 1.000 euro en verkoopt er veertig. De andere zestig houdt ze zelf, zo blijft zij de baas."
       },
       {
        "id": "l3-b1-2",
-       "tekst": "Koop jij één stukje, dan ben je voor een half procent eigenaar van de frituur. Zo’n stukje heet een aandeel. Wie aandelen heeft, is aandeelhouder."
+       "tekst": "Koop jij één stukje, dan ben je voor 1 procent eigenaar van de frituur. Zo’n stukje heet een aandeel. Wie aandelen heeft, is aandeelhouder."
       }
      ]
     },
@@ -71,7 +70,7 @@
        {
         "icoon": "🍟",
         "titel": "De Gouden Friet",
-        "tekst": "200 stukjes"
+        "tekst": "100 stukjes"
        },
        {
         "icoon": "🏢",
@@ -96,28 +95,24 @@
     },
     {
      "visual": {
-      "type": "vergelijk",
+      "type": "pizza",
+      "titel": "Twee even grote pizza’s van € 16",
       "links": {
-       "icoon": "🍕",
-       "titel": "8 stukken",
-       "regels": [
-        "€ 2 per stuk"
-       ]
+       "stukken": 8,
+       "aan": 1,
+       "label": "8 stukken van € 2"
       },
       "rechts": {
-       "icoon": "🍕",
-       "titel": "80 stukken",
-       "regels": [
-        "€ 0,20 per stuk"
-       ]
+       "stukken": 80,
+       "aan": 10,
+       "label": "80 stukjes van € 0,20"
       },
-      "titel": "Twee even grote pizza’s",
-      "voetnoot": "De hele pizza is in beide gevallen € 16 waard. Wat telt, is wat het hele bedrijf waard is."
+      "conclusie": "Voor € 2 krijg je 1 groot stuk of 10 kleine stukjes: evenveel pizza."
      },
      "coach": [
       {
        "id": "l3-b1-4",
-       "tekst": "Let op: de prijs van één aandeel zegt weinig. Een pizza in 8 of in 80 stukken is even groot. Wat telt, is wat het hele bedrijf waard is."
+       "tekst": "Let op: de prijs van één aandeel kan je niet vergelijken tussen bedrijven. Snij je een pizza in 8 stukken, dan is elk stuk groot. Snij je dezelfde pizza in 80 stukken, dan is elk stuk klein, en dus goedkoper. Toch krijg je voor je geld evenveel pizza. Bij aandelen is het net zo: je moet weten hoe groot jouw stuk van het hele bedrijf is."
       }
      ]
     }
@@ -205,7 +200,7 @@
       },
       {
        "id": "l3-b2-5",
-       "tekst": "Een wereldaandelen-ETF zoals IMIE is kapitaliserend: de dividenden van alle bedrijven erin worden automatisch opnieuw belegd. Zo rolt de rentesneeuwbal vanzelf verder. Een uitkerend fonds betaalt ze uit.",
+       "tekst": "Je kan een dividend ook meteen opnieuw beleggen in extra aandelen. Dan krijg je volgend jaar dividend op meer aandelen. Zo rolt de rentesneeuwbal verder.",
        "verdieping": true
       }
      ]
@@ -225,29 +220,28 @@
    "kaarten": [
     {
      "visual": {
-      "type": "teller",
-      "titel": "Je stukje van € 100",
-      "stappen": [
+      "type": "verloop",
+      "titel": "Wat jouw aandeel waard was",
+      "tempo": 2300,
+      "punten": [
        {
-        "label": "Je kocht een stukje",
-        "waarde": 100
+        "waarde": 1000,
+        "label": "je koopt\n1 aandeel"
        },
        {
-        "label": "De tweede frituur loopt niet",
-        "waarde": 60
+        "waarde": 600,
+        "label": "2de frituur:\nweinig klanten"
        },
        {
-        "label": "Er komen schulden bij",
-        "waarde": 20
+        "waarde": 200,
+        "label": "schulden\nbij de bank"
        },
        {
-        "label": "Failliet",
-        "waarde": 1,
-        "sub": "Meer dan € 100 verlies je niet."
+        "waarde": 0,
+        "label": "failliet"
        }
       ],
-      "eenheid": "€",
-      "tempo": 1300
+      "vloerTekst": "Lager dan € 0 kan niet: je verliest hooguit je € 1.000. De schulden betaal jij niet."
      },
      "coach": [
       {
@@ -290,7 +284,7 @@
   "coach": {
    "start": {
     "id": "l3-sim-0",
-    "tekst": "Nu ben jij aandeelhouder. Je hebt één aandeel van 100 euro in De Gouden Friet. Vijf jaar lang gebeurt er van alles, en twee keer mag jij mee stemmen."
+    "tekst": "Nu ben jij aandeelhouder. Je hebt één aandeel van 1.000 euro in De Gouden Friet. Vijf jaar lang gebeurt er van alles, en twee keer mag jij mee stemmen."
    },
    "dividend": {
     "id": "l3-sim-1",
@@ -302,7 +296,7 @@
    },
    "failliet": {
     "id": "l3-sim-3",
-    "tekst": "Zo kan het ook aflopen. Je aandeel is bijna niets meer waard, maar meer dan 100 euro verlies je niet. Stel je voor dat je al je geld in deze ene frituur had gestoken."
+    "tekst": "Zo kan het ook aflopen. Je aandeel is bijna niets meer waard, maar meer dan 1.000 euro verlies je niet. Stel je voor dat je al je geld in deze ene frituur had gestoken."
    },
    "groei": {
     "id": "l3-sim-4",
@@ -380,7 +374,7 @@
     "Dat kan je aan de prijs alleen niet zien"
    ],
    "juist": 2,
-   "uitleg": "De prijs van één aandeel hangt ook af van in hoeveel stukjes het bedrijf verdeeld is. Een pizza in 8 of in 80 stukken is even groot. Wat telt, is wat het hele bedrijf waard is en hoeveel winst het maakt. Met €400 koop je evengoed 40 aandelen van A als 1 aandeel van B."
+   "uitleg": "De prijs van één aandeel zegt niets zolang je niet weet hoe groot je stuk van het bedrijf is. Een klein stuk pizza is goedkoper, maar je krijgt ook minder pizza. Met €400 koop je 40 aandelen van A of 1 aandeel van B."
   },
   "V1": {
    "vraag": "Een aandeel staat op €100 en betaalt €2 dividend uit. Wat gebeurt er ongeveer met de koers op de dag dat het dividend van het aandeel afgaat?",
@@ -393,14 +387,14 @@
    "uitleg": "Een dividend is geen gratis geld, maar een deel van je bezit dat je in cash krijgt. Die dag heet de ex-dividenddatum; de uitbetaling volgt een paar dagen later."
   },
   "V2": {
-   "vraag": "De wereldaandelen-ETF IMIE is kapitaliserend. Wat gebeurt er met de dividenden van de bedrijven erin?",
+   "vraag": "Je krijgt dividend en belegt het meteen opnieuw in extra aandelen van hetzelfde bedrijf. Wat gebeurt er?",
    "opties": [
-    "Het fonds herbelegt ze automatisch in het fonds",
-    "Je krijgt ze uitbetaald op je rekening, na belasting",
-    "De beheerder houdt ze als vergoeding voor zijn werk"
+    "Volgend jaar krijg je dividend op meer aandelen",
+    "Het bedrijf moet je volgend jaar een hoger dividend per aandeel geven",
+    "Je dividend wordt een lening aan het bedrijf"
    ],
    "juist": 0,
-   "uitleg": "Een kapitaliserend fonds steekt de dividenden terug in het fonds. Zo rolt de rentesneeuwbal vanzelf verder. Een uitkerend fonds betaalt ze uit."
+   "uitleg": "Met je dividend koop je extra aandelen. Volgend jaar krijg je dus dividend op meer aandelen. Zo rolt de rentesneeuwbal verder."
   },
   "V3": {
    "vraag": "Een bedrijf gaat failliet. Wie krijgt als eerste geld terug uit wat er overblijft?",

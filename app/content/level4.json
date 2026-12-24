@@ -86,22 +86,22 @@
        "icoon": "🛒",
        "titel": "Kopers bieden",
        "regels": [
-        "€ 98",
-        "€ 99",
-        "€ 100"
+        "€ 980",
+        "€ 990",
+        "€ 1.000"
        ]
       },
       "rechts": {
        "icoon": "🙋",
        "titel": "Verkopers vragen",
        "regels": [
-        "€ 100",
-        "€ 101",
-        "€ 102"
+        "€ 1.000",
+        "€ 1.010",
+        "€ 1.020"
        ]
       },
       "titel": "Een veiling van het aandeel",
-      "voetnoot": "Ze raken elkaar bij € 100: dat is de koers."
+      "voetnoot": "Ze raken elkaar bij € 1.000: dat is de koers."
      },
      "coach": [
       {
@@ -121,19 +121,19 @@
       "stappen": [
        {
         "label": "Kopers en verkopers zijn het eens",
-        "waarde": 100
+        "waarde": 1000
        },
        {
         "label": "Er komen kopers bij",
-        "waarde": 101
+        "waarde": 1010
        },
        {
         "label": "Nog meer kopers",
-        "waarde": 102
+        "waarde": 1020
        },
        {
         "label": "Meer kopers dan verkopers",
-        "waarde": 103,
+        "waarde": 1030,
         "sub": "Aan de frituur veranderde niets."
        }
       ],
