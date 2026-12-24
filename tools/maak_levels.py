@@ -192,7 +192,7 @@ C[8] = dict(
     sim=dict(type='kostenschuif', sleutels={'Coach bij de start': 'start', 'Coach na de opdracht': 'na'}),
     fixes=[])
 C[9] = dict(
-    start=emoji('🚴', 'Beheerder tegen index', 'Wie wint de wedstrijd?'), badge='🌴',
+    start=dict(emoji('🚴', 'Beheerder tegen index', 'Wie wint de wedstrijd?'), spiegel=True), badge='🌴',
     beelden={1: {0: vergelijk(('🧑‍💼', 'Actief beheerd fonds', ['een beheerder kiest', 'meer werk, meer kosten', 'jaarlijks ± 1,5 à 2%']), ('📋', 'Indexfonds of ETF', ['passief: volgt een index', 'niemand kiest, lage kosten', 'jaarlijks ± 0,1 à 0,3%'], True), 'Actief of passief')},
              2: {0: {'type': 'raster', 'titel': 'Na 15 jaar versloeg ongeveer 1 op 10 fondsen zijn index', 'totaal': 10, 'kolommen': 10, 'aan': 1, 'kleur': 'juist',
                      'legende': [{'kleur': 'juist', 'tekst': 'versloeg de index'}, {'kleur': 'zacht', 'tekst': 'deed het minder goed'}], 'voetnoot': 'Bron: SPIVA, S&P Dow Jones Indices (Amerikaanse aandelenfondsen).'},

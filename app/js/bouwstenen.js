@@ -34,7 +34,7 @@ const voet = (spec) => (spec.voetnoot ? h('p', { class: 'klein', style: { margin
 // Een groot icoon met titel en tekst (startschermen, eenvoudige beelden).
 function emoji(spec) {
   return h('div', { class: 'kaart visual', style: { alignItems: 'center', textAlign: 'center' } },
-    h('div', { class: 'groot-icoon', 'aria-hidden': 'true' }, spec.icoon),
+    h('div', { class: 'groot-icoon', 'aria-hidden': 'true', style: spec.spiegel ? { transform: 'scaleX(-1)' } : undefined }, spec.icoon),
     spec.titel ? h('h3', {}, spec.titel) : null,
     spec.tekst ? h('p', { class: 'klein', style: { margin: 0 } }, spec.tekst) : null);
 }

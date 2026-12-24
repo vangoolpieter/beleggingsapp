@@ -167,7 +167,9 @@ function leerpad() {
   const aantal = gekraakt();
   const kluisKaart = h('button', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left', width: '100%' }, onclick: kluis },
     h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%' } }, h('b', {}, 'Jouw kluis'), h('span', { class: 'klein' }, `${aantal} van 16 getallen gekraakt`)),
-    h('div', { class: 'schijfjes', style: { width: '100%' } }, Array.from({ length: 16 }, (_, i) => h('i', { class: i < aantal ? 'aan' : '' }))));
+    // Elk vakje is de badge van een level: in kleur als je hem al hebt
+    h('div', { class: 'badge-strip', style: { width: '100%' } }, st.levels.map((l) => h('span', { class: l.afgewerkt ? 'heb' : '', title: l.afgewerkt ? l.badge : `Level ${l.level}` },
+      l.afgewerkt ? (l.badgeIcoon || '🏅') : ''))));
   const rijen = st.levels.map((l) => {
     const isNu = nu && l.level === nu.level;
     const beheerder = st.profiel?.rol === 'beheerder';
@@ -239,6 +241,10 @@ function kluis() {
     h('div', { class: 'kaart', style: { background: 'var(--vlak)', border: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '20px' } },
       wiel, h('b', { style: { color: 'var(--op-vlak)' } }, aantal >= 16 ? 'Alle schijven staan goed!' : `Nog ${16 - aantal} schijven tot de sleutel`)),
     h('h3', {}, 'Jouw code'), h('div', { class: 'code-raster' }, vakjes),
+    h('h3', {}, `Jouw badges · ${st.levels.filter((l) => l.afgewerkt).length} van 16`),
+    h('div', { class: 'badges' }, st.levels.map((l) => h('div', { class: `badge-tegel${l.afgewerkt ? ' heb' : ''}` },
+      h('span', { class: 'badge-icoon', 'aria-hidden': 'true' }, l.afgewerkt ? (l.badgeIcoon || '🏅') : '🔒'),
+      h('small', {}, l.afgewerkt ? l.badge : `Level ${l.level}`)))),
     (() => {
       const et = eindtestStand();
       return h('button', { class: 'kaart', disabled: !et.open || undefined, onclick: openEindtest, style: { display: 'flex', gap: '12px', alignItems: 'center', textAlign: 'left', width: '100%' } },

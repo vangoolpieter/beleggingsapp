@@ -402,3 +402,6 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .rij-verschil { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
 .rij-verschil .verschil { display: flex; flex-direction: column; align-items: center; }
 .verschil-getal { color: var(--fout); font-size: 17px; white-space: nowrap; }
+.badge-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.badge-strip span { aspect-ratio: 1; border-radius: 8px; background: var(--rand); display: grid; place-items: center; font-size: 17px; line-height: 1; }
+.badge-strip span.heb { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
