@@ -1,7 +1,7 @@
 // Kraak de kluis – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
 import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor } from './ui.js';
 import { speler } from './audio.js';
-import { maakWiel, lampjes } from './wiel.js';
+import { maakWiel } from './wiel.js';
 import { speelLevel } from './level.js';
 import * as data from './data.js';
 import { VERSIE } from './config.js';
@@ -194,8 +194,7 @@ async function herlaad() {
 
 function kluis() {
   const aantal = gekraakt();
-  const wiel = maakWiel({ start: st.code.find((c) => c.gekraakt)?.getal ?? 0 });
-  wiel.querySelector('.wiel-knoppen').classList.add('verborgen');
+  const wiel = maakWiel({ start: st.code.find((c) => c.gekraakt)?.getal ?? 0, aan: aantal, alleenTonen: true });
   const vakjes = Array.from({ length: 16 }, (_, i) => {
     const c = st.code.find((x) => x.level === i + 1 && x.gekraakt);
     return h('span', { class: c ? 'aan' : '' }, c ? c.getal : '?');
@@ -203,7 +202,7 @@ function kluis() {
   toon(h('main', { class: 'scherm met-nav' },
     h('div', {}, h('h2', {}, 'Jouw kluis'), h('span', { class: 'klein' }, `${aantal} van de 16 schijven op hun plaats`)),
     h('div', { class: 'kaart', style: { background: 'var(--vlak)', border: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '20px' } },
-      wiel, lampjes(aantal), h('b', { style: { color: 'var(--op-vlak)' } }, aantal >= 16 ? 'Alle schijven staan goed!' : `Nog ${16 - aantal} schijven tot de sleutel`)),
+      wiel, h('b', { style: { color: 'var(--op-vlak)' } }, aantal >= 16 ? 'Alle schijven staan goed!' : `Nog ${16 - aantal} schijven tot de sleutel`)),
     h('h3', {}, 'Jouw code'), h('div', { class: 'code-raster' }, vakjes),
     h('div', { class: 'kaart', style: { display: 'flex', gap: '12px', alignItems: 'center' } }, svg('slot', 22),
       h('div', {}, h('b', {}, 'Eindtest: de sleutel'), h('div', { class: 'klein' }, 'Gaat open als alle 16 schijven goed staan')))), navBalk('kluis', ga));

@@ -4,8 +4,8 @@
 // en onderaan de knop.
 import { h, toon, begeleiderBlok, stemKnop, svg, sterren, schud, toast } from './ui.js';
 import { beeld, simulatieGsm } from './visuals.js';
-import { speler, getalId, geluid } from './audio.js';
-import { maakWiel, lampjes } from './wiel.js';
+import { speler, getalId } from './audio.js';
+import { maakWiel } from './wiel.js';
 import * as data from './data.js';
 
 const geslaagd = (juist, totaal) => totaal === 0 || juist / totaal >= 0.8 || (totaal === 4 && juist >= 3);
@@ -294,27 +294,29 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const K = L.kraken;
     const P = pagina();
     const aantalVoor = code.filter((c) => c.gekraakt && c.level !== L.level).length;
-    const wiel = maakWiel({ start: 0 });
-    P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } }, wiel, lampjes(aantalVoor)));
+    const wiel = maakWiel({ start: 0, aan: aantalVoor });
+    P.zetSlot(wiel);
     const vast = knop('Zet de schijf vast', () => {
       if (wiel.waarde() !== rij.getal) { toast(`Nog niet: draai het wiel naar ${rij.getal}.`); return; }
       vast.disabled = true;
-      geluid.vast();
+      document.querySelector('.toast')?.remove();
+      wiel.vergrendel(aantalVoor); // klik, het volgende lampje gaat aan, sprankels
       data.markeerGekraakt(gebruiker.id, L.level);
-      setTimeout(() => gekraakt(aantalVoor + 1), 450);
+      setTimeout(() => gekraakt(aantalVoor + 1, rij.getal), 1500);
     });
     P.zetKnoppen(vast);
     P.blok.zeg({ ids: [K.voorGetal.id, getalId(rij.getal), K.naGetal.id], tekst: `${K.voorGetal.tekst} **${rij.getal}**. ${K.naGetal.tekst}` });
   }
 
-  function gekraakt(aantal) {
+  function gekraakt(aantal, getal) {
     st.fase = fasen;
     const K = L.kraken;
     const P = pagina({ stemming: 'blij' });
     const volgende = levels.find((l) => l.level === L.level + 1);
     if (navigator.vibrate) try { navigator.vibrate([40, 60, 120]); } catch { /* niet overal */ }
     P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '18px', paddingTop: '8px' } },
-      h('h1', { class: 'feest', style: { textAlign: 'center' } }, K.titel), lampjes(aantal)));
+      h('h1', { class: 'feest', style: { textAlign: 'center', fontSize: '24px' } }, K.titel),
+      maakWiel({ start: getal, aan: aantal, alleenTonen: true })));
     P.zetKnoppen(volgende?.klaar ? knop('Volgend level', () => naarLevel(volgende.level))
       : h('button', { class: 'knop', disabled: true }, `Level ${L.level + 1} komt binnenkort`),
     h('button', { class: 'knop tweede', onclick: naarHuis }, 'Pauze nemen'));
