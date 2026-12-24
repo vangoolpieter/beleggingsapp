@@ -399,3 +399,6 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .badge-tegel.heb .badge-icoon { filter: none; opacity: 1; }
 .badge-tegel.heb small { color: var(--tekst); }
 .badge-tegel.nieuw { outline: 2px solid var(--accent); animation: wenkt 1.6s ease-in-out 2; }
+.rij-verschil { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+.rij-verschil .verschil { display: flex; flex-direction: column; align-items: center; }
+.verschil-getal { color: var(--fout); font-size: 17px; white-space: nowrap; }

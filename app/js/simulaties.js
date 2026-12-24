@@ -374,21 +374,27 @@ function wereldkaart(sim, ctx) {
 function kostenschuif(sim, ctx) {
   let kost = 0.2;
   const graf = miniGrafiek({ hoogte: 120 });
-  const eind = h('b', {}); const zonder = h('b', {}); const verschil = h('div', { class: 'melding', style: { background: 'var(--spoor)' } });
+  const eind = h('b', {}); const zonder = h('b', {});
+  const tussen = h('b', { class: 'verschil-getal' });
+  const opdracht = h('div', { class: 'melding', style: { background: 'var(--spoor)' } });
   const reeks = (k) => Array.from({ length: 21 }, (_, j) => 1000 * (1 + (7 - k) / 100) ** j);
   let gelukt = false;
   const reken = () => {
     const met = reeks(kost), nul = reeks(0);
     eind.textContent = e0(met[20]); zonder.textContent = e0(nul[20]);
     const v = nul[20] - met[20];
-    verschil.textContent = `Opdracht: zet de schuif zo dat je € 500 minder hebt dan zonder kosten. Nu: ${e0(v)} minder.`;
-    if (!gelukt && Math.abs(v - 500) <= 60) { gelukt = true; verschil.className = 'melding goed'; verschil.textContent = `Gelukt: ${e0(v)} minder, bij ${pct(kost)} kost per jaar.`; ctx.zeg('na'); }
+    tussen.textContent = v < 0.5 ? '€ 0' : `−${e0(v)}`;
+    // Met stappen van 0,1% kom je niet precies op € 500: tussen 0,7% (± € 473) en 0,8% (± € 534) is goed.
+    if (!gelukt && v >= 450 && v <= 560) {
+      gelukt = true; opdracht.className = 'melding goed';
+      opdracht.textContent = `Gelukt: ${e0(v)} minder, bij ${pct(kost)} kost per jaar. Precies € 500 ligt tussen 0,7% en 0,8%.`; ctx.zeg('na');
+    } else if (!gelukt) opdracht.textContent = `Opdracht: zet de schuif zo dat je ongeveer € 500 minder hebt dan zonder kosten. Nu: ${e0(v)} minder.`;
     graf.teken([{ p: nul, kleur: 'var(--zachter)', stippel: true, dik: 2 }, { p: met, stip: true }]);
   };
   const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld, geen voorspelling · € 1.000, 20 jaar, 7% per jaar vóór kosten'),
-    graf, h('div', { class: 'rij' }, vak('Met deze kost', eind), vak('Zonder kosten', zonder)),
+    graf, h('div', { class: 'rij-verschil' }, vak('Met deze kost', eind), h('div', { class: 'verschil' }, h('span', { class: 'klein' }, 'verschil'), tussen), vak('Zonder kosten', zonder)),
     schuif({ label: 'Jaarlijkse kost', min: 0, max: 2, stap: 0.1, waarde: kost, toon: (v) => pct(v), opWijzig: (v) => { kost = v; reken(); } }),
-    h('div', { class: 'klein' }, 'Ter vergelijking: 0,2% (brede ETF) geeft ± € 3.730, 1,8% (veel bankfondsen) ± € 2.760.'), verschil);
+    h('div', { class: 'klein' }, 'Ter vergelijking: 0,2% (brede ETF) geeft ± € 3.730, 1,8% (veel bankfondsen) ± € 2.760.'), opdracht);
   reken();
   return el;
 }
