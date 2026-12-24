@@ -31,27 +31,79 @@
    "kaarten": [
     {
      "visual": {
-      "type": "vergelijk",
-      "links": {
-       "icoon": "🗺️",
-       "titel": "MSCI World (IWDA)",
-       "regels": [
-        "23 ontwikkelde landen",
-        "± 1.300 bedrijven",
-        "zonder China, India, Brazilië"
-       ]
-      },
-      "rechts": {
-       "icoon": "🌍",
-       "titel": "MSCI ACWI IMI (IMIE)",
-       "regels": [
-        "47 landen, ook groeilanden",
-        "± 8.000 bedrijven",
-        "ook kleinere bedrijven"
-       ],
-       "accent": true
-      },
-      "titel": "Twee keer ‘wereld’"
+      "type": "wereld",
+      "titel": "Twee keer ‘wereld’",
+      "groepen": [
+       {
+        "naam": "23 ontwikkelde landen: in IWDA én IMIE",
+        "kleur": "accent",
+        "landen": [
+         "Australia",
+         "Austria",
+         "Belgium",
+         "Canada",
+         "Denmark",
+         "Finland",
+         "France",
+         "Germany",
+         "Hong Kong",
+         "Ireland",
+         "Israel",
+         "Italy",
+         "Japan",
+         "Netherlands",
+         "New Zealand",
+         "Norway",
+         "Portugal",
+         "Singapore",
+         "Spain",
+         "Sweden",
+         "Switzerland",
+         "United Kingdom",
+         "United States of America"
+        ]
+       },
+       {
+        "naam": "24 groeilanden: enkel in IMIE",
+        "kleur": "navy",
+        "landen": [
+         "Brazil",
+         "Chile",
+         "China",
+         "Colombia",
+         "Czechia",
+         "Egypt",
+         "Greece",
+         "Hungary",
+         "India",
+         "Indonesia",
+         "South Korea",
+         "Kuwait",
+         "Malaysia",
+         "Mexico",
+         "Peru",
+         "Philippines",
+         "Poland",
+         "Qatar",
+         "Saudi Arabia",
+         "South Africa",
+         "Taiwan",
+         "Thailand",
+         "Turkey",
+         "United Arab Emirates"
+        ]
+       }
+      ],
+      "feiten": [
+       {
+        "titel": "MSCI World (IWDA)",
+        "tekst": "23 landen · ± 1.300 bedrijven"
+       },
+       {
+        "titel": "MSCI ACWI IMI (IMIE)",
+        "tekst": "47 landen · ± 8.000 bedrijven, ook kleinere"
+       }
+      ]
      },
      "coach": [
       {

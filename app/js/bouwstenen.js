@@ -2,6 +2,7 @@
 // ({ "type": "staven", ... }); deze bouwstenen tekenen ze. Een bewegend beeld krijgt start(),
 // dat de motor oproept als de begeleider uitgesproken is (of als je op het beeld tikt).
 import { h, euro } from './ui.js';
+import { LANDEN as KAART, PUNTEN as KAART_PUNTEN, KAART_W, KAART_H } from './wereldkaart.js';
 import { KOERSEN } from './koersen.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -521,7 +522,38 @@ function manden(spec) {
   return h('div', { class: 'kaart visual' }, kop(spec), svg, h('div', { class: 'keuzeknoppen kolom' }, knoppen), uitkomst);
 }
 
-const BOUWSTENEN = { plusmin, manden, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
+// Een wereldkaart die landen inkleurt, groep per groep (bv. eerst de ontwikkelde landen, dan de groeilanden).
+function wereld(spec) {
+  const svg = s('svg', { viewBox: `0 0 ${KAART_W} ${KAART_H}`, class: 'grafiek kaart-wereld', role: 'img', 'aria-label': spec.titel });
+  const vak = {};
+  for (const [naam, d] of Object.entries(KAART)) { const p = s('path', { d, fill: 'var(--paneel-rand)', stroke: 'var(--card)', 'stroke-width': 0.4 }); vak[naam] = p; svg.append(p); }
+  const groepen = spec.groepen.map((g) => {
+    const delen = g.landen.map((naam) => {
+      if (vak[naam]) return vak[naam];
+      const pt = KAART_PUNTEN[naam]; if (!pt) return null;
+      const c = s('circle', { cx: pt[0], cy: pt[1], r: 2.2, fill: 'var(--paneel-rand)', stroke: 'var(--card)', 'stroke-width': 0.6 }); svg.append(c); return c;
+    }).filter(Boolean);
+    return { ...g, delen };
+  });
+  const legende = h('div', { class: 'legende' }, groepen.map((g) => h('span', { style: { opacity: 0.25, transition: 'opacity .4s' } }, h('i', { style: { background: kleurVan(g.kleur) } }), g.naam)));
+  const uitleg = h('div', { class: 'kaart-feiten' }, (spec.feiten || []).map((f) => h('div', { class: 'vakje', style: { opacity: 0.25, transition: 'opacity .4s' } }, h('b', {}, f.titel), h('span', {}, f.tekst))));
+  let timers = [];
+  const speel = () => {
+    timers.forEach(clearTimeout); timers = [];
+    groepen.forEach((g) => g.delen.forEach((p) => { p.style.transition = 'fill .35s'; p.setAttribute('fill', 'var(--paneel-rand)'); }));
+    [...legende.children, ...uitleg.children].forEach((x) => { x.style.opacity = 0.25; });
+    let t = 300;
+    groepen.forEach((g, gi) => {
+      timers.push(setTimeout(() => { legende.children[gi].style.opacity = 1; if (uitleg.children[gi]) uitleg.children[gi].style.opacity = 1; }, t));
+      g.delen.forEach((p, k) => timers.push(setTimeout(() => p.setAttribute('fill', kleurVan(g.kleur)), t + k * 55)));
+      t += g.delen.length * 55 + 900;
+    });
+  };
+  const el = h('div', { class: 'kaart visual' }, kop(spec), svg, legende, uitleg, voet(spec));
+  return bewegend(el, speel);
+}
+
+const BOUWSTENEN = { plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {

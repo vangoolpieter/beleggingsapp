@@ -42,6 +42,11 @@ def cum(jaar):
     for j in range(2016, 2026): v *= 1 + jaar[j] / 100; out.append(round(v, 1))
     return out
 pos = lambda i, n: round(i / (n - 1), 3)
+# Landen van de MSCI-indexen (indeling van MSCI), met de namen van de wereldkaart
+ONTWIKKELD = ['Australia', 'Austria', 'Belgium', 'Canada', 'Denmark', 'Finland', 'France', 'Germany', 'Hong Kong', 'Ireland', 'Israel', 'Italy', 'Japan',
+              'Netherlands', 'New Zealand', 'Norway', 'Portugal', 'Singapore', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom', 'United States of America']
+GROEILANDEN = ['Brazil', 'Chile', 'China', 'Colombia', 'Czechia', 'Egypt', 'Greece', 'Hungary', 'India', 'Indonesia', 'South Korea', 'Kuwait', 'Malaysia',
+               'Mexico', 'Peru', 'Philippines', 'Poland', 'Qatar', 'Saudi Arabia', 'South Africa', 'Taiwan', 'Thailand', 'Turkey', 'United Arab Emirates']
 # Nikkei 225, slotstand op het einde van elk jaar, 1989–2024 (afgerond)
 NIKKEI = [38916, 23849, 22984, 16925, 17417, 19723, 19868, 19361, 15259, 13842, 18934, 13786, 10543, 8579, 10677, 11489, 16111, 17226,
           15308, 8860, 10546, 10229, 8455, 10395, 16291, 17451, 19034, 19114, 22765, 20015, 23657, 27444, 28792, 26095, 33464, 39895]
@@ -151,8 +156,11 @@ C[6] = dict(
     fixes=[])
 C[7] = dict(
     start=emoji('🌍', 'Wat zit er in het mandje?'), badge='🌍',
-    beelden={1: {0: vergelijk(('🗺️', 'MSCI World (IWDA)', ['23 ontwikkelde landen', '± 1.300 bedrijven', 'zonder China, India, Brazilië']),
-                              ('🌍', 'MSCI ACWI IMI (IMIE)', ['47 landen, ook groeilanden', '± 8.000 bedrijven', 'ook kleinere bedrijven'], True), 'Twee keer ‘wereld’')},
+    beelden={1: {0: {'type': 'wereld', 'titel': 'Twee keer ‘wereld’', 'groepen': [
+                         {'naam': '23 ontwikkelde landen: in IWDA én IMIE', 'kleur': 'accent', 'landen': ONTWIKKELD},
+                         {'naam': '24 groeilanden: enkel in IMIE', 'kleur': 'navy', 'landen': GROEILANDEN}],
+                     'feiten': [{'titel': 'MSCI World (IWDA)', 'tekst': '23 landen · ± 1.300 bedrijven'},
+                                {'titel': 'MSCI ACWI IMI (IMIE)', 'tekst': '47 landen · ± 8.000 bedrijven, ook kleinere'}]}},
              2: {0: staven('Waar gaat € 100 in de wereldaandelen-ETF naartoe?', [{'label': 'VS', 'waarde': 63, 'accent': True}, {'label': 'Japan', 'waarde': 6}, {'label': 'Taiwan', 'waarde': 3},
                                                                                 {'label': 'VK', 'waarde': 3}, {'label': 'Canada', 'waarde': 3}, {'label': 'rest', 'waarde': 22}],
                            eenheid='€', voetnoot='Afgerond.'),

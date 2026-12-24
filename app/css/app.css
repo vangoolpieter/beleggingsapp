@@ -376,3 +376,8 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 .bedrijf .ster { position: absolute; top: 2px; right: 4px; font-size: 13px; }
 
 .wiel.groot { width: min(90vw, 360px); height: min(90vw, 360px); }
+.kaart-feiten { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kaart-feiten .vakje { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
+.kaart-wereld { width: 100%; height: auto; }
+svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
+.kaart-feiten .vakje b { font-size: 14px; line-height: 1.2; }
