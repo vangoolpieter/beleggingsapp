@@ -1,11 +1,32 @@
 // De motor van een level: uitleg in blokjes, vragen met score, simulatie, afsluiting en het getal kraken.
-import { h, toon, begeleiderBlok, svg, sterren, schud, toast } from './ui.js';
-import { beeld, simulatieMandje } from './visuals.js';
-import { speler, getalId } from './audio.js';
+// Elk scherm heeft dezelfde opbouw, zodat niets verspringt: bovenaan de voortgang, dan de begeleider met een
+// tekstballon van vaste grootte, dan een vak voor het beeld of de vraag (dat krimpt mee tot alles op één scherm past),
+// en onderaan de knop.
+import { h, toon, begeleiderBlok, stemKnop, svg, sterren, schud, toast } from './ui.js';
+import { beeld, simulatieGsm } from './visuals.js';
+import { speler, getalId, geluid } from './audio.js';
 import { maakWiel, lampjes } from './wiel.js';
 import * as data from './data.js';
 
 const geslaagd = (juist, totaal) => totaal === 0 || juist / totaal >= 0.8 || (totaal === 4 && juist >= 3);
+// Hoe lang iemand ongeveer nodig heeft om een zin te lezen als de stem uit staat.
+const leesTijd = (tekst) => Math.max(2500, (String(tekst).split(/\s+/).length / 2.6) * 1000);
+
+// Het vak voor het beeld krimpt mee als het scherm te klein is, zodat je niet hoeft te scrollen.
+function pasIn(slot) {
+  const binnen = slot.firstElementChild;
+  if (!binnen) return;
+  const meet = () => {
+    if (!binnen.isConnected) { ro.disconnect(); return; }
+    const plaats = slot.clientHeight, nodig = binnen.scrollHeight;
+    const s = nodig > plaats ? Math.max(0.62, plaats / nodig) : 1;
+    binnen.style.transform = s < 1 ? `scale(${s.toFixed(3)})` : '';
+    slot.classList.toggle('scrolt', nodig * s > plaats + 1);
+  };
+  const ro = new ResizeObserver(() => requestAnimationFrame(meet));
+  ro.observe(slot); ro.observe(binnen);
+  meet();
+}
 
 export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis, naarLevel }) {
   const L = inhoud;
@@ -18,59 +39,109 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   };
   const fasen = 3 + L.blokjes.length + 2; // start, opwarmer, blokjes, simulatie, afsluiting, getal
   const verdiepingAan = (b) => b >= st.verdiepingVanaf;
+  let hervat = null; // wat er moet gebeuren als iemand toch niet stopt
+  let opruimen = null; // timers van het vorige scherm
 
-  const levelKop = () => h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
+  const levelKop = () => h('div', { class: 'levelkop-blok' },
     h('div', { class: 'levelkop' },
       h('button', { class: 'sluit', 'aria-label': 'Level stoppen', onclick: stoppen }, svg('sluit', 18)),
       h('div', { class: 'balkjes', 'aria-hidden': 'true' }, Array.from({ length: fasen }, (_, i) => h('i', { class: i <= st.fase ? 'aan' : '' }))),
-      h('span', { class: 'levelnaam' }, `${Math.min(st.fase + 1, fasen)}/${fasen}`)),
+      h('span', { class: 'levelnaam' }, `${Math.min(st.fase + 1, fasen)}/${fasen}`),
+      stemKnop()),
     h('span', { class: 'levelnaam' }, `Level ${L.level} · ${L.titel}`));
 
   function stoppen() {
     speler.stop();
-    if (confirm('Wil je stoppen? Je begint dit level dan later opnieuw.')) naarHuis();
+    if (confirm('Wil je stoppen? Je begint dit level dan later opnieuw.')) { opruimen?.(); naarHuis(); } else hervat?.();
   }
 
-  // Eén scherm: kop, inhoud, knoppen onderaan. Spreekt de begeleider meteen.
-  function scherm(inhoudEl, knoppen, ballon) {
-    toon(h('main', { class: 'scherm' }, levelKop(), inhoudEl, h('div', { class: 'duw-onder' }, knoppen)));
-    ballon?.spreek?.();
+  // Eén scherm met de vaste opbouw.
+  function pagina({ stemming = 'neutraal' } = {}) {
+    opruimen?.(); opruimen = null; hervat = null;
+    const blok = begeleiderBlok(profiel, '', { stemming, vast: true });
+    const slot = h('div', { class: 'slot' });
+    const knoppen = h('div', { class: 'knoppen' });
+    toon(h('main', { class: 'scherm les' }, levelKop(), blok, slot, knoppen));
+    hervat = () => blok.spreek();
+    return {
+      blok,
+      zetSlot(...inhoudEl) { slot.replaceChildren(h('div', { class: 'slot-inhoud' }, inhoudEl)); pasIn(slot); },
+      zetKnoppen(...k) { knoppen.replaceChildren(...k.flat().filter(Boolean)); },
+    };
   }
   const knop = (tekst, onclick, extra = {}) => h('button', { class: 'knop', onclick, ...extra }, tekst);
 
-  // Een reeks zinnen bij één beeld: het beeld blijft staan, de tekstballon schuift door.
-  function uitleg(visual, zinnen, klaar) {
-    const lijst = zinnen.filter(Boolean);
-    let i = 0;
-    const beeldEl = visual ? beeld(visual, { opwarmer: st.opwarmer }) : null;
-    const toonZin = () => {
-      const z = lijst[i];
-      const ballon = begeleiderBlok(profiel, z.tekst, { audioIds: [z.id] });
-      if (z.verdieping) ballon.querySelector('.ballon').prepend(h('span', { class: 'extra-label', style: { display: 'inline-block', marginBottom: '6px' } }, 'Verdieping'), h('br'));
-      const laatste = i === lijst.length - 1;
-      scherm(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } }, ballon, beeldEl),
-        knop('Verder', () => { if (laatste) klaar(); else { i++; toonZin(); } }), ballon);
+  // Uitleg: de zinnen lopen door in dezelfde ballon. Met de stem aan gaat de volgende zin vanzelf verder
+  // als de vorige uit is; met de stem uit na de leestijd. "Verder" springt meteen naar de volgende zin.
+  // Een nieuw beeld komt bij de zin die erover gaat, en de animatie start pas als die zin uitgesproken is.
+  function lesPagina(stappen, klaar, opties = {}) {
+    const lijst = stappen.filter(Boolean);
+    if (!lijst.length) return klaar();
+    const P = pagina(opties);
+    let i = -1; let beeldNaam = null; let teStarten = null; let wacht = null;
+    const verderKnop = knop('Verder', () => {
+      if (i < lijst.length - 1) volgende();
+      else { stopAlles(); klaar(); }
+    });
+    P.zetKnoppen(verderKnop);
+    const naZin = (reden) => {
+      if (reden === 'gestopt' || !P.blok.isConnected) return;
+      const door = () => {
+        teStarten?.start?.(); teStarten = null;
+        if (i < lijst.length - 1) wacht = setTimeout(volgende, reden === 'klaar' ? 600 : 0);
+        else verderKnop.classList.add('wenkt');
+      };
+      clearTimeout(wacht);
+      if (reden === 'klaar') door(); else wacht = setTimeout(door, leesTijd(lijst[i].tekst));
     };
-    if (!lijst.length) klaar(); else toonZin();
+    function volgende() {
+      clearTimeout(wacht);
+      if (!P.blok.isConnected) return;
+      teStarten?.start?.(); // wie doorspringt, ziet het vorige beeld toch nog bewegen
+      teStarten = null;
+      i++;
+      const z = lijst[i];
+      if (z.visual && z.visual !== beeldNaam) {
+        beeldNaam = z.visual;
+        teStarten = beeld(z.visual, { opwarmer: st.opwarmer });
+        P.zetSlot(teStarten);
+      }
+      P.blok.zeg(z, naZin);
+    }
+    // Stem aan of uit tijdens het lezen: uit = verder op leestijd, aan = de huidige zin opnieuw.
+    const weg = speler.opWissel((uit) => {
+      if (!P.blok.isConnected) { weg(); return; }
+      clearTimeout(wacht);
+      if (uit) naZin('stil'); else P.blok.spreek();
+    });
+    function stopAlles() { clearTimeout(wacht); weg(); }
+    opruimen = stopAlles;
+    volgende();
   }
+
+  // Kaarten van een blokje omzetten naar één doorlopende reeks zinnen, met het beeld bij de eerste zin.
+  const zinnenVan = (kaarten, metVerdieping) => kaarten.flatMap((k) => {
+    const coach = k.coach.filter((z) => !z.verdieping || metVerdieping);
+    return coach.map((z, j) => ({ ...z, visual: j === 0 ? k.visual : undefined }));
+  });
 
   // Een meerkeuzevraag. soort: basis | extra | herkansing
   function vraag(code, soort, klaar) {
     const v = L.vragen[code];
     const volgorde = schud(v.opties.map((t, i) => ({ t, juist: i === v.juist })));
+    const label = soort === 'extra' ? 'Extra' : soort === 'herkansing' ? 'Nog eens' : null;
+    const P = pagina({ stemming: 'denkt' });
+    P.blok.vervang(v.vraag, { stemming: 'denkt', label });
     let gekozen = null;
-    const intro = soort === 'herkansing' ? L.algemeen.herkansing : null;
-    const ballon = begeleiderBlok(profiel, v.vraag, { stemming: 'denkt', audioIds: [] });
     const opties = volgorde.map((o, i) => h('button', { class: 'optie', 'aria-pressed': 'false', onclick: () => {
       gekozen = i;
       opties.forEach((b, j) => { b.classList.toggle('gekozen', j === i); b.setAttribute('aria-pressed', String(j === i)); });
       controle.disabled = false;
     } }, h('span', { class: 'bol' }), o.t));
+    const punt = h('div', { class: 'punt verborgen' }, svg('ster', 18), '+1 punt');
     const controle = knop('Controleer', () => antwoord(), { disabled: true });
-    scherm(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
-      soort === 'extra' ? h('span', { class: 'extra-label' }, 'Extra') : null,
-      intro ? h('p', { class: 'klein', style: { margin: 0 } }, intro.tekst) : null,
-      ballon, h('div', { class: 'opties', role: 'group' }, opties)), controle);
+    P.zetSlot(h('div', { class: 'opties', role: 'group' }, opties), punt);
+    P.zetKnoppen(controle);
 
     function antwoord() {
       const juist = volgorde[gekozen].juist;
@@ -83,13 +154,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         else if (j === gekozen) b.classList.add('fout');
         b.classList.remove('gekozen');
       });
-      const reactie = begeleiderBlok(profiel, juist ? 'Juist!' : 'Niet helemaal.', { stemming: juist ? 'blij' : 'bezorgd', metKnop: false });
-      const uitlegEl = h('div', { class: 'kaart uitleg' }, h('h3', {}, 'Waarom?'), h('span', {}, v.uitleg));
-      const punt = soort === 'basis' && juist ? h('div', { class: 'punt' }, svg('ster', 18), '+1 punt') : null;
-      scherm(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
-        soort === 'extra' ? h('span', { class: 'extra-label' }, 'Extra') : null,
-        reactie, h('div', { class: 'opties' }, opties), uitlegEl, punt),
-      knop('Verder', () => klaar(juist)));
+      P.blok.vervang(`**${juist ? 'Juist!' : 'Niet helemaal.'}** ${v.uitleg}`, { stemming: juist ? 'blij' : 'bezorgd', label });
+      if (soort === 'basis' && juist) punt.classList.remove('verborgen');
+      P.zetKnoppen(knop('Verder', () => klaar(juist)));
     }
   }
 
@@ -98,14 +165,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const B = L.blokjes[b];
     st.fase = 2 + b;
     const metVerdieping = verdiepingAan(b);
-    const kaarten = B.kaarten.map((k) => ({ visual: k.visual, coach: k.coach.filter((z) => !z.verdieping || metVerdieping) }));
     const herkansen = [];
-    let ki = 0;
-    const volgendeKaart = () => {
-      if (ki >= kaarten.length) return vragen();
-      const k = kaarten[ki++];
-      uitleg(k.visual, k.coach, volgendeKaart);
-    };
     const basisLijst = st.herhaling ? schud(B.vragen) : [...B.vragen];
     let vi = 0;
     const vragen = () => {
@@ -138,12 +198,10 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       };
       if (!st.extraIntroGezegd) {
         st.extraIntroGezegd = true;
-        const z = L.algemeen.extraIntro;
-        const ballon = begeleiderBlok(profiel, z.tekst, { audioIds: [z.id] });
-        scherm(ballon, knop('Verder', () => stel(0)), ballon);
+        lesPagina([L.algemeen.extraIntro], () => stel(0));
       } else stel(0);
     };
-    volgendeKaart();
+    lesPagina(zinnenVan(B.kaarten, metVerdieping), vragen);
   }
 
   function alleBlokjes(klaar, lijst = L.blokjes.map((_, i) => i)) {
@@ -155,25 +213,33 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   function simulatie(klaar) {
     st.fase = 2 + L.blokjes.length;
     const C = L.simulatie.coach;
+    const P = pagina();
     let laatst = 'start';
-    const ballon = begeleiderBlok(profiel, C.start.tekst, { audioIds: [C.start.id] });
-    const ballonTekst = ballon.querySelector('.ballon');
     let wacht;
-    const sim = simulatieMandje((t) => {
-      let sleutel = laatst;
-      if (t.inflatie >= 10) sleutel = 'inflatieTien';
-      else if (t.rente < t.inflatie) sleutel = 'renteLager';
-      else if (t.rente > t.inflatie) sleutel = 'renteHoger';
-      if (sleutel === laatst || laatst === 'start' && sleutel === 'renteLager' && t.rente === 1 && t.inflatie === 3 && t.jaren === 10) return;
+    const sim = simulatieGsm((t) => {
+      let sleutel;
+      if (t.rente === t.inflatie) sleutel = 'renteGelijk';
+      else if (t.inflatie >= 10 && t.rente < t.inflatie) sleutel = 'inflatieTien';
+      else sleutel = t.rente < t.inflatie ? 'renteLager' : 'renteHoger';
+      if (laatst === 'start' && t.rente === 1 && t.inflatie === 3 && t.jaren === 10) return; // de beginstand
+      if (sleutel === laatst) return;
       clearTimeout(wacht);
-      wacht = setTimeout(() => {
-        laatst = sleutel;
-        ballonTekst.textContent = C[sleutel].tekst;
-        speler.speel([C[sleutel].id]);
-      }, 600);
+      wacht = setTimeout(() => { if (!P.blok.isConnected) return; laatst = sleutel; P.blok.zeg(C[sleutel]); }, 600);
     });
-    scherm(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } }, ballon, sim),
-      knop('Verder', () => { clearTimeout(wacht); uitleg(null, [C.afronden], klaar); }), ballon);
+    P.zetSlot(sim);
+    let afgerond = false;
+    const verder = knop('Verder', () => {
+      clearTimeout(wacht);
+      if (!afgerond) {
+        afgerond = true;
+        P.blok.zeg(C.afronden, (r) => { if (r !== 'gestopt') verder.classList.add('wenkt'); });
+        return;
+      }
+      klaar();
+    });
+    P.zetKnoppen(verder);
+    opruimen = () => clearTimeout(wacht);
+    P.blok.zeg(C.start);
   }
 
   async function afsluiting() {
@@ -190,26 +256,25 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     let bewaard = true;
     try { await data.bewaarVoortgang(rij); } catch { bewaard = false; }
 
-    const z = L.afsluiting.coach;
-    const ballon = begeleiderBlok(profiel, z.tekst, { audioIds: [z.id], stemming: 'blij' });
-    const extraRegel = st.extraTotaal ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Extra vragen: ${st.extraJuist} van ${st.extraTotaal} juist`) : null;
+    const P = pagina({ stemming: 'blij' });
     const extraLaag = st.extraTotaal && st.extraJuist < st.extraTotaal / 2;
     const gedaan = levels.filter((l) => l.afgewerkt || l.level === L.level).length;
-    scherm(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'stretch' } },
-      h('div', { class: 'kaart feest', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' } },
-        h('div', { style: { fontSize: '48px' } }, '🧺'),
+    const foutTekst = h('p', { class: 'fout-tekst' }, 'Je resultaat kon nog niet bewaard worden. Zorg voor internet en tik op Verder.');
+    P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
+      h('div', { class: 'kaart feest', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' } },
+        h('div', { style: { fontSize: '44px' } }, '🧺'),
         h('span', { class: 'label' }, 'Badge'), h('h2', {}, L.badge),
         h('div', { style: { fontSize: '30px' } }, sterren(sterAantal))),
-      extraRegel,
+      st.extraTotaal ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Extra vragen: ${st.extraJuist} van ${st.extraTotaal} juist`) : null,
       h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
         h('div', { style: { display: 'flex', justifyContent: 'space-between' } }, h('b', {}, 'Naar de kluis'), h('span', { class: 'klein' }, `${gedaan} van 16`)),
         h('div', { class: 'voortgang' }, h('i', { style: { width: `${(gedaan / 16) * 100}%` } }))),
-      ballon,
-      !bewaard ? h('p', { class: 'fout-tekst' }, 'Je resultaat kon nog niet bewaard worden. Zorg voor internet en tik op Verder.') : null),
-    knop('Naar het getal', async () => {
-      if (!bewaard) { try { await data.bewaarVoortgang(rij); bewaard = true; } catch { toast('Nog geen verbinding. Probeer zo meteen opnieuw.'); return; } }
-      if (extraLaag) uitleg(null, [L.algemeen.extraLaag], kraken); else kraken();
-    }), ballon);
+      bewaard ? null : foutTekst));
+    P.zetKnoppen(knop('Naar het getal', async () => {
+      if (!bewaard) { try { await data.bewaarVoortgang(rij); bewaard = true; foutTekst.remove(); } catch { toast('Nog geen verbinding. Probeer zo meteen opnieuw.'); return; } }
+      if (extraLaag) lesPagina([L.algemeen.extraLaag], kraken); else kraken();
+    }));
+    P.blok.zeg(L.afsluiting.coach);
   }
 
   async function kraken() {
@@ -218,62 +283,69 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const rij = code.find((c) => c.level === L.level);
     if (!rij) { toast('Het getal kon niet geladen worden. Controleer je internet.'); return naarHuis(); }
     const K = L.kraken;
-    const tekst = `${K.voorGetal.tekst} **${rij.getal}**. ${K.naGetal.tekst}`;
-    const ballon = begeleiderBlok(profiel, tekst, { audioIds: [K.voorGetal.id, getalId(rij.getal), K.naGetal.id] });
+    const P = pagina();
     const aantalVoor = code.filter((c) => c.gekraakt && c.level !== L.level).length;
     const wiel = maakWiel({ start: 0 });
-    scherm(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } }, ballon, wiel, lampjes(aantalVoor)),
-      knop('Zet de schijf vast', () => {
-        if (wiel.waarde() !== rij.getal) { toast(`Nog niet: draai het wiel naar ${rij.getal}.`); return; }
-        data.markeerGekraakt(gebruiker.id, L.level);
-        gekraakt(aantalVoor + 1);
-      }), ballon);
+    P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } }, wiel, lampjes(aantalVoor)));
+    const vast = knop('Zet de schijf vast', () => {
+      if (wiel.waarde() !== rij.getal) { toast(`Nog niet: draai het wiel naar ${rij.getal}.`); return; }
+      vast.disabled = true;
+      geluid.vast();
+      data.markeerGekraakt(gebruiker.id, L.level);
+      setTimeout(() => gekraakt(aantalVoor + 1), 450);
+    });
+    P.zetKnoppen(vast);
+    P.blok.zeg({ ids: [K.voorGetal.id, getalId(rij.getal), K.naGetal.id], tekst: `${K.voorGetal.tekst} **${rij.getal}**. ${K.naGetal.tekst}` });
   }
 
   function gekraakt(aantal) {
     st.fase = fasen;
     const K = L.kraken;
-    const ballon = begeleiderBlok(profiel, K.naKlik.tekst, { audioIds: [K.naKlik.id], stemming: 'blij' });
+    const P = pagina({ stemming: 'blij' });
     const volgende = levels.find((l) => l.level === L.level + 1);
     if (navigator.vibrate) try { navigator.vibrate([40, 60, 120]); } catch { /* niet overal */ }
-    scherm(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '18px' } },
-      h('h1', { class: 'feest', style: { textAlign: 'center' } }, K.titel),
-      lampjes(aantal), ballon),
-    [volgende?.klaar ? knop('Volgend level', () => naarLevel(volgende.level))
+    P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '18px', paddingTop: '8px' } },
+      h('h1', { class: 'feest', style: { textAlign: 'center' } }, K.titel), lampjes(aantal)));
+    P.zetKnoppen(volgende?.klaar ? knop('Volgend level', () => naarLevel(volgende.level))
       : h('button', { class: 'knop', disabled: true }, `Level ${L.level + 1} komt binnenkort`),
-    h('button', { class: 'knop tweede', onclick: naarHuis }, 'Pauze nemen')], ballon);
+    h('button', { class: 'knop tweede', onclick: naarHuis }, 'Pauze nemen'));
+    P.blok.zeg(K.naKlik);
   }
 
   // ---- Het verloop ----
   function startScherm() {
     st.fase = 0;
-    const z = L.start.coach[0];
-    const ballon = begeleiderBlok(profiel, z.tekst, { audioIds: [z.id] });
-    scherm(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
-      h('h1', {}, `Level ${L.level}`), h('p', { class: 'zacht', style: { margin: 0 } }, L.titel),
-      beeld(L.start.visual), ballon,
-      h('p', { class: 'klein', style: { margin: 0 } }, `Ongeveer ${L.duur[profiel.niveau === 'verdieping' ? 'verdieping' : 'basis']} minuten`)),
-    knop('Start', opwarmer));
+    const P = pagina();
+    P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
+      h('div', {}, h('h1', {}, `Level ${L.level}`), h('p', { class: 'zacht', style: { margin: 0 } }, L.titel)),
+      beeld(L.start.visual),
+      h('p', { class: 'klein', style: { margin: 0 } }, `Ongeveer ${L.duur[profiel.niveau === 'verdieping' ? 'verdieping' : 'basis']} minuten`)));
+    P.zetKnoppen(knop('Start', opwarmer));
+    P.blok.zeg(L.start.coach[0]);
   }
 
+  // De opwarmer: één vraag zonder fout antwoord. Na de keuze praat de begeleider verder op dezelfde pagina.
   function opwarmer() {
     st.fase = 1;
     const O = L.opwarmer;
-    const ballon = begeleiderBlok(profiel, O.coachVoor.tekst, { audioIds: [O.coachVoor.id] });
+    const P = pagina();
     const keuzes = O.keuzes.map((k) => h('button', { class: 'optie', onclick: () => {
       st.opwarmer = k;
+      keuzes.forEach((b) => { b.disabled = true; b.classList.toggle('gekozen', b.dataset.k === k); });
       data.bewaarAntwoord({ speler: gebruiker.id, level: L.level, vraag: 'opwarmer', soort: 'opwarmer', gekozen: k, juist: null });
-      uitleg(null, [O.coachNa], () => alleBlokjes(naBlokjes));
-    } }, h('span', { class: 'bol' }), k));
-    scherm(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px' } }, ballon,
-      h('div', { class: 'kaart' }, h('b', {}, O.vraag)), h('div', { class: 'opties' }, keuzes)), null, ballon);
+      const verder = knop('Verder', () => alleBlokjes(naBlokjes));
+      P.zetKnoppen(verder);
+      P.blok.zeg(O.coachNa, (r) => { if (r !== 'gestopt') verder.classList.add('wenkt'); });
+    }, 'data-k': k }, h('span', { class: 'bol' }), k));
+    P.zetSlot(h('div', { class: 'kaart' }, h('b', {}, O.vraag)), h('div', { class: 'opties' }, keuzes));
+    P.zetKnoppen(h('p', { class: 'klein', style: { margin: 0, textAlign: 'center' } }, 'Kies een antwoord.'));
+    P.blok.zeg(O.coachVoor);
   }
 
   function naBlokjes() {
     if (!st.herhaling && !geslaagd(st.basisJuist, st.basisTotaal)) {
       st.herhaling = true; st.herhalingen = 1;
-      const z = L.algemeen.herhaling;
-      return uitleg(null, [z], () => alleBlokjes(() => simulatie(afsluiting), [...st.foutBlokjes].sort()));
+      return lesPagina([L.algemeen.herhaling], () => alleBlokjes(() => simulatie(afsluiting), [...st.foutBlokjes].sort()));
     }
     simulatie(afsluiting);
   }

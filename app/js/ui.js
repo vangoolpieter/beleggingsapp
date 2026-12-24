@@ -46,8 +46,6 @@ const BEELDEN = {
   vrouw: { neutraal: 'neutraal', praat: 'praat', denkt: 'denkt', blij: 'blij', bezorgd: 'bezorgd' },
   man: { neutraal: 'neutraal', praat: 'praat', denkt: 'denkt', blij: 'blij', bezorgd: 'bezorgd', glimlach: 'glimlach', praat2: 'praat2', praat3: 'praat3' },
 };
-// Beelden die elkaar afwisselen terwijl de begeleider praat (de mond beweegt mee).
-const PRAATBEELDEN = { vrouw: ['praat', 'neutraal'], man: ['praat', 'praat2', 'praat3', 'neutraal'] };
 
 const wieVan = (profiel) => (profiel?.begeleider === 'man' ? 'man' : 'vrouw');
 export function avatarSrc(profiel, stemming = 'neutraal') {
@@ -60,37 +58,102 @@ export function laadBeeldenVoor(profiel) {
   for (const s of Object.keys(BEELDEN[wie])) { const i = new Image(); i.src = avatarSrc(profiel, s); }
 }
 
-// De begeleider met tekstballon en een knop om opnieuw te beluisteren.
-export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neutraal', klein = false, metKnop = true } = {}) {
-  const img = h('img', { class: `avatar${klein ? ' klein' : ''}`, src: avatarSrc(profiel, stemming), alt: profiel?.begeleider_naam || 'Begeleider' });
-  const golf = h('div', { class: 'golf', 'aria-hidden': 'true' }, Array.from({ length: 12 }, () => h('i')));
-  const naam = profiel?.begeleider_naam || 'Je begeleider';
-  const knop = h('button', { class: 'spreekknop', 'aria-label': 'Opnieuw beluisteren', onclick: () => spreek() },
-    svgVan('<path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>', 18));
-  const status = h('span', { class: 'klein' }, naam);
-  let mond;
-  const spreek = () => {
-    if (!audioIds.length) return;
-    speler.speel(audioIds, {
-      start: () => {
-        golf.classList.add('speelt'); status.textContent = `${naam} praat`;
-        if (stemming !== 'neutraal') return; // bij blij, bezorgd of denkend blijft de uitdrukking staan
-        const beelden = PRAATBEELDEN[wieVan(profiel)];
-        let vorige = '';
-        mond = setInterval(() => {
-          let b; do { b = beelden[Math.floor(Math.random() * beelden.length)]; } while (b === vorige && beelden.length > 1);
-          vorige = b; img.src = avatarSrc(profiel, b);
-        }, 170);
-      },
-      einde: () => { clearInterval(mond); golf.classList.remove('speelt'); status.textContent = naam; img.src = avatarSrc(profiel, stemming); },
-    });
+// Welk mondbeeld past bij hoe luid de stem nu klinkt (0 = stil, 1 = luid).
+function mondVoor(wie, niveau) {
+  if (wie === 'man') return niveau > 0.75 ? 'praat3' : niveau > 0.45 ? 'praat2' : niveau > 0.2 ? 'praat' : 'neutraal';
+  return niveau > 0.3 ? 'praat' : 'neutraal';
+}
+
+function paragraaf(tekst, { verdieping = false, label = null } = {}) {
+  const p = h('p', { class: 'zin' });
+  const lab = label || (verdieping ? 'Verdieping' : null);
+  if (lab) p.append(h('span', { class: 'extra-label' }, lab), ' ');
+  p.append(...rijkeTekst(tekst));
+  return p;
+}
+
+// De begeleider met tekstballon. Het fotootje staat links bovenaan, met eronder een knop om opnieuw te luisteren.
+// vast: de ballon heeft een vaste hoogte; nieuwe zinnen komen eronder en de tekst schuift mee met de stem.
+export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neutraal', klein = false, groot = false, metKnop = true, vast = false } = {}) {
+  const wie = wieVan(profiel);
+  let stem = stemming;
+  const img = h('img', { class: `avatar${klein ? ' klein' : ''}`, src: avatarSrc(profiel, stem), alt: profiel?.begeleider_naam || 'Begeleider' });
+  const herhaal = h('button', { class: 'spreekknop', 'aria-label': 'Opnieuw beluisteren', onclick: () => spreek() }, svg('luister', 18));
+  const ballon = h('div', { class: `ballon${vast ? ' vast' : ''}`, 'aria-live': 'polite' });
+  if (tekst) ballon.append(paragraaf(tekst));
+  const blok = h('div', { class: `begeleider${groot ? ' groot' : ''}` },
+    h('div', { class: 'avatar-kolom' }, img, metKnop ? herhaal : null), ballon);
+
+  let ids = audioIds; let na = null; let huidigePara = null; let handmatig = false;
+  herhaal.hidden = !ids.length;
+  const zelfGescrold = () => { handmatig = true; };
+  ballon.addEventListener('touchstart', zelfGescrold, { passive: true });
+  ballon.addEventListener('wheel', zelfGescrold, { passive: true });
+
+  // De mond volgt het geluid, en de ballon schuift mee met wat er voorgelezen wordt.
+  let raf = null; let beeldNu = stem; let wisselNa = 0;
+  const zetBeeld = (b) => { if (b !== beeldNu) { img.src = avatarSrc(profiel, b); beeldNu = b; } };
+  const lus = () => {
+    if (!blok.isConnected || !speler.speelt) { raf = null; return; }
+    const nu = performance.now();
+    if (stem === 'neutraal' && nu >= wisselNa) {
+      const b = mondVoor(wie, speler.niveau());
+      if (b !== beeldNu) { zetBeeld(b); wisselNa = nu + 70; }
+    }
+    const v = speler.voortgang();
+    if (vast && huidigePara && !handmatig && v !== null) {
+      const teVeel = huidigePara.offsetHeight - ballon.clientHeight + 24;
+      if (teVeel > 0) ballon.scrollTop = huidigePara.offsetTop - 10 + teVeel * Math.min(1, Math.max(0, (v - 0.1) / 0.8));
+    }
+    raf = requestAnimationFrame(lus);
   };
-  const blok = h('div', { class: 'begeleider' }, img,
-    h('div', { style: { flex: 1, display: 'flex', flexDirection: 'column', gap: '4px' } },
-      h('div', { class: 'ballon', 'aria-live': 'polite' }, rijkeTekst(tekst)),
-      metKnop && audioIds.length ? h('div', { class: 'spreek' }, knop, golf, status) : null));
-  blok.spreek = spreek;
+  const stopMond = () => { if (raf) cancelAnimationFrame(raf); raf = null; zetBeeld(stem); };
+
+  function spreek(nieuweIds = ids, nieuwNa = na) {
+    ids = nieuweIds; na = nieuwNa;
+    herhaal.hidden = !ids.length;
+    speler.speel(ids, {
+      start: () => { blok.classList.add('praat'); if (!raf) raf = requestAnimationFrame(lus); },
+      einde: (reden) => { blok.classList.remove('praat'); stopMond(); na?.(reden); },
+    });
+  }
+
+  blok.spreek = () => spreek();
+  blok.ballon = ballon;
+  // Een nieuwe zin onder de vorige zetten en voorlezen. na(reden) volgt als de zin uit is.
+  blok.zeg = (z, naZin) => {
+    ballon.querySelectorAll('.zin').forEach((p) => p.classList.add('vorig'));
+    const p = paragraaf(z.tekst, { verdieping: z.verdieping, label: z.label });
+    ballon.append(p);
+    huidigePara = p; handmatig = false;
+    if (vast) ballon.scrollTo({ top: Math.max(0, p.offsetTop - 10), behavior: 'smooth' });
+    spreek(z.ids || (z.id ? [z.id] : []), naZin);
+  };
+  // De hele ballon vervangen (bv. een vraag, of de reactie op een antwoord).
+  blok.vervang = (t, { stemming: s = stem, label = null, audio = [] } = {}) => {
+    speler.stop();
+    stem = s; zetBeeld(stem);
+    ballon.replaceChildren(paragraaf(t, { label }));
+    ballon.scrollTop = 0; huidigePara = null;
+    ids = audio; na = null; herhaal.hidden = !ids.length;
+  };
+  blok.zetStemming = (s) => { stem = s; zetBeeld(stem); };
   return blok;
+}
+
+// Knop om de stem aan of uit te zetten. Die keuze blijft bewaard voor alle volgende schermen.
+export function stemKnop() {
+  const knop = h('button', { class: 'sluit stemknop' });
+  const teken = () => {
+    const uit = speler.uit;
+    knop.replaceChildren(svg(uit ? 'stil' : 'luister', 20));
+    knop.setAttribute('aria-label', uit ? 'Stem aanzetten' : 'Stem uitzetten');
+    knop.setAttribute('aria-pressed', String(uit));
+  };
+  knop.addEventListener('click', () => { speler.uit = !speler.uit; });
+  const weg = speler.opWissel(() => { if (!knop.isConnected) weg(); else teken(); });
+  teken();
+  return knop;
 }
 
 export const icoon = {
@@ -102,6 +165,7 @@ export const icoon = {
   terug: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   slot: '<rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>',
   luister: '<path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+  stil: '<path d="M4 9v6h4l5 4V5L8 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   ster: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/>',
   vink: '<circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   kruis: '<circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8 8l8 8M16 8l-8 8" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/>',

@@ -69,25 +69,48 @@ h3 { font-size: 16px; font-weight: 800; }
   border: 1px solid var(--rand); border-radius: 999px; padding: 6px 10px; font-weight: 700; font-size: 14px; }
 .ster { color: var(--accent); }
 
-/* Begeleider en tekstballon */
-.begeleider { display: flex; gap: 12px; align-items: flex-end; }
+/* Begeleider en tekstballon: het fotootje staat bovenaan, gelijk met de ballon */
+.begeleider { display: flex; gap: 12px; align-items: flex-start; }
+.avatar-kolom { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: none; }
 .avatar { width: 88px; height: 88px; border-radius: 20px; object-fit: cover; object-position: center 18%;
-  background: var(--paneel); flex: none; }
+  background: var(--paneel); flex: none; display: block; }
 .avatar.klein { width: 64px; height: 64px; border-radius: 16px; }
-.ballon { background: var(--card); color: var(--tekst); border: 1px solid var(--rand);
-  border-radius: 18px 18px 18px 4px; padding: 12px 14px; font-size: 15.5px; line-height: 1.45; }
+.begeleider.groot { flex-direction: column; align-items: center; }
+.begeleider.groot .avatar { width: 160px; height: 160px; border-radius: 32px; }
+.begeleider.groot .ballon { align-self: stretch; }
+.ballon { flex: 1; min-width: 0; background: var(--card); color: var(--tekst); border: 1px solid var(--rand);
+  border-radius: 4px 18px 18px 18px; padding: 12px 14px; font-size: 15.5px; line-height: 1.45; position: relative; }
+.ballon .zin { margin: 0; }
+.ballon .zin + .zin { margin-top: 10px; }
+.ballon .zin.vorig { color: var(--zacht); }
+.ballon .extra-label { vertical-align: 2px; margin-right: 2px; }
+/* Vaste hoogte: nieuwe zinnen komen eronder, de tekst schuift mee en de rest van het scherm verspringt niet. */
+.ballon.vast { height: var(--ballon-h); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .paneel .ballon { border: 0; }
-.spreek { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-.spreekknop { width: 40px; height: 40px; border-radius: 999px; border: 0; background: var(--navy); color: var(--bg);
+.spreekknop { width: 36px; height: 36px; border-radius: 999px; border: 0; background: var(--navy); color: var(--bg);
   display: flex; align-items: center; justify-content: center; flex: none; }
-.golf { display: flex; gap: 3px; align-items: center; height: 20px; }
-.golf i { width: 3px; border-radius: 2px; background: var(--zachter); height: 6px; }
-.golf.speelt i { background: var(--navy); animation: golf .9s ease-in-out infinite; }
-.golf.speelt i:nth-child(2n) { animation-delay: .15s; } .golf.speelt i:nth-child(3n) { animation-delay: .3s; }
-@keyframes golf { 0%,100% { height: 6px } 50% { height: 18px } }
+.spreekknop[hidden] { display: none; }
+.begeleider.praat .spreekknop { background: var(--accent); color: var(--op-accent); }
+
+/* Een lesscherm past altijd op één scherm: kop, begeleider, het vak voor het beeld, knoppen. */
+:root { --ballon-h: clamp(104px, 21dvh, 172px); }
+.scherm.les { flex: none; height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: hidden; gap: 12px; padding: 12px 16px 14px; }
+.scherm.les .avatar { width: 64px; height: 64px; border-radius: 16px; }
+.slot { flex: 1; min-height: 0; overflow: hidden; }
+.slot.scrolt { overflow-y: auto; }
+.slot-inhoud { display: flex; flex-direction: column; gap: 12px; transform-origin: top center; }
+.knoppen { display: flex; flex-direction: column; gap: 8px; flex: none; }
+.knoppen:empty { display: none; }
+.knop.wenkt { animation: wenkt 1.6s ease-in-out infinite; }
+@keyframes wenkt { 0%,100% { box-shadow: 0 0 0 0 transparent } 50% { box-shadow: 0 0 0 6px var(--accent-zacht) } }
+.kaart.tikbaar { cursor: pointer; }
+.speelknop { align-self: center; padding: 4px 8px; }
 
 /* Voortgang in een level */
-.levelkop { display: flex; align-items: center; gap: 12px; }
+.levelkop-blok { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.levelkop { display: flex; align-items: center; gap: 10px; }
+.stemknop[aria-pressed="true"] { color: var(--zacht); }
 .sluit { width: 44px; height: 44px; border-radius: 14px; background: var(--card); border: 1px solid var(--rand);
   display: flex; align-items: center; justify-content: center; flex: none; }
 .balkjes { flex: 1; display: flex; gap: 4px; }
@@ -119,6 +142,10 @@ h3 { font-size: 16px; font-weight: 800; }
 .staaf b { font-size: 17px; }
 .staaf i { width: 56%; max-width: 56px; border-radius: 10px 10px 4px 4px; background: var(--paneel-rand); transition: height .6s; }
 .staaf i.accent { background: var(--accent); }
+.staven.compact .staaf b { font-size: 14px; white-space: nowrap; }
+.sim { gap: 8px; padding: 12px 14px; }
+.sim .schuif { gap: 0; }
+.sim input[type=range] { height: 28px; }
 .staaf span { font-size: 12.5px; color: var(--zacht); text-align: center; }
 .mandje { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 30px; }
 .mandje small { display: block; font-size: 11px; color: var(--zacht); }
@@ -165,7 +192,7 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 
 /* Wiel */
 .wiel-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.wiel { width: min(78vw, 300px); height: min(78vw, 300px); touch-action: none; user-select: none; }
+.wiel { width: min(72vw, 280px); height: min(72vw, 280px); touch-action: none; user-select: none; }
 .wiel-knoppen { display: flex; align-items: center; gap: 20px; }
 .rond { width: 56px; height: 56px; border-radius: 999px; border: 1.5px solid var(--rand); background: var(--card);
   font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
@@ -199,7 +226,8 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 .stipjes { display: flex; gap: 6px; justify-content: center; }
 .stipjes i { width: 7px; height: 7px; border-radius: 999px; background: var(--rand); }
 .stipjes i.aan { width: 22px; background: var(--navy); }
-.welkom { position: relative; border-radius: 28px; overflow: hidden; background: #0f1a33; aspect-ratio: 9 / 13; }
+.welkom { position: relative; border-radius: 28px; overflow: hidden; background: #0f1a33; aspect-ratio: 9 / 13;
+  max-height: 50dvh; align-self: center; width: auto; max-width: 100%; }
 .welkom video, .welkom img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabel td, .tabel th { padding: 8px 4px; border-bottom: 1px solid var(--rand); text-align: left; }
