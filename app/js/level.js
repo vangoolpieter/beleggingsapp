@@ -385,9 +385,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const foutTekst = h('p', { class: 'fout-tekst' }, 'Je resultaat kon nog niet bewaard worden. Zorg voor internet en tik op Verder.');
     P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
       h('div', { class: 'kaart feest', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' } },
-        h('div', { style: { fontSize: '44px' } }, L.badgeIcoon && L.badgeIcoon !== 'mandje' ? L.badgeIcoon : '🧺'),
+        h('div', { style: { fontSize: '36px', lineHeight: 1 } }, L.badgeIcoon && L.badgeIcoon !== 'mandje' ? L.badgeIcoon : '🧺'),
         h('span', { class: 'label' }, 'Badge'), h('h2', {}, L.badge),
-        h('div', { style: { fontSize: '30px' } }, sterren(sterAantal))),
+        h('div', { style: { fontSize: '24px', lineHeight: 1 } }, sterren(sterAantal))),
       st.extraTotaal ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Extra vragen: ${st.extraJuist} van ${st.extraTotaal} juist`) : null,
       // Alle badges: wat je al hebt in kleur, wat nog komt in grijs
       h('div', { class: 'kaart badges-overzicht' },
