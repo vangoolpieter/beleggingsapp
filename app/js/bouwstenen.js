@@ -70,7 +70,7 @@ function staven(spec) {
     if (spec.opeenvolgend) setTimeout(doe, k * (spec.tempo || 350)); else doe();
   });
   const el = h('div', { class: 'kaart visual' }, kop(spec),
-    h('div', { class: 'staven compact', style: { height: `${hoogte + 50}px` } }, delen.map((d) => d.el)),
+    h('div', { class: 'staven compact', style: { height: 'auto', minHeight: `${hoogte + 50}px`, paddingTop: '4px' } }, delen.map((d) => d.el)),
     spec.onder ? h('div', { class: 'rij' }, spec.onder.map((o) => h('div', { class: 'vakje' }, h('span', {}, o.label), h('b', {}, o.waarde)))) : null,
     voet(spec));
   if (spec.statisch) { setTimeout(() => zet(true), 0); return el; }
@@ -134,7 +134,8 @@ function lijnen(spec) {
     const g = s('g', { class: 'marker', tabindex: 0, role: 'button', 'aria-label': m.label });
     g.append(s('circle', { cx: x(i, r.p.length), cy: y(r.p[i]), r: 9, fill: 'var(--fout)', opacity: 0.18 }),
       s('circle', { cx: x(i, r.p.length), cy: y(r.p[i]), r: 4.5, fill: 'var(--fout)' }));
-    const t = s('text', { x: x(i, r.p.length), y: Math.min(H - mb - 4, y(r.p[i]) + 20), 'font-size': 10, 'font-weight': 800, fill: 'var(--fout)', 'text-anchor': 'middle' });
+    const mx = x(i, r.p.length);
+    const t = s('text', { x: mx, y: Math.min(H - mb - 4, y(r.p[i]) + 20), 'font-size': 10, 'font-weight': 800, fill: 'var(--fout)', 'text-anchor': mx > W - 40 ? 'end' : mx < 40 ? 'start' : 'middle' });
     t.textContent = m.label; g.append(t);
     const toon = (e) => { e?.stopPropagation(); info.textContent = m.tekst; info.classList.remove('verborgen'); };
     g.addEventListener('click', toon); g.addEventListener('keydown', (e) => { if (e.key === 'Enter') toon(e); });
@@ -391,7 +392,39 @@ function pizza(spec) {
   return bewegend(el, speel);
 }
 
-const BOUWSTENEN = { emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
+// Winst en verlies per groep (bv. per jaar): balken vanaf een nullijn, omhoog of omlaag, met een kleur per reeks.
+function plusmin(spec) {
+  const W = 300, H = 220, mt = 18, mb = 46;
+  const alle = spec.groepen.flatMap((g) => g.waarden);
+  const hi = Math.max(0, ...alle), lo = Math.min(0, ...alle);
+  const y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (H - mt - mb);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', role: 'img', 'aria-label': spec.titel });
+  const breed = W / spec.groepen.length, n = spec.reeksen.length, bw = Math.min(34, (breed * 0.7) / n);
+  const balken = [];
+  spec.groepen.forEach((g, gi) => {
+    const x0 = gi * breed + (breed - bw * n - 4 * (n - 1)) / 2;
+    g.waarden.forEach((v, ri) => {
+      const x = x0 + ri * (bw + 4);
+      const rect = s('rect', { x, width: bw, y: y(0), height: 0, rx: 3, fill: kleurVan(spec.reeksen[ri].kleur), style: 'transition: all .6s' });
+      const t = s('text', { x: x + bw / 2, y: v >= 0 ? y(v) - 5 : y(v) + 13, 'font-size': 11, 'font-weight': 800, 'text-anchor': 'middle', fill: v >= 0 ? 'var(--juist)' : 'var(--fout)', style: 'opacity:0; transition: opacity .3s' });
+      t.textContent = `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}${spec.eenheid || ''}`;
+      svg.append(rect, t); balken.push({ v, rect, t });
+    });
+    const lab = s('text', { x: gi * breed + breed / 2, y: H - 6, 'font-size': 12, 'font-weight': 800, 'text-anchor': 'middle', fill: 'var(--tekst)' });
+    lab.textContent = g.label; svg.append(lab);
+  });
+  svg.append(s('line', { x1: 0, x2: W, y1: y(0), y2: y(0), stroke: 'var(--tekst)', 'stroke-width': 1.5 }));
+  const zet = (aan) => balken.forEach(({ v, rect, t }, k) => {
+    if (!aan) { rect.setAttribute('y', y(0)); rect.setAttribute('height', 0); t.style.opacity = 0; return; }
+    setTimeout(() => { rect.setAttribute('y', v >= 0 ? y(v) : y(0)); rect.setAttribute('height', Math.abs(y(v) - y(0))); t.style.opacity = 1; }, 200 + k * 350);
+  });
+  zet(false);
+  const legende = h('div', { class: 'legende' }, spec.reeksen.map((r) => h('span', {}, h('i', { style: { background: kleurVan(r.kleur) } }), r.naam)));
+  const el = h('div', { class: 'kaart visual' }, kop(spec), legende, svg, voet(spec));
+  return bewegend(el, () => { zet(false); setTimeout(() => zet(true), 60); });
+}
+
+const BOUWSTENEN = { plusmin, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {

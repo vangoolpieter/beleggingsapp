@@ -120,12 +120,12 @@
        "",
        "Score",
        "Per jaar",
-       "Schommeling",
-       "Slechtste jaar"
+       "Schom­meling",
+       "Slecht­ste jaar"
       ],
       "rijen": [
        [
-        "Spaarrekening",
+        "Spaar­rekening",
         "geen",
         "laag",
         "geen",
@@ -136,38 +136,38 @@
         "2/7",
         "± 0%",
         "± 5%",
-        "−14% (2022)"
+        "−14%"
        ],
        [
         "Aandelen",
         "4/7",
         "± 11%",
         "± 14%",
-        "−13% (2022)"
+        "−13%"
        ],
        [
         "Goud",
         "4/7",
         "± 12%",
         "± 15%",
-        "−1% (2017)"
+        "−1%"
        ],
        [
         "Nasdaq-100",
         "5/7",
         "± 19%",
         "± 18%",
-        "−28% (2022)"
+        "−28%"
        ],
        [
         "Bitcoin",
         "6/7",
         "± 55%",
         "± 60%",
-        "−72% (2018)"
+        "−72%"
        ]
       ],
-      "voetnoot": "Voorbeeldcijfers in euro. Het verleden is geen belofte voor de toekomst."
+      "voetnoot": "Voorbeeldcijfers in euro over 2016–2025. Het verleden is geen belofte voor de toekomst."
      },
      "coach": [
       {

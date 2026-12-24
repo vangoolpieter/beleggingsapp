@@ -111,24 +111,28 @@
     },
     {
      "visual": {
-      "type": "teller",
-      "titel": "De ranglijst schuift",
-      "stappen": [
+      "type": "kaarten",
+      "titel": "De top 3 van dit jaar: hun plaats de jaren erna",
+      "rijen": true,
+      "opeenvolgend": true,
+      "items": [
        {
-        "label": "Dit jaar",
-        "tekst": "🦊 nummer 1"
+        "icoon": "🦊",
+        "titel": "Vos",
+        "tekst": "nr. 1 → nr. 6 → nr. 4"
        },
        {
-        "label": "Volgend jaar",
-        "tekst": "🦊 nummer 6"
+        "icoon": "🦉",
+        "titel": "Uil",
+        "tekst": "nr. 2 → nr. 9 → nr. 5"
        },
        {
-        "label": "Het jaar erna",
-        "tekst": "🦊 nummer 4"
+        "icoon": "🐻",
+        "titel": "Beer",
+        "tekst": "nr. 3 → nr. 7 → nr. 2"
        }
       ],
-      "tempo": 1400,
-      "voetnoot": "Verzonnen voorbeeld."
+      "voetnoot": "Dit jaar → volgend jaar → het jaar erna. Verzonnen voorbeeld met 10 beheerders. De winnaars van dit jaar staan later vaak ergens in het midden."
      },
      "coach": [
       {

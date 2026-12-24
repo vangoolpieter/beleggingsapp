@@ -42,6 +42,9 @@ def cum(jaar):
     for j in range(2016, 2026): v *= 1 + jaar[j] / 100; out.append(round(v, 1))
     return out
 pos = lambda i, n: round(i / (n - 1), 3)
+# Nikkei 225, slotstand op het einde van elk jaar, 1989–2024 (afgerond)
+NIKKEI = [38916, 23849, 22984, 16925, 17417, 19723, 19868, 19361, 15259, 13842, 18934, 13786, 10543, 8579, 10677, 11489, 16111, 17226,
+          15308, 8860, 10546, 10229, 8455, 10395, 16291, 17451, 19034, 19114, 22765, 20015, 23657, 27444, 28792, 26095, 33464, 39895]
 def maand50(pct, jaren=40):
     m, v, uit = (1 + pct / 100) ** (1 / 12) - 1, 0.0, [0]
     for k in range(1, 12 * jaren + 1):
@@ -156,8 +159,14 @@ C[7] = dict(
              2: {0: staven('Waar gaat € 100 in de wereldaandelen-ETF naartoe?', [{'label': 'VS', 'waarde': 63, 'accent': True}, {'label': 'Japan', 'waarde': 6}, {'label': 'Taiwan', 'waarde': 3},
                                                                                 {'label': 'VK', 'waarde': 3}, {'label': 'Canada', 'waarde': 3}, {'label': 'rest', 'waarde': 22}],
                            eenheid='€', voetnoot='Afgerond.'),
-                 3: teller('Japan', [{'label': 'Eind 1989', 'tekst': 'grootste beurs', 'sub': 'van de wereld'}, {'label': 'Daarna', 'tekst': 'jaren lager'},
-                                     {'label': '2024', 'tekst': 'terug even hoog', 'sub': '34 jaar wachten'}], tempo=1500),
+                 3: {'type': 'lijnen', 'titel': 'De Japanse beurs, 1989–2024', 'duur': 3500, 'vanNul': True, 'series': [
+                         {'naam': 'Japanse beurs', 'punten': NIKKEI},
+                         {'naam': 'de top van 1989', 'punten': [NIKKEI[0]] * len(NIKKEI), 'kleur': 'grijs', 'stippel': True, 'dik': 1.4}],
+                     'xLabels': ['1989', '2024'], 'markers': [
+                         {'positie': 0, 'label': 'top 1989', 'tekst': 'Eind 1989 was Japan de grootste beurs ter wereld.'},
+                         {'positie': 13 / 35, 'label': '−78%', 'tekst': 'Eind 2002 stond de Japanse beurs bijna 80% lager dan op de top van 1989.'},
+                         {'positie': 1, 'label': '2024', 'tekst': 'Pas in 2024, 34 jaar later, stond ze weer even hoog als in 1989.'}],
+                     'voetnoot': 'Nikkei 225 in yen, stand op het einde van elk jaar, zonder dividenden. Afgerond.'},
                  5: kaarten([('🇧🇪', 'België', 'zit erin, met een klein stukje'), ('🇪🇺', 'Een Europa-ETF erbij?', 'extra gewicht op Europa, geen extra spreiding')], 'Spreiden gaat over wat erin zit')},
              3: {0: kaarten([('🌍', 'Wereldaandelen-ETF', 'een index van aandelen uit de hele wereld'), ('📄', 'Obligatie-ETF', 'een index van obligaties'),
                              ('💻', 'ETF op de Nasdaq-100', '100 grote bedrijven op de Amerikaanse technologiebeurs'), ('🥇', 'Goud', 'volgt de goudprijs'), ('₿', 'Bitcoin', 'volgt de bitcoinprijs')],
@@ -184,8 +193,11 @@ C[9] = dict(
     beelden={1: {0: vergelijk(('🧑‍💼', 'Actief beheerd fonds', ['een beheerder kiest', 'meer werk, meer kosten', 'jaarlijks ± 1,5 à 2%']), ('📋', 'Indexfonds of ETF', ['passief: volgt een index', 'niemand kiest, lage kosten', 'jaarlijks ± 0,1 à 0,3%'], True), 'Actief of passief')},
              2: {0: {'type': 'raster', 'titel': 'Na 15 jaar versloeg ongeveer 1 op 10 fondsen zijn index', 'totaal': 10, 'kolommen': 10, 'aan': 1, 'kleur': 'juist',
                      'legende': [{'kleur': 'juist', 'tekst': 'versloeg de index'}, {'kleur': 'zacht', 'tekst': 'deed het minder goed'}], 'voetnoot': 'Bron: SPIVA, S&P Dow Jones Indices (Amerikaanse aandelenfondsen).'},
-                 2: teller('De ranglijst schuift', [{'label': 'Dit jaar', 'tekst': '🦊 nummer 1'}, {'label': 'Volgend jaar', 'tekst': '🦊 nummer 6'}, {'label': 'Het jaar erna', 'tekst': '🦊 nummer 4'}],
-                           tempo=1400, voetnoot='Verzonnen voorbeeld.')},
+                 2: {'type': 'kaarten', 'titel': 'De top 3 van dit jaar: hun plaats de jaren erna', 'rijen': True, 'opeenvolgend': True, 'items': [
+                         {'icoon': '🦊', 'titel': 'Vos', 'tekst': 'nr. 1 → nr. 6 → nr. 4'},
+                         {'icoon': '🦉', 'titel': 'Uil', 'tekst': 'nr. 2 → nr. 9 → nr. 5'},
+                         {'icoon': '🐻', 'titel': 'Beer', 'tekst': 'nr. 3 → nr. 7 → nr. 2'}],
+                     'voetnoot': 'Dit jaar → volgend jaar → het jaar erna. Verzonnen voorbeeld met 10 beheerders. De winnaars van dit jaar staan later vaak ergens in het midden.'}},
              3: {0: kaarten([('🌍', 'Brede ETF’s'), ('📅', 'Regelmatig bijleggen'), ('🙉', 'Niet verkopen door nieuws'), ('⏳', 'Tijd')], '🌴 De hangmatbelegger', kolommen=2, opeenvolgend=True)}},
     sim=dict(type='beheerders', start='Tien verzonnen beheerders en de index starten elk met 1.000 euro. Kijk hoe ze het jaar na jaar doen.',
              sleutels={'Coach bij de pauze': 'pauze', 'Coach op het einde': 'einde'}),
@@ -204,10 +216,10 @@ C[10] = dict(
 C[11] = dict(
     start=emoji('🥇', 'Al duizenden jaren gewild'), badge='🥇',
     beelden={1: {0: vergelijk(('🏭', 'Een bedrijf', ['maakt producten', 'maakt winst, betaalt soms dividend']), ('🥇', 'Goud', ['ligt stil in een kluis', 'geen winst, geen rente']), 'Werkt het?')},
-             2: {0: staven('Wereldaandelen en goud in drie jaren', [{'label': '2008 aandelen', 'waarde': 38, 'tekst': '−38%', 'kleur': 'fout'}, {'label': '2008 goud', 'waarde': 11, 'tekst': '+11%', 'accent': True},
-                                                                     {'label': '2013 aandelen', 'waarde': 21, 'tekst': '+21%', 'kleur': 'juist'}, {'label': '2013 goud', 'waarde': 31, 'tekst': '−31%', 'kleur': 'fout'},
-                                                                     {'label': '2022 aandelen', 'waarde': 13, 'tekst': '−13%', 'kleur': 'fout'}, {'label': '2022 goud', 'waarde': 6, 'tekst': '+6%', 'accent': True}],
-                         voetnoot='In euro, afgerond (benadering).')},
+             2: {0: {'type': 'plusmin', 'titel': 'Wereldaandelen en goud in drie jaren', 'eenheid': '%',
+                     'reeksen': [{'naam': 'wereldaandelen', 'kleur': 'navy'}, {'naam': 'goud', 'kleur': 'accent'}],
+                     'groepen': [{'label': '2008', 'waarden': [-38, 11]}, {'label': '2013', 'waarden': [21, -31]}, {'label': '2022', 'waarden': [-13, 6]}],
+                     'voetnoot': 'Rendement over het hele jaar, in euro, afgerond (benadering).'}},
              3: {0: {'type': 'lijnen', 'titel': 'De goudprijs sinds 1980', 'series': [{'bron': 'goud'}], 'xLabels': ['1980', '2000', '2026'], 'duur': 3000, 'markers': [
                      {'positie': pos(10, 47), 'label': '1980–2000', 'tekst': '1980–2000: twintig jaar na de top was goud nog ongeveer een derde waard. Wie op de top kocht, wachtte meer dan 25 jaar.'},
                      {'positie': pos(45, 47), 'label': '2024–2026', 'tekst': '2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager.'}],
@@ -269,11 +281,11 @@ C[16] = dict(
                      {'icoon': '🌍', 'naam': 'Wereldaandelen', 'level': 'level 6 en 7', 'score': 4}, {'icoon': '🥇', 'naam': 'Goud', 'level': 'level 11', 'score': 4},
                      {'icoon': '💻', 'naam': 'Nasdaq-100', 'level': 'level 7', 'score': 5}, {'icoon': '₿', 'naam': 'Bitcoin', 'level': 'level 12', 'score': 6}],
                      'voetnoot': 'Bron: het essentiële-informatiedocument (EID) van elke belegging.'}},
-             2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (voorbeeld, 10 jaar)', 'kolommen': ['', 'Score', 'Per jaar', 'Schommeling', 'Slechtste jaar'],
+             2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (voorbeeld, 10 jaar)', 'kolommen': ['', 'Score', 'Per jaar', 'Schom\u00admeling', 'Slecht\u00adste jaar'],
                      'rijen': [[a, b, c.replace(' ', '\u00a0'), d.replace(' ', '\u00a0'), e.replace(' ', '\u00a0')] for a, b, c, d, e in [
-                         ['Spaarrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 0%', '± 5%', '−14% (2022)'], ['Aandelen', '4/7', '± 11%', '± 14%', '−13% (2022)'],
-                         ['Goud', '4/7', '± 12%', '± 15%', '−1% (2017)'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28% (2022)'], ['Bitcoin', '6/7', '± 55%', '± 60%', '−72% (2018)']]],
-                     'voetnoot': 'Voorbeeldcijfers in euro. Het verleden is geen belofte voor de toekomst.'},
+                         ['Spaar\u00adrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 0%', '± 5%', '−14%'], ['Aandelen', '4/7', '± 11%', '± 14%', '−13%'],
+                         ['Goud', '4/7', '± 12%', '± 15%', '−1%'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28%'], ['Bitcoin', '6/7', '± 55%', '± 60%', '−72%']]],
+                     'voetnoot': 'Voorbeeldcijfers in euro over 2016–2025. Het verleden is geen belofte voor de toekomst.'},
                  1: {'type': 'puntenwolk', 'titel': 'Meer schommeling, meer rendement', 'xLabel': 'schommeling', 'yLabel': 'rendement per jaar', 'xMax': 20, 'yMax': 20, 'punten': [
                      {'icoon': '🏦', 'label': 'sparen', 'x': 0, 'y': 1, 'dx': 2, 'dy': -16}, {'icoon': '📄', 'label': 'obligaties', 'x': 5, 'y': 0}, {'icoon': '🌍', 'label': 'aandelen', 'x': 14, 'y': 11, 'dx': 14, 'dy': 10},
                      {'icoon': '🥇', 'label': 'goud', 'x': 15, 'y': 12, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 18, 'y': 19}],

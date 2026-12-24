@@ -136,25 +136,119 @@
     },
     {
      "visual": {
-      "type": "teller",
-      "titel": "Japan",
-      "stappen": [
+      "type": "lijnen",
+      "titel": "De Japanse beurs, 1989–2024",
+      "duur": 3500,
+      "vanNul": true,
+      "series": [
        {
-        "label": "Eind 1989",
-        "tekst": "grootste beurs",
-        "sub": "van de wereld"
+        "naam": "Japanse beurs",
+        "punten": [
+         38916,
+         23849,
+         22984,
+         16925,
+         17417,
+         19723,
+         19868,
+         19361,
+         15259,
+         13842,
+         18934,
+         13786,
+         10543,
+         8579,
+         10677,
+         11489,
+         16111,
+         17226,
+         15308,
+         8860,
+         10546,
+         10229,
+         8455,
+         10395,
+         16291,
+         17451,
+         19034,
+         19114,
+         22765,
+         20015,
+         23657,
+         27444,
+         28792,
+         26095,
+         33464,
+         39895
+        ]
        },
        {
-        "label": "Daarna",
-        "tekst": "jaren lager"
-       },
-       {
-        "label": "2024",
-        "tekst": "terug even hoog",
-        "sub": "34 jaar wachten"
+        "naam": "de top van 1989",
+        "punten": [
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916,
+         38916
+        ],
+        "kleur": "grijs",
+        "stippel": true,
+        "dik": 1.4
        }
       ],
-      "tempo": 1500
+      "xLabels": [
+       "1989",
+       "2024"
+      ],
+      "markers": [
+       {
+        "positie": 0,
+        "label": "top 1989",
+        "tekst": "Eind 1989 was Japan de grootste beurs ter wereld."
+       },
+       {
+        "positie": 0.37142857142857144,
+        "label": "−78%",
+        "tekst": "Eind 2002 stond de Japanse beurs bijna 80% lager dan op de top van 1989."
+       },
+       {
+        "positie": 1,
+        "label": "2024",
+        "tekst": "Pas in 2024, 34 jaar later, stond ze weer even hoog als in 1989."
+       }
+      ],
+      "voetnoot": "Nikkei 225 in yen, stand op het einde van elk jaar, zonder dividenden. Afgerond."
      },
      "coach": [
       {

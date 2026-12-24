@@ -72,47 +72,43 @@
    "kaarten": [
     {
      "visual": {
-      "type": "staven",
+      "type": "plusmin",
       "titel": "Wereldaandelen en goud in drie jaren",
-      "items": [
+      "eenheid": "%",
+      "reeksen": [
        {
-        "label": "2008 aandelen",
-        "waarde": 38,
-        "tekst": "−38%",
-        "kleur": "fout"
+        "naam": "wereldaandelen",
+        "kleur": "navy"
        },
        {
-        "label": "2008 goud",
-        "waarde": 11,
-        "tekst": "+11%",
-        "accent": true
-       },
-       {
-        "label": "2013 aandelen",
-        "waarde": 21,
-        "tekst": "+21%",
-        "kleur": "juist"
-       },
-       {
-        "label": "2013 goud",
-        "waarde": 31,
-        "tekst": "−31%",
-        "kleur": "fout"
-       },
-       {
-        "label": "2022 aandelen",
-        "waarde": 13,
-        "tekst": "−13%",
-        "kleur": "fout"
-       },
-       {
-        "label": "2022 goud",
-        "waarde": 6,
-        "tekst": "+6%",
-        "accent": true
+        "naam": "goud",
+        "kleur": "accent"
        }
       ],
-      "voetnoot": "In euro, afgerond (benadering)."
+      "groepen": [
+       {
+        "label": "2008",
+        "waarden": [
+         -38,
+         11
+        ]
+       },
+       {
+        "label": "2013",
+        "waarden": [
+         21,
+         -31
+        ]
+       },
+       {
+        "label": "2022",
+        "waarden": [
+         -13,
+         6
+        ]
+       }
+      ],
+      "voetnoot": "Rendement over het hele jaar, in euro, afgerond (benadering)."
      },
      "coach": [
       {
