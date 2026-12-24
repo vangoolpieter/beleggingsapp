@@ -140,7 +140,7 @@ function spaardoel() {
 // Spaarrente en inflatie hebben dezelfde schaal (0 tot 10%), zodat dezelfde stand ook hetzelfde percentage is.
 export const GSM_PRIJS = 750;
 export function simulatieGsm(onWijzig) {
-  const st = { rente: 1, inflatie: 3, jaren: 10 };
+  const st = { rente: 1, inflatie: 3, jaren: 1 }; // eerst volgend jaar, daarna tot 5 jaar ver
   const melding = h('div', { class: 'melding' });
   const gsm = h('b', {}); const rek = h('b', {});
   const jaarTekst = h('span', {});
@@ -169,7 +169,7 @@ export function simulatieGsm(onWijzig) {
       h('div', { class: 'vakje' }, h('span', {}, 'Je spaarrekening'), rek)),
     schuif('rente', 'Spaarrente', 0, 10, 0.5, '%'),
     schuif('inflatie', 'Inflatie', 0, 10, 0.5, '%'),
-    schuif('jaren', 'Jaren', 1, 20, 1, ''));
+    schuif('jaren', 'Jaren', 1, 5, 1, ''));
   setTimeout(reken, 0);
   return el;
 }

@@ -178,7 +178,7 @@
     "coach": {
       "start": {
         "id": "l1-sim-1",
-        "tekst": "Nu mag jij spelen. Stel: een nieuwe gsm kost vandaag 750 euro, en je hebt precies 750 euro op je spaarrekening. Vandaag kan je hem dus kopen. Maar wat als je wacht? Je geld krijgt rente, en stel dat de gsm even snel duurder wordt als de prijzen gemiddeld. Zet de spaarrente en de inflatie zoals je wil, en schuif met de jaren. Kan je de gsm later nog kopen?"
+        "tekst": "Nu mag jij spelen. Stel: een nieuwe gsm kost vandaag 750 euro, en je hebt precies 750 euro op je spaarrekening. Vandaag kan je hem dus kopen. Maar wat als je wacht? Je geld krijgt rente, en stel dat de gsm even snel duurder wordt als de prijzen gemiddeld. Zet de spaarrente en de inflatie zoals je wil. Kan je de gsm volgend jaar nog kopen? En als je langer wacht? Schuif dan met de jaren."
       },
       "renteLager": {
         "id": "l1-sim-2",
@@ -194,7 +194,7 @@
       },
       "inflatieTien": {
         "id": "l1-sim-4",
-        "tekst": "In 2022 stegen de prijzen in België bijna zo snel. Kijk wat dat zou doen als het jaren zo bleef."
+        "tekst": "In 2022 stegen de prijzen in België bijna zo snel. Kijk hoe snel de gsm dan duurder wordt."
       },
       "afronden": {
         "id": "l1-sim-5",

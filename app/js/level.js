@@ -230,7 +230,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       if (t.rente === t.inflatie) sleutel = 'renteGelijk';
       else if (t.inflatie >= 10 && t.rente < t.inflatie) sleutel = 'inflatieTien';
       else sleutel = t.rente < t.inflatie ? 'renteLager' : 'renteHoger';
-      if (laatst === 'start' && t.rente === 1 && t.inflatie === 3 && t.jaren === 10) return; // de beginstand
+      if (laatst === 'start' && t.rente === 1 && t.inflatie === 3 && t.jaren === 1) return; // de beginstand
       if (sleutel === laatst) return;
       clearTimeout(wacht);
       wacht = setTimeout(() => { if (!P.blok.isConnected) return; laatst = sleutel; P.blok.zeg(C[sleutel]); }, 600);
