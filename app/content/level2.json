@@ -129,6 +129,7 @@
      "visual": {
       "type": "lijnen",
       "titel": "€ 100 aan 7% over 30 jaar",
+      "yAs": "€",
       "series": [
        {
         "naam": "rente op rente",
@@ -207,6 +208,7 @@
      "visual": {
       "type": "lijnen",
       "titel": "Anna en Ben: allebei € 100 aan 7%",
+      "yAs": "€",
       "series": [
        {
         "naam": "Anna (start op 15)",
@@ -350,6 +352,7 @@
      "visual": {
       "type": "lijnen",
       "titel": "Elke maand € 50, vanaf je 15de",
+      "yAs": "€",
       "series": [
        {
         "naam": "aandelen (7%)",
@@ -444,7 +447,8 @@
          45859
         ],
         "kleur": "navy",
-        "eindLabel": "± € 46.000"
+        "eindLabel": "± € 46.000",
+        "eindOnder": true
        },
        {
         "naam": "spaarrekening (1%)",

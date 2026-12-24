@@ -97,8 +97,15 @@ function reeksUit(r) {
 }
 
 // Een lijngrafiek. Markeringen kan je aantikken voor uitleg.
+// Een mooie stap voor de y-as: 1, 2, 2,5 of 5 maal een macht van tien.
+function mooieStap(bereik, aantal = 4) {
+  const ruw = bereik / aantal, macht = 10 ** Math.floor(Math.log10(ruw));
+  return [1, 2, 2.5, 5, 10].map((f) => f * macht).find((st) => st >= ruw) || 10 * macht;
+}
+const euroKort = (v) => `€ ${Math.round(v).toLocaleString('nl-BE')}`;
+
 function lijnen(spec) {
-  const W = 300, H = 170, ml = 6, mr = 6, mt = 12, mb = 22;
+  const W = 300, H = 170, ml = spec.yAs ? 44 : 6, mr = 6, mt = 12, mb = 22;
   const reeksen = spec.series.map((r) => ({ ...r, p: reeksUit(r) }));
   const alle = reeksen.flatMap((r) => r.p);
   const log = !!spec.log;
@@ -111,6 +118,15 @@ function lijnen(spec) {
   const y = (v) => mt + (1 - (tf(v) - lo) / (hi - lo)) * (H - mt - mb);
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', role: 'img', 'aria-label': spec.titel || 'Grafiek' });
   svg.append(s('line', { x1: ml, x2: W - mr, y1: H - mb, y2: H - mb, stroke: 'var(--rand)', 'stroke-width': 1 }));
+  if (spec.yAs && !log) { // lichte hulplijnen met bedragen, zodat je kan aflezen hoeveel het waard is
+    const stap = mooieStap(hi - Math.max(lo, 0));
+    for (let v = Math.ceil(Math.max(lo, 0) / stap) * stap; v <= hi; v += stap) {
+      if (v === 0 && lo <= 0) continue;
+      svg.append(s('line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: 'var(--rand)', 'stroke-width': 1, 'stroke-dasharray': '2 3' }));
+      const t = s('text', { x: ml - 4, y: y(v) + 3.5, 'font-size': 9.5, fill: 'var(--zacht)', 'text-anchor': 'end' });
+      t.textContent = spec.yAs === '€' ? euroKort(v) : `${Math.round(v).toLocaleString('nl-BE')}`; svg.append(t);
+    }
+  }
   const paden = reeksen.map((r) => {
     const d = r.p.map((v, i) => `${i ? 'L' : 'M'}${x(i, r.p.length).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
     const pd = s('path', { d, fill: 'none', stroke: kleurVan(r.kleur), 'stroke-width': r.dik || 2.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': r.stippel ? '5 4' : undefined });
@@ -123,9 +139,14 @@ function lijnen(spec) {
     tx.textContent = t; svg.append(tx);
   });
   // Eindwaarden naast de lijnen
+  if (spec.eindWaarde) reeksen.forEach((r, k) => { // de eindwaarde automatisch, afgerond
+    if (r.eindLabel || r.stippel || (k > 0 && !r.naam)) return;
+    const v = r.p[r.p.length - 1], st = v >= 10000 ? 1000 : v >= 1000 ? 100 : 10;
+    r.eindLabel = `± ${euroKort(Math.round(v / st) * st)}`;
+  });
   const eindLabels = reeksen.filter((r) => r.eindLabel).map((r) => {
     const v = r.p[r.p.length - 1];
-    const t = s('text', { x: W - mr - 2, y: y(v) - 6, 'font-size': 11, 'font-weight': 800, fill: kleurVan(r.kleur), 'text-anchor': 'end' });
+    const t = s('text', { x: W - mr - 2, y: y(v) + (r.eindOnder ? 14 : -6), 'font-size': 11, 'font-weight': 800, fill: kleurVan(r.kleur), 'text-anchor': 'end' });
     t.textContent = r.eindLabel; svg.append(t); return t;
   });
   // De uitleg bij een markering ligt als een laag over de grafiek: de kaart wordt er niet groter door.

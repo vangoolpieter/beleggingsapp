@@ -155,6 +155,8 @@
      "visual": {
       "type": "lijnen",
       "titel": "€ 100 over 10 jaar",
+      "yAs": "€",
+      "eindWaarde": true,
       "series": [
        {
         "naam": "wereldaandelen",

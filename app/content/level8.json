@@ -83,6 +83,7 @@
      "visual": {
       "type": "lijnen",
       "titel": "€ 10.000, 30 jaar, 7% per jaar vóór kosten",
+      "yAs": "€",
       "series": [
        {
         "naam": "brede ETF (0,2% per jaar)",

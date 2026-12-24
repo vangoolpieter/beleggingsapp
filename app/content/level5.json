@@ -77,6 +77,8 @@
      "visual": {
       "type": "lijnen",
       "titel": "Twintig jaar wereldaandelen (start € 1.000)",
+      "yAs": "€",
+      "eindWaarde": true,
       "series": [
        {
         "bron": "wereldMaand",
@@ -163,7 +165,7 @@
      "coach": [
       {
        "id": "l5-b2-4",
-       "tekst": "Hoe langer je belegd bleef, hoe kleiner de kans op verlies. Wie sinds 1950 maar één jaar in de Amerikaanse beurs belegde, kon eindigen tussen min 39 en plus 47 procent. Wie twintig jaar bleef, haalde in de slechtste periode nog ongeveer 6 procent per jaar. Dat is geen garantie: in Japan duurde het 34 jaar voor de beurs terug op haar top stond."
+       "tekst": "Hoe langer je belegd bleef, hoe kleiner de kans op verlies. Wie sinds 1950 maar één jaar in de Amerikaanse beurs belegde, kon eindigen tussen min 39 en plus 47 procent. Wie twintig jaar bleef, haalde in de slechtste periode nog ongeveer 6 procent per jaar. Dat is geen garantie: in Japan duurde het 34 jaar voor de beurs terug op haar top stond. Wie over de hele wereld spreidde, kwam in het verleden wel sneller terug. En over lange periodes brachten aandelen meer op dan sparen. Een belofte voor de toekomst is dat niet."
       },
       {
        "id": "l5-b2-5",

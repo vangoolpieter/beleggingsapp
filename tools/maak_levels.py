@@ -60,17 +60,17 @@ C[2] = dict(
     beelden={1: {0: staven('Winst per jaar op € 100 aan 7%', [{'label': f'j{k}', 'waarde': round(7 * 1.07 ** (k - 1), 2), 'tekst': f'{7 * 1.07 ** (k - 1):.0f}'} for k in range(1, 11)],
                           eenheid='€', opeenvolgend=True, tempo=300, hoogte=110, onder=[{'label': 'start', 'waarde': '€ 100'}, {'label': 'na 10 jaar', 'waarde': '± € 197'}],
                           voetnoot='Winst in euro, jaar 1 tot 10. Elk jaar iets meer.'),
-                 5: {'type': 'lijnen', 'titel': '€ 100 aan 7% over 30 jaar', 'series': [
+                 5: {'type': 'lijnen', 'titel': '€ 100 aan 7% over 30 jaar', 'yAs': '€', 'series': [
                      {'naam': 'rente op rente', 'groei': 7, 'start': 100, 'jaren': 30, 'eindLabel': '€ 761'},
                      {'naam': 'enkelvoudige rente', 'punten': [100 + 7 * j for j in range(31)], 'kleur': 'grijs', 'stippel': True, 'eindLabel': '€ 310'}],
                      'xLabels': ['start', '15 jaar', '30 jaar']}},
-             2: {0: {'type': 'lijnen', 'titel': 'Anna en Ben: allebei € 100 aan 7%', 'series': [
+             2: {0: {'type': 'lijnen', 'titel': 'Anna en Ben: allebei € 100 aan 7%', 'yAs': '€', 'series': [
                      {'naam': 'Anna (start op 15)', 'punten': [round(100 * 1.07 ** (a - 15), 1) for a in range(15, 66)], 'eindLabel': '± € 2.950'},
                      {'naam': 'Ben (start op 35)', 'punten': [0 if a < 35 else round(100 * 1.07 ** (a - 35), 1) for a in range(15, 66)], 'kleur': 'navy', 'eindLabel': '± € 760'}],
                      'xLabels': ['15 jaar', '35', '65 jaar'], 'duur': 3000},
-                 3: {'type': 'lijnen', 'titel': 'Elke maand € 50, vanaf je 15de', 'series': [
+                 3: {'type': 'lijnen', 'titel': 'Elke maand € 50, vanaf je 15de', 'yAs': '€', 'series': [
                      {'naam': 'aandelen (7%)', 'punten': maand50(7), 'eindLabel': '± € 124.000'},
-                     {'naam': 'obligaties (3%)', 'punten': maand50(3), 'kleur': 'navy', 'eindLabel': '± € 46.000'},
+                     {'naam': 'obligaties (3%)', 'punten': maand50(3), 'kleur': 'navy', 'eindLabel': '± € 46.000', 'eindOnder': True},
                      {'naam': 'spaarrekening (1%)', 'punten': maand50(1), 'kleur': 'grijs'},
                      {'naam': 'zelf ingelegd', 'punten': [600 * j for j in range(41)], 'kleur': 'grijs', 'stippel': True, 'dik': 1.6}],
                      'xLabels': ['15', '35 jaar', '45', '55 jaar'], 'duur': 3200, 'markers': [
@@ -121,7 +121,7 @@ C[5] = dict(
     beelden={1: {0: keuze('Je wereldaandelen-ETF na een maand', [('Verkopen', 'Je hebt nu € 800 cash. Het verlies van € 200 staat vast.', 'fout'),
                                                                   ('Laten staan', 'Je bezit is nu € 800 waard, maar het verlies staat nog niet vast. De koers kan ook weer stijgen.', None)],
                           icoon='📉', waarde='€ 1.000 → € 800', tekst='Wat doe je?')},
-             2: {0: {'type': 'lijnen', 'titel': 'Twintig jaar wereldaandelen (start € 1.000)', 'series': [{'bron': 'wereldMaand', 'van': [2006, 1], 'tot': [2025, 12], 'start': 1000}],
+             2: {0: {'type': 'lijnen', 'titel': 'Twintig jaar wereldaandelen (start € 1.000)', 'yAs': '€', 'eindWaarde': True, 'series': [{'bron': 'wereldMaand', 'van': [2006, 1], 'tot': [2025, 12], 'start': 1000}],
                      'xLabels': ['2006', '2015', '2025'], 'duur': 3000, 'markers': [
                          {'positie': pos(37, n240), 'label': '2008', 'tekst': '2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in juni 2007 tot februari 2009: ongeveer de helft lager. Pas in maart 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau.'},
                          {'positie': pos(170, n240), 'label': '2020', 'tekst': '2020, corona: winkels en fabrieken gingen dicht en niemand wist hoe lang het zou duren. In een paar weken ongeveer een derde lager. Binnen het jaar was het oude niveau terug.'},
@@ -175,7 +175,7 @@ C[7] = dict(
 C[8] = dict(
     start=emoji('🍰', 'Telkens een klein hapje', 'Kosten komen elk jaar terug.'), badge='🔍',
     beelden={1: {0: lijst('Aankoop van € 300 in een ETF', [('Transactiekost → broker', '€ 1,00'), ('Beurstaks → overheid', '€ 0,36'), ('Jaarlijkse kost (TER) → beheerder', '± € 0,60 per jaar')])},
-             2: {0: {'type': 'lijnen', 'titel': '€ 10.000, 30 jaar, 7% per jaar vóór kosten', 'series': [
+             2: {0: {'type': 'lijnen', 'titel': '€ 10.000, 30 jaar, 7% per jaar vóór kosten', 'yAs': '€', 'series': [
                      {'naam': 'brede ETF (0,2% per jaar)', 'groei': 7, 'kost': 0.2, 'start': 10000, 'jaren': 30, 'eindLabel': '± € 72.000'},
                      {'naam': 'fonds (1,8% per jaar en 2% instap)', 'groei': 7, 'kost': 1.8, 'instap': 2, 'start': 10000, 'jaren': 30, 'kleur': 'fout', 'eindLabel': '± € 45.000'}],
                      'xLabels': ['start', '30 jaar'], 'duur': 3000, 'voetnoot': 'Rekenvoorbeeld, geen voorspelling.'}},
@@ -204,7 +204,7 @@ C[10] = dict(
                              {'icoon': '🎉', 'titel': 'Jaar 5', 'tekst': '+ € 30 en je € 1.000 terug', 'accent': True}], 'Een obligatie van € 1.000 aan 3%', kolommen=3, opeenvolgend=True)},
              2: {0: kaarten([('🏛️', 'Sterk land', 'AAA · lage rente'), ('🏢', 'Stabiel bedrijf', 'A · iets hogere rente'), ('🏚️', 'Bedrijf met veel schulden', 'BB · hogere rente')], 'Aan wie leen je?',
                             opeenvolgend=True, voetnoot='Meer kans dat je je geld niet terugkrijgt → meer rente.')},
-             3: {0: {'type': 'lijnen', 'titel': '€ 100 over 10 jaar', 'series': [{'naam': 'wereldaandelen', 'punten': cum(WJ)}, {'naam': 'wereldobligaties', 'punten': cum(OJ), 'kleur': 'navy'}],
+             3: {0: {'type': 'lijnen', 'titel': '€ 100 over 10 jaar', 'yAs': '€', 'eindWaarde': True, 'series': [{'naam': 'wereldaandelen', 'punten': cum(WJ)}, {'naam': 'wereldobligaties', 'punten': cum(OJ), 'kleur': 'navy'}],
                      'xLabels': ['2015', '2020', '2025'], 'voetnoot': BENADERING}},
              4: {0: kaarten([('⬆️', 'De rente stijgt', 'bestaande obligaties dalen in waarde'), ('⬇️', 'De rente daalt', 'bestaande obligaties stijgen in waarde')], '⚖️ De rentewip')}},
     sim=dict(type='rentewip', sleutels={'Coach bij de start': 'start', 'Coach na het schuiven': 'naSchuiven', 'Coach op het einde': 'einde'}),
@@ -247,7 +247,7 @@ C[13] = dict(
     fixes=[])
 C[14] = dict(
     start=emoji('🧠', 'Verkopen! Kopen!', 'Wat gebeurt er in je hoofd?'), badge='🧘',
-    beelden={1: {0: {'type': 'lijnen', 'titel': '📱 Beurs zakt 30%', 'series': [{'bron': 'wereldMaand', 'van': [2019, 6], 'tot': [2021, 6], 'start': 1000}], 'xLabels': ['2019', '2020', '2021'],
+    beelden={1: {0: {'type': 'lijnen', 'titel': '📱 Beurs zakt 30%', 'yAs': '€', 'eindWaarde': True, 'series': [{'bron': 'wereldMaand', 'van': [2019, 6], 'tot': [2021, 6], 'start': 1000}], 'xLabels': ['2019', '2020', '2021'],
                      'markers': [{'positie': pos(9, 25), 'label': 'corona', 'tekst': '2020: in een paar weken ongeveer een derde lager, en binnen het jaar terug.'}], 'voetnoot': BENADERING}},
              2: {0: emoji('🐑🐑🐑', 'Stijgt al maanden!', 'Met de kudde meelopen voelt veilig.')},
              3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m} (koers {k})', 'waarde': round(50 / k, 1), 'tekst': f"{f'{50 / k:.1f}'.replace('.', ',')} st."}
