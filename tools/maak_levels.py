@@ -184,7 +184,7 @@ C[8] = dict(
     beelden={1: {0: lijst('Aankoop van € 300 in een ETF', [('Transactiekost → broker', '€ 1,00'), ('Beurstaks → overheid', '€ 0,36'), ('Jaarlijkse kost (TER) → beheerder', '± € 0,60 per jaar')])},
              2: {0: {'type': 'lijnen', 'titel': '€ 10.000, 30 jaar, 7% per jaar vóór kosten', 'yAs': '€', 'series': [
                      {'naam': 'brede ETF (0,2% per jaar)', 'groei': 7, 'kost': 0.2, 'start': 10000, 'jaren': 30, 'eindLabel': '± € 72.000'},
-                     {'naam': 'fonds (1,8% per jaar en 2% instap)', 'groei': 7, 'kost': 1.8, 'instap': 2, 'start': 10000, 'jaren': 30, 'kleur': 'fout', 'eindLabel': '± € 45.000'}],
+                     {'naam': 'actief fonds via de bank (1,8% per jaar en 2% instap)', 'groei': 7, 'kost': 1.8, 'instap': 2, 'start': 10000, 'jaren': 30, 'kleur': 'fout', 'eindLabel': '± € 45.000'}],
                      'xLabels': ['start', '30 jaar'], 'duur': 3000, 'voetnoot': 'Rekenvoorbeeld, geen voorspelling.'}},
              3: {0: vergelijk(('🏦', 'Fonds via de bank', ['instapkost, bv. 2%', 'jaarlijks vaak 1,5 à 2%']), ('💻', 'Brede ETF via een broker', ['€ 1 à € 3 per aankoop', 'beurstaks 0,12%', 'jaarlijks vaak 0,1 à 0,3%'], True),
                               'Twee manieren om te beleggen'),
