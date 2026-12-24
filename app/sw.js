@@ -12,7 +12,8 @@ const KERN = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(KERN)).then(() => self.skipWaiting()));
+  // cache: 'reload' haalt elk bestand echt opnieuw op, niet uit de tijdelijke opslag van de browser.
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(KERN.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -28,9 +29,11 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return; // Supabase en lettertypes: gewoon het netwerk
   // Eerst het netwerk voor de app zelf (zo komt een nieuwe versie meteen binnen), anders de bewaarde kopie.
   const isAudio = url.pathname.includes('/audio/');
+  // Altijd bij de server navragen of het bestand veranderde (GitHub laat browsers anders 10 minuten een oude kopie gebruiken).
+  const vers = () => fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' });
   if (isAudio) {
     e.respondWith(
-      caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
+      caches.match(e.request).then((hit) => hit || vers().then((res) => {
         if (res.ok) { const kopie = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, kopie)); }
         return res;
       })),
@@ -38,7 +41,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   e.respondWith(
-    fetch(e.request).then((res) => {
+    vers().then((res) => {
       if (res.ok) { const kopie = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, kopie)); }
       return res;
     }).catch(() => caches.match(e.request).then((hit) => hit || caches.match('index.html'))),

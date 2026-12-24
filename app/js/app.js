@@ -286,7 +286,18 @@ async function start() {
 
 async function opstart() {
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // Een nieuwe versie: één keer herladen, zodat alles (code, opmaak, stemmen) meteen nieuw is.
+    const hadAl = !!navigator.serviceWorker.controller;
+    let herladen = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadAl || herladen) return;
+      herladen = true;
+      if (!document.querySelector('.scherm.les')) location.reload(); // nooit midden in een level
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      // Ook kijken naar een nieuwe versie als de app terug geopend wordt.
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {});
   }
   st.gebruiker = await data.huidigeGebruiker();
   if (!st.gebruiker) loginScherm(); else start();
