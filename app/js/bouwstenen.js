@@ -137,10 +137,11 @@ function lijnen(spec) {
     svg.append(pd);
     return pd;
   });
-  (spec.xLabels || []).forEach((t, k, arr) => {
-    const tx = s('text', { x: arr.length === 1 ? W / 2 : ml + (k / (arr.length - 1)) * (W - ml - mr), y: H - 6, 'font-size': 10, fill: 'var(--zacht)',
-      'text-anchor': k === 0 ? 'start' : k === arr.length - 1 ? 'end' : 'middle' });
-    tx.textContent = t; svg.append(tx);
+  (spec.xLabels || []).forEach((t, k, arr) => { // een label is tekst (gelijk verdeeld) of { tekst, positie } (0 tot 1)
+    const pos = typeof t === 'object' ? t.positie : arr.length === 1 ? 0.5 : k / (arr.length - 1);
+    const tx = s('text', { x: ml + pos * (W - ml - mr), y: H - 6, 'font-size': 10, fill: 'var(--zacht)',
+      'text-anchor': pos <= 0.02 ? 'start' : pos >= 0.98 ? 'end' : 'middle' });
+    tx.textContent = typeof t === 'object' ? t.tekst : t; svg.append(tx);
   });
   // Eindwaarden naast de lijnen
   if (spec.eindWaarde) reeksen.forEach((r, k) => { // de eindwaarde automatisch, afgerond
@@ -152,6 +153,16 @@ function lijnen(spec) {
     const v = r.p[r.p.length - 1];
     const t = s('text', { x: W - mr - 2, y: y(v) + (r.eindOnder ? 14 : -6), 'font-size': 11, 'font-weight': 800, fill: kleurVan(r.kleur), 'text-anchor': 'end' });
     t.textContent = r.eindLabel; svg.append(t); return t;
+  });
+  // Waarden bij enkele punten (bv. € 100 aan de start, ± € 30 twintig jaar later)
+  const waardeLabels = (spec.waarden || []).map((w) => {
+    const r = reeksen[w.reeks || 0]; const i = Math.round((w.positie ?? 0) * (r.p.length - 1));
+    const px = x(i, r.p.length), py = y(r.p[i]);
+    const g = s('g', {});
+    g.append(s('circle', { cx: px, cy: py, r: 3, fill: kleurVan(r.kleur) }));
+    const t = s('text', { x: px, y: w.onder ? py + 15 : py - 7, 'font-size': 11, 'font-weight': 800, fill: 'var(--tekst)',
+      'text-anchor': px > W - 40 ? 'end' : px < ml + 30 ? 'start' : 'middle' });
+    t.textContent = w.tekst; g.append(t); svg.append(g); return g;
   });
   // De uitleg bij een markering ligt als een laag over de grafiek: de kaart wordt er niet groter door.
   const infoTekst = h('div', {});
@@ -180,12 +191,12 @@ function lijnen(spec) {
       void pd.getBoundingClientRect();
       pd.style.transition = `stroke-dashoffset ${spec.duur || 2200}ms ease-in-out`; pd.style.strokeDashoffset = '0';
     });
-    [...markeringen, ...eindLabels].forEach((m) => { m.style.opacity = 0; setTimeout(() => { m.style.transition = 'opacity .4s'; m.style.opacity = 1; }, spec.duur || 2200); });
+    [...markeringen, ...eindLabels, ...waardeLabels].forEach((m) => { m.style.opacity = 0; setTimeout(() => { m.style.transition = 'opacity .4s'; m.style.opacity = 1; }, spec.duur || 2200); });
   };
   if (spec.statisch) return el;
   // Vóór de start: enkel de assen; de lijnen en labels verschijnen pas als de animatie loopt.
   paden.forEach((pd) => { pd.style.opacity = '0'; });
-  [...markeringen, ...eindLabels].forEach((m) => { m.style.opacity = 0; });
+  [...markeringen, ...eindLabels, ...waardeLabels].forEach((m) => { m.style.opacity = 0; });
   return bewegend(el, () => { paden.forEach((pd) => { pd.style.opacity = '1'; }); teken(); });
 }
 

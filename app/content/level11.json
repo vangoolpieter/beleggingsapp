@@ -137,7 +137,8 @@
     {
      "visual": {
       "type": "lijnen",
-      "titel": "De goudprijs sinds 1980",
+      "titel": "€ 100 in goud, gekocht op de top van 1980",
+      "yAs": "€",
       "series": [
        {
         "bron": "goud"
@@ -145,10 +146,28 @@
       ],
       "xLabels": [
        "1980",
-       "2000",
+       {
+        "tekst": "2000",
+        "positie": 0.43478260869565216
+       },
        "2026"
       ],
       "duur": 3000,
+      "waarden": [
+       {
+        "positie": 0,
+        "tekst": "€ 100"
+       },
+       {
+        "positie": 0.43478260869565216,
+        "tekst": "± € 30",
+        "onder": false
+       },
+       {
+        "positie": 0.9782608695652174,
+        "tekst": "± € 470"
+       }
+      ],
       "markers": [
        {
         "positie": 0.217,
@@ -161,7 +180,7 @@
         "tekst": "2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager."
        }
       ],
-      "voetnoot": "Goudprijs, benadering op basis van jaarcijfers."
+      "voetnoot": "Eind 2026: ± € 340. Goudprijs, benadering op basis van jaarcijfers (in dollar, omgerekend naar € 100 aan de start)."
      },
      "coach": [
       {
