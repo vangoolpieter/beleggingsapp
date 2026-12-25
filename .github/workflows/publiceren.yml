@@ -2,7 +2,7 @@ name: App publiceren
 on:
   push:
     branches: [check-accounts]
-    paths: ['app/**', 'tools/make_audio.py', '.github/workflows/publiceren.yml']
+    paths: ['app/**', 'tools/make_audio.py', 'tools/getallen.py', 'tools/controleer_getallen.py', '.github/workflows/publiceren.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Getallen controleren (bronnen en berekeningen)
+        run: python tools/controleer_getallen.py
       - name: Stemmen inspreken (enkel nieuwe of gewijzigde zinnen)
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
