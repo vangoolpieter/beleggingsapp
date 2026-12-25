@@ -206,11 +206,10 @@ export function navBalk(actief, ga) {
     knop('leerpad', 'Leerpad', 'leerpad'), knop('kluis', 'Kluis', 'kluis'), knop('spelletjes', 'Spelletjes', 'spel'), knop('ik', 'Ik', 'ik')));
 }
 
-export function kop(totaalSterren) {
+export function kop() {
   return h('header', { class: 'kop' },
     h('img', { class: 'logo', src: 'img/logo.webp', alt: '' }),
-    h('div', {}, h('div', { class: 'titel' }, 'Kraak de kluis'), h('div', { class: 'ondertitel' }, 'leren beleggen is de sleutel')),
-    h('div', { class: 'sterren-pil', 'aria-label': `${totaalSterren} sterren` }, h('span', { class: 'ster' }, '★'), totaalSterren));
+    h('div', {}, h('div', { class: 'titel' }, 'Kraak de kluis'), h('div', { class: 'ondertitel' }, 'leren beleggen is de sleutel')));
 }
 
 export function schud(lijst) {

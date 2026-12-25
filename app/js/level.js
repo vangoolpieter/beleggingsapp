@@ -54,8 +54,8 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   // Het laatste scherm is het levende: dat tekent zich opnieuw met zijn echte vervolg.
   // Beantwoorde vragen onthouden hun antwoord, zodat je ze niet opnieuw kan beantwoorden.
   const geschiedenis = []; let positie = -1;
-  function scherm(teken) {
-    geschiedenis.push({ teken, fase: st.fase });
+  function scherm(teken, verder = null) {
+    geschiedenis.push({ teken, fase: st.fase, verder });
     positie = geschiedenis.length - 1;
     teken(null);
   }
@@ -72,11 +72,21 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     toonPositie(positie - 1);
   }
   const geenTerug = () => { geschiedenis.length = 0; positie = -1; };
+  // Voorlopig, om te testen: de beheerder kan ook vooruit, zonder elk scherm volledig te doorlopen.
+  const magVooruit = profiel.rol === 'beheerder';
+  const kanVooruit = () => magVooruit && positie >= 0 && (positie < geschiedenis.length - 1 || !!geschiedenis[positie]?.verder);
+  function vooruit() {
+    if (!kanVooruit()) return;
+    speler.stop();
+    if (positie < geschiedenis.length - 1) return toonPositie(positie + 1);
+    geschiedenis[positie].verder();
+  }
 
   const levelKop = () => h('div', { class: 'levelkop-blok' },
     h('div', { class: 'levelkop' },
       h('button', { class: 'sluit', 'aria-label': 'Level stoppen', onclick: stoppen }, svg('sluit', 18)),
       h('button', { class: `terugknop${positie > 0 ? '' : ' weg'}`, 'aria-label': 'Vorig scherm', onclick: terug, tabindex: positie > 0 ? 0 : -1 }, svg('terug', 18)),
+      magVooruit ? h('button', { class: `terugknop vooruitknop${kanVooruit() ? '' : ' weg'}`, 'aria-label': 'Volgend scherm (beheerder)', onclick: vooruit }, svg('terug', 18)) : null,
       h('div', { class: 'balkjes', 'aria-hidden': 'true' }, Array.from({ length: fasen }, (_, i) => h('i', { class: i <= st.fase ? 'aan' : '' }))),
       h('span', { class: 'levelnaam' }, `${Math.min(st.fase + 1, fasen)}/${fasen}`),
       stemKnop()),
@@ -132,7 +142,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   function lesPagina(stappen, klaar, opties = {}) {
     const lijst = stappen.filter(Boolean);
     if (!lijst.length) return klaar();
-    scherm((naVerder) => tekenLes(lijst, naVerder || klaar, opties));
+    scherm((naVerder) => tekenLes(lijst, naVerder || klaar, opties), klaar);
   }
   function tekenLes(lijst, klaar, opties) {
     const P = pagina(opties);
@@ -212,7 +222,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const volgorde = schud(v.opties.map((t, i) => ({ t, juist: i === v.juist })));
     const label = soort === 'extra' ? 'Extra' : soort === 'herkansing' ? 'Nog eens' : soort === 'terugblik' ? 'Terugblik' : null;
     const bewaard = { gekozen: null }; // het antwoord blijft staan als je terugbladert
-    scherm((naVerder) => tekenVraag(v, code, soort, volgorde, label, bewaard, naVerder || ((juist) => klaar(juist))));
+    scherm((naVerder) => tekenVraag(v, code, soort, volgorde, label, bewaard, naVerder || ((juist) => klaar(juist))), () => klaar(true));
   }
   function tekenVraag(v, code, soort, volgorde, label, bewaard, klaar) {
     const P = pagina({ stemming: 'denkt', klasse: 'vraag-scherm' });
@@ -309,7 +319,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     if (!S || (S.enkelVerdieping && !metVerdieping)) return klaar();
     if (S.type === 'gsm') return simulatieLevel1(klaar);
     st.fase = 2 + L.blokjes.length;
-    scherm((naVerder) => tekenSimulatie(S, metVerdieping, naVerder || klaar));
+    scherm((naVerder) => tekenSimulatie(S, metVerdieping, naVerder || klaar), klaar);
   }
   function tekenSimulatie(S, metVerdieping, klaar) {
     const C = S.coach;
@@ -331,7 +341,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
 
   function simulatieLevel1(klaar) {
     st.fase = 2 + L.blokjes.length;
-    scherm((naVerder) => tekenSimulatieLevel1(naVerder || klaar));
+    scherm((naVerder) => tekenSimulatieLevel1(naVerder || klaar), klaar);
   }
   function tekenSimulatieLevel1(klaar) {
     const C = L.simulatie.coach;
@@ -386,8 +396,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
       h('div', { class: 'kaart feest', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' } },
         h('div', { style: { fontSize: '36px', lineHeight: 1 } }, L.badgeIcoon && L.badgeIcoon !== 'mandje' ? L.badgeIcoon : '🧺'),
-        h('span', { class: 'label' }, 'Badge'), h('h2', {}, L.badge),
-        h('div', { style: { fontSize: '24px', lineHeight: 1 } }, sterren(sterAantal))),
+        h('span', { class: 'label' }, 'Badge behaald'), h('h2', {}, L.badge)),
       st.extraTotaal ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Extra vragen: ${st.extraJuist} van ${st.extraTotaal} juist`) : null,
       // Alle badges: wat je al hebt in kleur, wat nog komt in grijs
       h('div', { class: 'kaart badges-overzicht' },
@@ -451,7 +460,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   // ---- Het verloop ----
   function startScherm() {
     st.fase = 0;
-    scherm((naVerder) => tekenStart(naVerder || (L.opwarmer ? opwarmer : terugblik)));
+    scherm((naVerder) => tekenStart(naVerder || (L.opwarmer ? opwarmer : terugblik)), L.opwarmer ? opwarmer : terugblik);
   }
   function tekenStart(verder) {
     const P = pagina();
@@ -466,7 +475,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   // De opwarmer: één vraag zonder fout antwoord. Na de keuze praat de begeleider verder op dezelfde pagina.
   function opwarmer() {
     st.fase = 1;
-    scherm((naVerder) => tekenOpwarmer(naVerder || (() => alleBlokjes(naBlokjes))));
+    scherm((naVerder) => tekenOpwarmer(naVerder || (() => alleBlokjes(naBlokjes))), () => alleBlokjes(naBlokjes));
   }
   function tekenOpwarmer(vervolg) {
     const O = L.opwarmer;

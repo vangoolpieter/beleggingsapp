@@ -171,7 +171,7 @@
      "coach": [
       {
        "id": "l16-b2-1",
-       "tekst": "Vergelijk het rendement met de schommeling. Wat meer opbracht, schommelde meestal ook meer. Meer rendement zonder meer risico bestaat niet. Dat zag je ook in level 13."
+       "tekst": "Vergelijk het rendement met de schommeling. Wat meer opbracht, schommelde meestal ook meer. Meer rendement zonder meer risico bestaat niet. Dat zag je al eerder."
       }
      ]
     },
@@ -234,7 +234,7 @@
       },
       {
        "id": "l16-b2-3",
-       "tekst": "Let op met deze cijfers. Tien jaar is kort, en een volgende periode kan er helemaal anders uitzien. In level 11 en 12 zag je hoe snel goud en bitcoin na een sterke stijging ook weer kunnen dalen. Bij bitcoin verschilden de jaren sterk: van meer dan 70 procent verlies tot jaren waarin de prijs verdubbelde."
+       "tekst": "Let op met deze cijfers. Tien jaar is kort, en een volgende periode kan er helemaal anders uitzien. Je zag al hoe snel goud en bitcoin na een sterke stijging ook weer kunnen dalen. Bij bitcoin verschilden de jaren sterk: van meer dan 70 procent verlies tot jaren waarin de prijs verdubbelde."
       },
       {
        "id": "l16-b2-4",
@@ -389,7 +389,7 @@
   },
   "extraIntro": {
    "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
   },
   "extraLaag": {
    "id": "alg-extra-2",

@@ -50,7 +50,7 @@
      "coach": [
       {
        "id": "l13-b1-1",
-       "tekst": "In level 5 zag je dat wat meer kan opbrengen, meestal ook meer schommelt. Belooft iemand veel winst zonder risico, bijvoorbeeld 20 procent per maand, dan klopt er iets niet. Dat is het eerste alarmsignaal."
+       "tekst": "Je zag al dat wat meer kan opbrengen, meestal ook meer schommelt. Belooft iemand veel winst zonder risico, bijvoorbeeld 20 procent per maand, dan klopt er iets niet. Dat is het eerste alarmsignaal."
       },
       {
        "id": "l13-b1-2",
@@ -144,7 +144,7 @@
       },
       {
        "id": "l13-b2-5",
-       "tekst": "Iemand die zegt dat iets ‘zeker’ stijgt, vertelt je iets wat niemand kan weten. Dat leerde je al in level 5 en level 9."
+       "tekst": "Iemand die zegt dat iets ‘zeker’ stijgt, vertelt je iets wat niemand kan weten. Dat leerde je al eerder."
       },
       {
        "id": "l13-b2-6",
@@ -277,7 +277,7 @@
   },
   "extraIntro": {
    "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
   },
   "extraLaag": {
    "id": "alg-extra-2",

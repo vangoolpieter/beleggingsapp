@@ -340,7 +340,7 @@ def maak(md):
         uit['kraken'] = {'voorGetal': {'id': f'l{n}-kraak-1', 'tekst': K['voorGetal']}, 'titel': K['titel'], 'naKlik': {'id': f'l{n}-kraak-3', 'tekst': K['naKlik']},
                          **({'naGetal': {'id': f'l{n}-kraak-2', 'tekst': K['naGetal']}} if K['naGetal'] else {})}
         uit['vragen'] = {c: {**v, 'vraag': fix(v['vraag'], 'vragen'), 'uitleg': fix(v['uitleg'], 'vragen'), 'opties': [fix(o, 'vragen') for o in v['opties']]} for c, v in vragen[n].items()}
-        uit['algemeen'] = {'vragenIntro': {'id': 'alg-vragen-1', 'tekst': 'Eens kijken of je alles goed onthouden hebt.'}, 'extraIntro': {'id': 'alg-extra-1', 'tekst': 'Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust.'},
+        uit['algemeen'] = {'vragenIntro': {'id': 'alg-vragen-1', 'tekst': 'Eens kijken of je alles goed onthouden hebt.'}, 'extraIntro': {'id': 'alg-extra-1', 'tekst': 'Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust.'},
                            'extraLaag': {'id': 'alg-extra-2', 'tekst': 'De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels.'},
                            'herhaling': {'id': 'alg-herh-1', 'tekst': 'Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde.'},
                            'herkansing': {'id': 'alg-herk-1', 'tekst': 'Deze vraag kwam al eens. Probeer opnieuw.'}}

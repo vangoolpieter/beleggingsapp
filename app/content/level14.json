@@ -67,7 +67,7 @@
      "coach": [
       {
        "id": "l14-b1-1",
-       "tekst": "In level 5 zag je dat koersen dalen en ook weer stijgen. Op papier is dat makkelijk. Maar als je echt geld ziet zakken, voelt dat anders. Een verlies voelt ongeveer dubbel zo zwaar als een even grote winst. Dat heet verliesaversie."
+       "tekst": "Je zag al dat koersen dalen en ook weer stijgen. Op papier is dat makkelijk. Maar als je echt geld ziet zakken, voelt dat anders. Een verlies voelt ongeveer dubbel zo zwaar als een even grote winst. Dat heet verliesaversie."
       },
       {
        "id": "l14-b1-2",
@@ -438,7 +438,7 @@
   },
   "extraIntro": {
    "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je sterren, dus probeer gerust."
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
   },
   "extraLaag": {
    "id": "alg-extra-2",

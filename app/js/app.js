@@ -32,7 +32,6 @@ async function laadAlles() {
     ...(st.voortgang.find((v) => v.level === l.level) || {}) }));
 }
 
-const totaalSterren = () => st.voortgang.reduce((s, v) => s + (v.sterren || 0), 0);
 const gekraakt = () => st.code.filter((c) => c.gekraakt).length;
 
 // ---------------------------------------------------------------------------
@@ -191,7 +190,7 @@ function leerpad() {
     h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Eindtest: de sleutel van de kluis'),
       h('span', { class: 'sub' }, et.geslaagd ? `Geslaagd · beste score ${et.beste} van 20` : et.pogingen ? `${et.pogingen} ${et.pogingen === 1 ? 'poging' : 'pogingen'} · beste score ${et.beste} van 20`
         : et.open ? (et.alleLevels ? 'Klaar om te starten' : 'Open om te testen · zonder stem') : 'Na level 16')));
-  toon(h('main', { class: 'scherm met-nav' }, kop(totaalSterren()), coach, kluisKaart, h('h3', {}, 'Leerpad'),
+  toon(h('main', { class: 'scherm met-nav' }, kop(), coach, kluisKaart, h('h3', {}, 'Leerpad'),
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij)), navBalk('leerpad', ga));
 }
 
@@ -244,7 +243,7 @@ function kluis() {
       wiel, h('b', { style: { color: 'var(--op-vlak)' } }, aantal >= 16 ? 'Alle schijven staan goed!' : `Nog ${16 - aantal} schijven tot de sleutel`)),
     h('h3', {}, 'Jouw code'), h('div', { class: 'code-raster' }, vakjes),
     h('h3', {}, `Jouw badges · ${st.levels.filter((l) => l.afgewerkt).length} van 16`),
-    h('div', { class: 'badges' }, st.levels.map((l) => h('div', { class: `badge-tegel${l.afgewerkt ? ' heb' : ''}` },
+    h('div', { class: 'badges groot' }, st.levels.map((l) => h('div', { class: `badge-tegel${l.afgewerkt ? ' heb' : ''}` },
       h('span', { class: 'badge-icoon', 'aria-hidden': 'true' }, l.afgewerkt ? (l.badgeIcoon || '🏅') : '🔒'),
       h('small', {}, l.afgewerkt ? l.badge : `Level ${l.level}`)))),
     (() => {

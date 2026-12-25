@@ -473,3 +473,9 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .beheerder.onder b { color: var(--fout); }
 .beheerder.boven { background: var(--juist-zacht); }
 .beheerder.boven b { color: var(--juist); }
+.vooruitknop svg { transform: scaleX(-1); }
+/* Kluispagina: grotere badges, 3 per rij */
+.badges.groot { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.badges.groot .badge-tegel { padding: 10px 4px; gap: 4px; }
+.badges.groot .badge-icoon { font-size: 28px; }
+.badges.groot small { font-size: 12px; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
