@@ -327,7 +327,7 @@
     "Met een spaarrekening met goudrente"
    ],
    "juist": 1,
-   "uitleg": "Een ETC volgt de goudprijs. Het goud ligt bij een bewaarder, je bewaart zelf niets."
+   "uitleg": "Een ETC, een exchange traded commodity, is een belegging in een grondstof die je op de beurs koopt. Een goud-ETC volgt de goudprijs. Het goud ligt bij een bewaarder in een kluis, je bewaart zelf niets."
   },
   "V1": {
    "vraag": "Wat is een goud-ETC?",
@@ -337,7 +337,7 @@
     "Een spaarrekening met een rente die aan goud gelinkt is"
    ],
    "juist": 1,
-   "uitleg": "Bij een goud-ETC ligt er echt goud in een kluis bij een bewaarder. Je bezit het goud niet zelf, maar een recht dat de prijs ervan volgt. Een ETC is een schuldbewijs van de uitgever, gedekt door het goud: je hangt dus ook een beetje af van die uitgever."
+   "uitleg": "Een goud-ETC is een belegging die de goudprijs volgt en die je op de beurs koopt. Daarbij ligt er echt goud in een kluis bij een bewaarder. Je bezit het goud niet zelf, maar een recht dat de prijs ervan volgt. Een ETC is een schuldbewijs van de uitgever, gedekt door het goud: je hangt dus ook een beetje af van die uitgever."
   },
   "V2": {
    "vraag": "Beschermt goud altijd tegen inflatie?",

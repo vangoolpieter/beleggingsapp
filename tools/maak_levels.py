@@ -236,7 +236,7 @@ C[11] = dict(
     sim=dict(type='goudcrisis', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])
 C[12] = dict(
-    start=emoji('🪙', 'Bitcoin', 'Een munt die op en neer stuitert'), badge='🌡️',
+    start=emoji('img/bitcoin.svg', 'Bitcoin', 'Een munt die op en neer stuitert'), badge='img/bitcoin.svg',
     beelden={1: {0: kaarten([('🖥️', 'Duizenden computers', 'houden samen bij wie wat heeft'), ('🔢', 'Maximaal 21 miljoen', 'er kunnen er nooit meer bestaan'), ('🪙', 'Zoals goud', 'geen winst, geen rente')],
                             'Wat is bitcoin?', opeenvolgend=True)},
              2: {0: {'type': 'lijnen', 'titel': 'De bitcoinprijs sinds 2015', 'log': True, 'series': [{'bron': 'bitcoin'}], 'xLabels': ['2015', '2020', '2026'], 'duur': 3000, 'markers': [

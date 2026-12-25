@@ -319,7 +319,7 @@
       "Ongeveer 15% per jaar"
      ],
      "juist": 1,
-     "uitleg": "Volgens het UBS Global Investment Returns Yearbook ongeveer 5% per jaar reële groei, met grote verschillen tussen periodes."
+     "uitleg": "Volgens een jaarlijks onderzoek van de Zwitserse bank UBS ongeveer 5% per jaar reële groei, met grote verschillen tussen periodes."
     },
     {
      "code": "T2-V6",
@@ -608,7 +608,7 @@
       "Obligaties en goud naast de aandelen van IWDA"
      ],
      "juist": 1,
-     "uitleg": "IMIE is nog breder gespreid, met meer landen en meer bedrijven."
+     "uitleg": "De wereldaandelen-ETF IMIE is nog breder gespreid, met meer landen en meer bedrijven."
     },
     {
      "code": "T4-V5",
@@ -744,7 +744,7 @@
       "Een belofte van een bank, zonder goud"
      ],
      "juist": 0,
-     "uitleg": "De ETC volgt de goudprijs en is gedekt door fysiek goud."
+     "uitleg": "De goud-ETC, een belegging die je op de beurs koopt, volgt de goudprijs en is gedekt door echt goud in een kluis."
     },
     {
      "code": "T5-V3",
@@ -900,7 +900,7 @@
       "Naar de overheid"
      ],
      "juist": 2,
-     "uitleg": "De transactiekost gaat naar de broker, de TER naar de beheerder."
+     "uitleg": "De transactiekost gaat naar de broker, de TER, de jaarlijkse kost van het fonds, naar de beheerder."
     },
     {
      "code": "T6-V3",
@@ -933,7 +933,7 @@
       "Omdat die door de broker terugbetaald wordt"
      ],
      "juist": 0,
-     "uitleg": "Wat je niet ziet, voelt niet als kost. Kijk daarom naar de TER voor je koopt."
+     "uitleg": "Wat je niet ziet, voelt niet als kost. Kijk daarom naar de TER, de jaarlijkse kost, voor je koopt."
     },
     {
      "code": "T6-V6",
@@ -987,7 +987,7 @@
       "Ongeveer 1 op de 10"
      ],
      "juist": 2,
-     "uitleg": "Volgens SPIVA deed in de VS ongeveer 9 op de 10 het slechter. In Europa is het beeld gelijkaardig."
+     "uitleg": "Volgens het SPIVA-onderzoek, dat fondsen met hun index vergelijkt, deed in de VS ongeveer 9 op de 10 het slechter. In Europa is het beeld gelijkaardig."
     },
     {
      "code": "T7-B3",
@@ -1066,7 +1066,7 @@
       "Het heeft geen invloed op de cijfers"
      ],
      "juist": 0,
-     "uitleg": "Dat heet overlevingsbias. SPIVA rekent opgedoekte fondsen wel mee."
+     "uitleg": "Dat heet overlevingsbias. Het SPIVA-onderzoek rekent opgedoekte fondsen wel mee."
     },
     {
      "code": "T7-V4",

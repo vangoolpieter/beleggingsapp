@@ -349,7 +349,7 @@
     "Bij de beleggingen die het voorbije jaar het meest stegen"
    ],
    "juist": 0,
-   "uitleg": "Elk fonds, elke ETF, ETC en ETP die aan particulieren verkocht wordt, heeft een essentiële-informatiedocument, kort EID (in het Engels KID). Daarin staan de risicoscore van 1 tot 7 en de kosten. Hoe meer de prijs de voorbije jaren schommelde, hoe hoger de score. Een spaarrekening heeft geen score, want het is geen belegging."
+   "uitleg": "Elk fonds, elke ETF, ETC en ETP (beleggingen die je op de beurs koopt) die aan particulieren verkocht wordt, heeft een essentiële-informatiedocument, kort EID (in het Engels KID). Daarin staan de risicoscore van 1 tot 7 en de kosten. Hoe meer de prijs de voorbije jaren schommelde, hoe hoger de score. Een spaarrekening heeft geen score, want het is geen belegging."
   },
   "V1": {
    "vraag": "Iemand koopt een wereldaandelen-ETF en een Nasdaq-100-ETF. Wat zegt dat over zijn spreiding?",

@@ -2,7 +2,7 @@
  "level": 12,
  "titel": "Bitcoin en speculatie",
  "badge": "Koel hoofd",
- "badgeIcoon": "🌡️",
+ "badgeIcoon": "img/bitcoin.svg",
  "duur": {
   "basis": 13,
   "verdieping": 16
@@ -11,7 +11,7 @@
  "start": {
   "visual": {
    "type": "emoji",
-   "icoon": "🪙",
+   "icoon": "img/bitcoin.svg",
    "titel": "Bitcoin",
    "tekst": "Een munt die op en neer stuitert"
   },

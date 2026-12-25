@@ -308,7 +308,7 @@
     "De transactiekost"
    ],
    "juist": 1,
-   "uitleg": "De TER gaat naar de fondsbeheerder, de transactiekost naar de broker, de beurstaks naar de overheid."
+   "uitleg": "De TER, de jaarlijkse kost van het fonds, gaat naar de fondsbeheerder, de transactiekost naar de broker, de beurstaks naar de overheid."
   },
   "V3": {
    "vraag": "Je broker rekent €3 per aankoop. Je koopt voor €50. Is dat veel of weinig?",
