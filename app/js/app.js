@@ -167,9 +167,11 @@ function leerpad() {
   const aantal = gekraakt();
   const kluisKaart = h('button', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left', width: '100%' }, onclick: kluis },
     h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%' } }, h('b', {}, 'Jouw kluis'), h('span', { class: 'klein' }, `${aantal} van 16 getallen gekraakt`)),
-    // Elk vakje is de badge van een level: in kleur als je hem al hebt
-    h('div', { class: 'badge-strip', style: { width: '100%' } }, st.levels.map((l) => h('span', { class: l.afgewerkt ? 'heb' : '', title: l.afgewerkt ? l.badge : `Level ${l.level}` },
-      l.afgewerkt ? (l.badgeIcoon || '🏅') : ''))));
+    // De code: elk gekraakt getal in kleur, de rest nog een vraagteken
+    h('div', { class: 'code-strip', style: { width: '100%' } }, Array.from({ length: 16 }, (_, i) => {
+      const c = st.code.find((x) => x.level === i + 1 && x.gekraakt);
+      return h('span', { class: c ? 'aan' : '' }, c ? String(c.getal) : '?');
+    })));
   const rijen = st.levels.map((l) => {
     const isNu = nu && l.level === nu.level;
     const beheerder = st.profiel?.rol === 'beheerder';
@@ -180,7 +182,7 @@ function leerpad() {
     return h('button', { class: `levelrij${isNu ? ' nu' : ''}${l.afgewerkt && !isNu ? ' af' : ''}${!open ? ' dicht' : ''}`, disabled: !open || undefined, onclick: () => openLevel(l.level) },
       h('span', { class: 'nr' }, open ? l.level : svg('slot', 16)),
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, l.titel), h('span', { class: 'sub' }, sub)),
-      l.afgewerkt ? h('span', { class: 'rechts' }, sterren(l.sterren || 0)) : null);
+      l.afgewerkt ? h('span', { class: 'rechts' }, h('span', { class: 'rij-badge', title: l.badge || '', 'aria-hidden': 'true' }, l.badgeIcoon || '🏅'), sterren(l.sterren || 0)) : null);
   });
   // De eindtest: open als alle 16 levels afgewerkt zijn (de beheerder kan hem altijd testen).
   const et = eindtestStand();

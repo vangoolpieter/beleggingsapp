@@ -441,3 +441,14 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .levelrij.af .naam { font-weight: 600; color: var(--zacht); }
 .levelrij.af .sub { color: var(--zachter); }
 .levelrij.af .rechts { opacity: .7; font-size: 13px; }
+
+/* Startpagina: de code in de kluiskaart */
+.code-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.code-strip span { aspect-ratio: 1; border-radius: 8px; background: var(--rand); display: grid; place-items: center;
+  font-size: 17px; font-weight: 800; color: var(--zachter); font-variant-numeric: tabular-nums; }
+.code-strip span.aan { background: var(--navy); color: var(--accent); }
+/* Leerpad: de verdiende badge naast de sterren */
+.levelrij .rechts { display: flex; align-items: center; gap: 8px; flex: none; }
+.levelrij .rij-badge { font-size: 20px; line-height: 1; letter-spacing: 0; }
+.levelrij.af .rechts { opacity: 1; }
+.levelrij.af .rechts > :not(.rij-badge) { opacity: .7; }
