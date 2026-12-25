@@ -2,7 +2,7 @@
  "level": 11,
  "titel": "Goud",
  "badge": "Goudzoeker",
- "badgeIcoon": "🥇",
+ "badgeIcoon": "🪙",
  "duur": {
   "basis": 13,
   "verdieping": 16
@@ -205,7 +205,7 @@
        {
         "icoon": "🥇",
         "titel": "Goud-ETC",
-        "tekst": "volgt de goudprijs · kleine jaarlijkse kost · risicoscore meestal 4 op 7"
+        "tekst": "volgt de goudprijs · kleine jaarlijkse kost · schommelt ongeveer even sterk als aandelen"
        },
        {
         "icoon": "🏦",

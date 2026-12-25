@@ -65,7 +65,7 @@
         "accent": true
        }
       ],
-      "titel": "Een obligatie van € 1.000 aan 3%",
+      "titel": "Een obligatie van € 1.000 aan 3%, op 5 jaar",
       "kolommen": 3,
       "opeenvolgend": true
      },
@@ -100,17 +100,17 @@
        {
         "icoon": "🏛️",
         "titel": "Sterk land",
-        "tekst": "AAA · lage rente"
+        "tekst": "veilig · lage rente"
        },
        {
         "icoon": "🏢",
         "titel": "Stabiel bedrijf",
-        "tekst": "A · iets hogere rente"
+        "tekst": "iets meer risico · iets hogere rente"
        },
        {
         "icoon": "🏚️",
         "titel": "Bedrijf met veel schulden",
-        "tekst": "BB · hogere rente"
+        "tekst": "meer risico · hogere rente"
        }
       ],
       "titel": "Aan wie leen je?",
@@ -272,7 +272,7 @@
    },
    "einde": {
     "id": "l10-sim-3",
-    "tekst": "Wie niet verkoopt, krijgt gewoon de afgesproken rente en op het einde zijn 1.000 euro terug. De waarde schommelt dus vooral voor wie tussendoor verkoopt."
+    "tekst": "Wie houdt, krijgt op het einde zijn 1.000 euro terug. Maar hij krijgt wel minder rente dan wie vandaag een nieuwe obligatie koopt. Dat verschil is ongeveer wat je obligatie vandaag minder waard is. Verkopen of houden: de gemiste rente betaal je hoe dan ook. Een obligatie-ETF koopt en verkoopt voortdurend obligaties, daarom zie je zijn waarde dalen als de rente stijgt."
    }
   },
   "enkelVerdieping": true

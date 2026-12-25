@@ -62,20 +62,23 @@ function staven(spec) {
   const hoogte = spec.hoogte || 120;
   const delen = spec.items.map((it) => {
     const balk = h('i', { class: it.accent ? 'accent' : it.kleur || '', style: { height: '4px', background: it.kleur ? kleurVan(it.kleur) : undefined } });
-    const lab = h('b', {}, spec.verborgenWaarden ? '' : (it.tekst ?? opmaak(it.waarde, spec.eenheid, spec.decimalen)));
+    const lab = h('b', {}, spec.statisch && !spec.verborgenWaarden ? (it.tekst ?? opmaak(it.waarde, spec.eenheid, spec.decimalen)) : '');
     return { it, balk, lab, el: h('div', { class: 'staaf' }, lab, balk, h('span', {}, it.label)) };
   });
   const zet = (aan) => delen.forEach((d, k) => {
     const doe = () => { if (!d.balk.isConnected) return; d.balk.style.height = `${Math.max(4, (Math.abs(d.it.waarde) / max) * hoogte)}px`; d.lab.textContent = d.it.tekst ?? opmaak(d.it.waarde, spec.eenheid, spec.decimalen); };
-    if (!aan) { d.balk.style.height = '4px'; if (spec.verborgenWaarden) d.lab.textContent = ''; return; }
+    if (!aan) { d.balk.style.height = '4px'; d.lab.textContent = ''; return; }
     if (spec.opeenvolgend) setTimeout(doe, k * (spec.tempo || 350)); else doe();
   });
+  const onder = spec.onder ? h('div', { class: 'rij' }, spec.onder.map((o) => h('div', { class: 'vakje' }, h('span', {}, o.label), h('b', {}, o.waarde)))) : null;
   const el = h('div', { class: 'kaart visual' }, kop(spec),
     h('div', { class: 'staven compact', style: { height: 'auto', minHeight: `${hoogte + 50}px`, paddingTop: '4px' } }, delen.map((d) => d.el)),
-    spec.onder ? h('div', { class: 'rij' }, spec.onder.map((o) => h('div', { class: 'vakje' }, h('span', {}, o.label), h('b', {}, o.waarde)))) : null,
+    onder,
     voet(spec));
   if (spec.statisch) { setTimeout(() => zet(true), 0); return el; }
-  return bewegend(el, () => { zet(false); setTimeout(() => zet(true), 60); });
+  onder?.classList.add('verborgen-zacht');
+  const duur = 60 + (spec.opeenvolgend ? delen.length * (spec.tempo || 350) : 600);
+  return bewegend(el, () => { zet(false); onder?.classList.add('verborgen-zacht'); setTimeout(() => zet(true), 60); setTimeout(() => onder?.classList.remove('verborgen-zacht'), duur); });
 }
 
 // Reeksen ophalen: rechtstreeks in de inhoud, of uit de koersbenaderingen.
@@ -180,7 +183,10 @@ function lijnen(spec) {
     [...markeringen, ...eindLabels].forEach((m) => { m.style.opacity = 0; setTimeout(() => { m.style.transition = 'opacity .4s'; m.style.opacity = 1; }, spec.duur || 2200); });
   };
   if (spec.statisch) return el;
-  return bewegend(el, teken);
+  // Vóór de start: enkel de assen; de lijnen en labels verschijnen pas als de animatie loopt.
+  paden.forEach((pd) => { pd.style.opacity = '0'; });
+  [...markeringen, ...eindLabels].forEach((m) => { m.style.opacity = 0; });
+  return bewegend(el, () => { paden.forEach((pd) => { pd.style.opacity = '1'; }); teken(); });
 }
 
 // Een teller die stap voor stap verspringt (bv. jaar per jaar).
@@ -309,7 +315,8 @@ function puntenwolk(spec) {
   const x = (v) => ml + (v / spec.xMax) * (W - ml - mr), y = (v) => mt + (1 - v / spec.yMax) * (H - mt - mb);
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', role: 'img', 'aria-label': spec.titel });
   svg.append(s('line', { x1: ml, x2: W - mr, y1: y(0), y2: y(0), stroke: 'var(--rand)' }), s('line', { x1: ml, x2: ml, y1: mt, y2: y(0), stroke: 'var(--rand)' }));
-  svg.append(s('line', { x1: x(0), y1: y(0), x2: x(spec.xMax), y2: y(spec.yMax), stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-dasharray': '5 5', opacity: 0.6 }));
+  const trend = s('line', { x1: x(0), y1: y(0), x2: x(spec.xMax), y2: y(spec.yMax), stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-dasharray': '5 5', opacity: 0, style: 'transition: opacity .6s' });
+  svg.append(trend);
   const ax = s('text', { x: W - mr, y: H - 6, 'font-size': 10, 'text-anchor': 'end', fill: 'var(--zacht)' }); ax.textContent = `${spec.xLabel} →`;
   const ay = s('text', { x: 4, y: mt + 4, 'font-size': 10, fill: 'var(--zacht)', transform: `rotate(90 4 ${mt + 4})` }); ay.textContent = `${spec.yLabel} →`;
   svg.append(ax, ay);
@@ -323,7 +330,12 @@ function puntenwolk(spec) {
   });
   const el = h('div', { class: 'kaart visual' }, kop(spec), svg,
     spec.buiten ? h('div', { class: 'klein', style: { fontWeight: 700 } }, `${spec.buiten.icoon} ${spec.buiten.tekst}`) : null, voet(spec));
-  return bewegend(el, () => { punten.forEach((g) => { g.style.opacity = 0; }); punten.forEach((g, k) => setTimeout(() => { g.style.opacity = 1; }, 250 + k * 450)); });
+  punten.forEach((g) => { g.style.opacity = 0; });
+  return bewegend(el, () => {
+    trend.setAttribute('opacity', 0); punten.forEach((g) => { g.style.opacity = 0; });
+    punten.forEach((g, k) => setTimeout(() => { g.style.opacity = 1; }, 250 + k * 450));
+    setTimeout(() => trend.setAttribute('opacity', 0.6), 250 + punten.length * 450);
+  });
 }
 
 // Het verloop van één waarde als verhaal: de lijn tekent zich stuk per stuk en stopt bij elke gebeurtenis,
@@ -640,7 +652,32 @@ function periodes(spec) {
   });
 }
 
-const BOUWSTENEN = { periodes, ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
+// Twee kassabonnen naast elkaar: de jaarrekening van twee beleggers. Regels verschijnen één voor één,
+// daarna de totalen, het verschil per jaar en wat dat na vele jaren wordt.
+function jaarrekening(spec) {
+  const bon = (k, cls) => {
+    const regels = k.regels.map(([l, w]) => h('div', { class: 'jr-regel' }, h('span', {}, l), h('b', {}, w)));
+    const totaal = h('div', { class: 'jr-regel jr-totaal' }, h('span', {}, 'Kosten dit jaar'), h('b', {}, k.totaal));
+    return { el: h('div', { class: `jr-bon ${cls}` }, h('div', { class: 'jr-kop' }, h('span', { 'aria-hidden': 'true' }, k.icoon), h('b', {}, k.naam)), ...regels, totaal), regels, totaal };
+  };
+  const L = bon(spec.links, 'goed'), R = bon(spec.rechts, 'duur');
+  const verschil = h('div', { class: 'jr-verschil' }, spec.verschil);
+  const later = h('div', { class: 'jr-later' }, spec.later);
+  const el = h('div', { class: 'kaart visual jaarrekening' }, kop(spec), h('div', { class: 'jr-bonnen' }, L.el, R.el), verschil, later, voet(spec));
+  const stappen = [];
+  for (let i = 0; i < Math.max(L.regels.length, R.regels.length); i++) stappen.push([L.regels[i], R.regels[i]].filter(Boolean));
+  stappen.push([L.totaal, R.totaal], [verschil], [later]);
+  const alles = stappen.flat();
+  const verberg = () => alles.forEach((x) => x.classList.add('verborgen-zacht'));
+  verberg();
+  let timers = [];
+  return bewegend(el, () => {
+    timers.forEach(clearTimeout); timers = []; verberg();
+    stappen.forEach((groep, k) => timers.push(setTimeout(() => { if (el.isConnected) groep.forEach((x) => x.classList.remove('verborgen-zacht')); }, 400 + k * 900)));
+  });
+}
+
+const BOUWSTENEN = { jaarrekening, periodes, ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {

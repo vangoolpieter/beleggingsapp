@@ -444,21 +444,33 @@ function beheerders(sim, ctx) {
 
 // ---------- Level 10: de rentewip (verdieping) ----------
 function rentewip(sim, ctx) {
-  let rente = 2, bewogen = new Set();
-  const waarde = h('div', { class: 'groot-getal' }); const uitleg = h('div', { class: 'klein', style: { textAlign: 'center' } });
-  const tijdlijn = h('div', { class: 'verhaal' });
+  // Twee wegen naast elkaar: vandaag verkopen (de prijs) of houden tot het einde (je € 1.000 terug + de rente).
+  // Onderaan de kern: wat je obligatie minder waard is, is ongeveer de rente die je mist tegenover een nieuwe.
+  let rente = 2, gehouden = false; const bewogen = new Set();
   const pv = (r) => { let v = 0; for (let t = 1; t <= 5; t++) v += 20 / (1 + r / 100) ** t; return v + 1000 / (1 + r / 100) ** 5; };
-  const reken = () => { waarde.textContent = e0(pv(rente)); uitleg.textContent = `Wat je obligatie waard is als je ze vandaag verkoopt, bij ${pct(rente)} rente op nieuwe obligaties.`; };
-  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld · obligatie van € 1.000, 5 jaar, 2% rente (€ 20 per jaar)'),
-    waarde, uitleg,
+  const prijs = h('div', { class: 'groot-getal', style: { fontSize: '28px' } }); const prijsSub = h('div', { class: 'klein' });
+  const houd = h('div', { class: 'groot-getal', style: { fontSize: '28px' } }, '€ 1.100'); const houdSub = h('div', { class: 'klein' }, '5 × € 20 + je € 1.000 terug');
+  const nieuwRij = h('div', { class: 'klein', style: { fontWeight: 700 } });
+  const kern = h('div', { class: 'melding' });
+  const houdVak = h('div', { class: 'vakje rw-vak verborgen-zacht' }, h('span', { class: 'label' }, 'Houden tot het einde'), houd, houdSub, nieuwRij);
+  const knopHoud = h('button', { class: 'knop tweede klein-knop', onclick: () => { gehouden = true; houdVak.classList.remove('verborgen-zacht'); knopHoud.remove(); reken(); ctx.zeg('einde'); } }, 'Houden tot het einde');
+  const reken = () => {
+    const p = pv(rente), d = Math.round(p - 1000), nieuw = 10 * rente, mis = 5 * nieuw - 100;
+    prijs.textContent = e0(p); prijs.style.color = d < 0 ? 'var(--fout)' : d > 0 ? 'var(--juist)' : '';
+    prijsSub.textContent = d === 0 ? 'evenveel als je betaalde' : `${e0(Math.abs(d))} ${d < 0 ? 'minder' : 'meer'} dan je betaalde`;
+    nieuwRij.textContent = `Een nieuwe aan ${pct(rente)}: 5 × ${e0(nieuw)} + € 1.000 = ${e0(1000 + 5 * nieuw)}`;
+    kern.style.background = !gehouden ? 'var(--spoor)' : mis > 0 ? 'var(--fout-zacht)' : mis < 0 ? 'var(--juist-zacht)' : 'var(--spoor)';
+    kern.textContent = !gehouden ? 'Schuif de rente en kijk wat je obligatie vandaag opbrengt als je ze verkoopt.'
+      : mis > 0 ? `Houden of verkopen: je mist ${e0(mis)} rente tegenover een nieuwe obligatie. Daarom is de jouwe vandaag ongeveer ${e0(-d)} minder waard.`
+        : mis < 0 ? `Jouw obligatie geeft ${e0(-mis)} meer rente dan een nieuwe. Daarom is ze vandaag ongeveer ${e0(d)} meer waard.`
+          : 'Een nieuwe obligatie geeft evenveel rente als de jouwe. Daarom is ze vandaag nog € 1.000 waard.';
+  };
+  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld · jouw obligatie: € 1.000, 5 jaar, 2% rente (€ 20 per jaar)'),
     schuif({ label: 'Rente op nieuwe obligaties', min: 0, max: 6, stap: 0.5, waarde: rente, toon: (v) => pct(v), opWijzig: (v) => {
       bewogen.add(v > 2 ? 'op' : v < 2 ? 'neer' : 'gelijk'); rente = v; reken(); if (bewogen.has('op') && bewogen.has('neer')) ctx.zeg('naSchuiven');
     } }),
-    h('button', { class: 'knop tweede klein-knop', onclick: () => {
-      tijdlijn.replaceChildren(h('div', { class: 'kaartjes', style: { gridTemplateColumns: 'repeat(5, 1fr)' } },
-        [1, 2, 3, 4, 5].map((j) => h('div', { class: 'vakje kaartje' }, h('b', {}, `Jaar ${j}`), h('span', {}, j === 5 ? '€ 20 + € 1.000' : '€ 20')))));
-      ctx.zeg('einde');
-    } }, 'Houden tot het einde'), tijdlijn);
+    h('div', { class: 'rw-wegen' }, h('div', { class: 'vakje rw-vak' }, h('span', { class: 'label' }, 'Vandaag verkopen'), prijs, prijsSub), houdVak),
+    knopHoud, kern);
   reken();
   return el;
 }

@@ -130,7 +130,7 @@ C[5] = dict(
                      'xLabels': ['2006', '2015', '2025'], 'duur': 3000, 'markers': [
                          {'positie': pos(37, n240), 'label': '2008', 'tekst': '2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in juni 2007 tot februari 2009: ongeveer de helft lager. Pas in maart 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau.'},
                          {'positie': pos(170, n240), 'label': '2020', 'tekst': '2020, corona: winkels en fabrieken gingen dicht en niemand wist hoe lang het zou duren. In een paar weken ongeveer een derde lager. Binnen het jaar was het oude niveau terug.'},
-                         {'positie': pos(200, n240), 'label': '2022', 'tekst': '2022, inflatie: de prijzen stegen snel, onder meer door dure energie, en de centrale banken verhoogden daarom snel de rente. Over het hele jaar ongeveer 13% lager. Halfweg 2023, anderhalf jaar na de top van eind 2021, stond de koers terug op het oude niveau.'}], 'voetnoot': BENADERING},
+                         {'positie': pos(200, n240), 'label': '2022', 'tekst': '2022, inflatie: de prijzen stegen snel, onder meer door dure energie, en daarom ging de rente snel omhoog. Over het hele jaar ongeveer 13% lager. Halfweg 2023, anderhalf jaar na de top van eind 2021, stond de koers terug op het oude niveau.'}], 'voetnoot': BENADERING},
                  3: {'type': 'bereik', 'titel': 'Slechtste en beste rendement per jaar, naargelang je belegd bleef', 'eenheid': '%', 'items': [
                      {'label': '1 jaar', 'min': -39, 'max': 47}, {'label': '5 jaar', 'min': -3, 'max': 28}, {'label': '10 jaar', 'min': -1, 'max': 19}, {'label': '20 jaar', 'min': 6, 'max': 17}],
                      'voetnoot': 'S&P 500 met dividenden, in dollar, 1950–2021. Bron: J.P. Morgan Asset Management, Guide to the Markets. Het verleden is geen garantie.'},
@@ -212,8 +212,8 @@ C[9] = dict(
 C[10] = dict(
     start=emoji('📝', 'Ik beloof terug te betalen'), badge='📜',
     beelden={1: {0: kaarten([('↗️', 'Jaar 0', '− € 1.000: je leent uit'), ('💶', 'Jaar 1', '+ € 30'), ('💶', 'Jaar 2', '+ € 30'), ('💶', 'Jaar 3', '+ € 30'), ('💶', 'Jaar 4', '+ € 30'),
-                             {'icoon': '🎉', 'titel': 'Jaar 5', 'tekst': '+ € 30 en je € 1.000 terug', 'accent': True}], 'Een obligatie van € 1.000 aan 3%', kolommen=3, opeenvolgend=True)},
-             2: {0: kaarten([('🏛️', 'Sterk land', 'AAA · lage rente'), ('🏢', 'Stabiel bedrijf', 'A · iets hogere rente'), ('🏚️', 'Bedrijf met veel schulden', 'BB · hogere rente')], 'Aan wie leen je?',
+                             {'icoon': '🎉', 'titel': 'Jaar 5', 'tekst': '+ € 30 en je € 1.000 terug', 'accent': True}], 'Een obligatie van € 1.000 aan 3%, op 5 jaar', kolommen=3, opeenvolgend=True)},
+             2: {0: kaarten([('🏛️', 'Sterk land', 'veilig · lage rente'), ('🏢', 'Stabiel bedrijf', 'iets meer risico · iets hogere rente'), ('🏚️', 'Bedrijf met veel schulden', 'meer risico · hogere rente')], 'Aan wie leen je?',
                             opeenvolgend=True, voetnoot='Meer kans dat je je geld niet terugkrijgt → meer rente.')},
              3: {0: {'type': 'lijnen', 'titel': '€ 100 over 10 jaar', 'yAs': '€', 'eindWaarde': True, 'series': [{'naam': 'wereldaandelen', 'punten': cum(WJ)}, {'naam': 'wereldobligaties', 'punten': cum(OJ), 'kleur': 'navy'}],
                      'xLabels': ['2015', '2020', '2025'], 'voetnoot': BENADERING}},
@@ -221,7 +221,7 @@ C[10] = dict(
     sim=dict(type='rentewip', sleutels={'Coach bij de start': 'start', 'Coach na het schuiven': 'naSchuiven', 'Coach op het einde': 'einde'}),
     fixes=[])
 C[11] = dict(
-    start=emoji('🥇', 'Al duizenden jaren gewild'), badge='🥇',
+    start=emoji('🥇', 'Al duizenden jaren gewild'), badge='🪙',
     beelden={1: {0: vergelijk(('🏭', 'Een bedrijf', ['maakt producten', 'maakt winst, betaalt soms dividend']), ('🥇', 'Goud', ['ligt stil in een kluis', 'geen winst, geen rente']), 'Werkt het?')},
              2: {0: {'type': 'plusmin', 'titel': 'Wereldaandelen en goud in drie jaren', 'eenheid': '%',
                      'reeksen': [{'naam': 'wereldaandelen', 'kleur': 'navy'}, {'naam': 'goud', 'kleur': 'accent'}],
@@ -231,7 +231,7 @@ C[11] = dict(
                      {'positie': pos(10, 47), 'label': '1980–2000', 'tekst': '1980–2000: twintig jaar na de top was goud nog ongeveer een derde waard. Wie op de top kocht, wachtte meer dan 25 jaar.'},
                      {'positie': pos(45, 47), 'label': '2024–2026', 'tekst': '2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager.'}],
                      'voetnoot': 'Goudprijs, benadering op basis van jaarcijfers.'}},
-             4: {0: kaarten([('🥇', 'Goud-ETC', 'volgt de goudprijs · kleine jaarlijkse kost · risicoscore meestal 4 op 7'), ('🏦', 'Bij een bewaarder', 'echte goudstaven in een kluis')], 'Goud zonder goudstaaf')}},
+             4: {0: kaarten([('🥇', 'Goud-ETC', 'volgt de goudprijs · kleine jaarlijkse kost · schommelt ongeveer even sterk als aandelen'), ('🏦', 'Bij een bewaarder', 'echte goudstaven in een kluis')], 'Goud zonder goudstaaf')}},
     sim=dict(type='goudcrisis', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])
 C[12] = dict(
@@ -274,7 +274,13 @@ C[15] = dict(
              2: {0: staven('Winst bij verkoop in één jaar: € 12.000', [{'label': 'vrijgesteld', 'waarde': 10000, 'kleur': 'juist'}, {'label': 'belast aan 10%', 'waarde': 2000, 'kleur': 'fout'}],
                            eenheid='€', onder=[{'label': 'belasting', 'waarde': '€ 200'}])},
              3: {0: vergelijk(('💶', 'Uitkerende ETF', ['dividend op je rekening', '30% roerende voorheffing']), ('❄️', 'Kapitaliserende ETF', ['dividend terug in het mandje', 'geen roerende voorheffing'], True), 'Wat gebeurt er met het dividend?')},
-             4: {0: 'samHanne'}},
+             4: {0: 'samHanne',
+                 3: {'type': 'jaarrekening', 'titel': 'Jaarrekening van een beurshobby',
+                     'links': {'icoon': '🌴', 'naam': 'Hangmat', 'regels': [['Kost van de ETF (0,2%)', '€ 20'], ['Kopen en verkopen', '€ 0']], 'totaal': '€ 20'},
+                     'rechts': {'icoon': '🎯', 'naam': 'Hobby', 'regels': [['Beurstaks op 12 aankopen', '€ 42'], ['Beurstaks op 12 verkopen', '€ 42'], ['Broker: 24 orders à € 2', '€ 48']], 'totaal': '€ 132'},
+                     'verschil': 'De hobby kost € 112 per jaar meer',
+                     'later': 'Na 20 jaar: ongeveer € 7.100 minder',
+                     'voetnoot': 'Elk € 10.000 belegd · elke maand een aandeel van € 1.000 wisselen · beurstaks 0,35% · 7% per jaar vóór kosten, beiden even goed als de markt.'}}},
     sim=None,
     fixes=[])
 C[16] = dict(

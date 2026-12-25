@@ -10,7 +10,7 @@ const s = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag); f
 let teller = 0;
 
 export function maakWiel({ start = 0, aan = 0, onWijzig, alleenTonen = false, knoppen = true, doel = null, onJuist } = {}) {
-  // doel: zodra het wiel op dit getal staat, valt het meteen vast (onJuist)
+  // doel: blijft het wiel 1 seconde op dit getal staan, dan valt het vast (onJuist)
   let waarde = start;
   let vast = alleenTonen;
   const id = `w${++teller}`;
@@ -78,8 +78,13 @@ export function maakWiel({ start = 0, aan = 0, onWijzig, alleenTonen = false, kn
     getal.textContent = String(waarde).padStart(2, '0');
     if (bericht) onWijzig?.(waarde);
     if (bericht && navigator.vibrate) try { navigator.vibrate(4); } catch { /* niet overal */ }
-    if (bericht && doel !== null && waarde === doel && !vast) { vast = true; onJuist?.(); }
+    // Op het juiste getal: pas vastzetten als het wiel er 1 seconde blijft staan. Draai je erover, dan gebeurt er niets.
+    if (bericht && doel !== null && !vast) {
+      clearTimeout(wachtVast);
+      if (waarde === doel) wachtVast = setTimeout(() => { if (!vast && waarde === doel && svg.isConnected) { vast = true; onJuist?.(); } }, 1000);
+    }
   };
+  let wachtVast = null;
   // Stap voor stap draaien, zodat je het juiste getal nooit overslaat.
   const stappen = (n) => { const r = Math.sign(n); for (let k = 0; k < Math.abs(n) && !vast; k++) zet(waarde + r); };
 

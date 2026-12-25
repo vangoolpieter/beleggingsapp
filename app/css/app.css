@@ -479,3 +479,24 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .badges.groot .badge-tegel { padding: 10px 4px; gap: 4px; }
 .badges.groot .badge-icoon { font-size: 28px; }
 .badges.groot small { font-size: 12px; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+
+/* Jaarrekening van een beurshobby (level 15) */
+.jr-bonnen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.jr-bon { display: flex; flex-direction: column; gap: 5px; padding: 8px 9px; border-radius: 12px; background: var(--paneel);
+  border-top: 4px solid var(--rand); font-size: 12.5px; }
+.jr-bon.goed { border-top-color: var(--juist); }
+.jr-bon.duur { border-top-color: var(--fout); }
+.jr-kop { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.jr-regel { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; line-height: 1.25; transition: opacity .4s; }
+.jr-regel span { color: var(--zacht); }
+.jr-regel b { white-space: nowrap; }
+.jr-totaal { border-top: 1.5px dashed var(--rand); padding-top: 6px; margin-top: auto; font-size: 14px; }
+.jr-totaal span { color: var(--tekst); font-weight: 700; }
+.jr-bon.goed .jr-totaal b { color: var(--juist); }
+.jr-bon.duur .jr-totaal b { color: var(--fout); }
+.jr-verschil { text-align: center; font-weight: 800; font-size: 15px; padding: 6px; border-radius: 10px; background: var(--fout-zacht); color: var(--fout); transition: opacity .4s; }
+.jr-later { text-align: center; font-weight: 700; font-size: 14px; transition: opacity .4s; }
+/* Rentewip (level 10): verkopen tegenover houden */
+.rw-wegen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rw-vak { display: flex; flex-direction: column; gap: 3px; text-align: center; align-items: center; transition: opacity .4s; }
+.rw-vak .label { font-size: 12px; font-weight: 800; }

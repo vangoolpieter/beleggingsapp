@@ -25,7 +25,8 @@ export function pasIn(slot) {
   const meet = () => {
     if (!binnen.isConnected) { ro.disconnect(); return; }
     const plaats = slot.clientHeight, nodig = binnen.scrollHeight;
-    const s = nodig > plaats ? Math.max(0.62, plaats / nodig) : 1;
+    // Lange overzichten (zoals de afsluiting) schalen niet: daar scroll je, zodat de tekst leesbaar blijft.
+    const s = nodig > plaats && !binnen.querySelector('[data-scrollen]') ? Math.max(0.62, plaats / nodig) : 1;
     binnen.style.transform = s < 1 ? `scale(${s.toFixed(3)})` : '';
     slot.classList.toggle('scrolt', nodig * s > plaats + 1);
   };
@@ -393,7 +394,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const extraLaag = st.extraTotaal && st.extraJuist < st.extraTotaal / 2;
     const gedaan = levels.filter((l) => l.afgewerkt || l.level === L.level).length;
     const foutTekst = h('p', { class: 'fout-tekst' }, 'Je resultaat kon nog niet bewaard worden. Zorg voor internet en tik op Verder.');
-    P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
+    P.zetSlot(h('div', { 'data-scrollen': '', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
       h('div', { class: 'kaart feest', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' } },
         h('div', { style: { fontSize: '36px', lineHeight: 1 } }, L.badgeIcoon && L.badgeIcoon !== 'mandje' ? L.badgeIcoon : '🧺'),
         h('span', { class: 'label' }, 'Badge behaald'), h('h2', {}, L.badge)),
@@ -401,7 +402,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       // Alle badges: wat je al hebt in kleur, wat nog komt in grijs
       h('div', { class: 'kaart badges-overzicht' },
         h('div', { style: { display: 'flex', justifyContent: 'space-between' } }, h('b', {}, 'Jouw badges'), h('span', { class: 'klein' }, `${gedaan} van 16`)),
-        h('div', { class: 'badges' }, levels.map((l) => {
+        h('div', { class: 'badges groot' }, levels.map((l) => {
           const heb = l.afgewerkt || l.level === L.level;
           return h('div', { class: `badge-tegel${heb ? ' heb' : ''}${l.level === L.level ? ' nieuw' : ''}`, title: heb ? l.badge : `Level ${l.level}` },
             h('span', { class: 'badge-icoon', 'aria-hidden': 'true' }, heb ? (l.badgeIcoon || '🏅') : '🔒'),

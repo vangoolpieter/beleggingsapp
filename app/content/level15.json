@@ -190,9 +190,58 @@
       {
        "id": "l15-b4-3",
        "tekst": "En dan gingen we er nog van uit dat Sam even goed kiest als de markt. Je zag al dat zelfs de meeste experts de markt niet verslaan. Rustig laten staan is dus niet lui. Het is vaak de beste keuze."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "jaarrekening",
+      "titel": "Jaarrekening van een beurshobby",
+      "links": {
+       "icoon": "🌴",
+       "naam": "Hangmat",
+       "regels": [
+        [
+         "Kost van de ETF (0,2%)",
+         "€ 20"
+        ],
+        [
+         "Kopen en verkopen",
+         "€ 0"
+        ]
+       ],
+       "totaal": "€ 20"
       },
+      "rechts": {
+       "icoon": "🎯",
+       "naam": "Hobby",
+       "regels": [
+        [
+         "Beurstaks op 12 aankopen",
+         "€ 42"
+        ],
+        [
+         "Beurstaks op 12 verkopen",
+         "€ 42"
+        ],
+        [
+         "Broker: 24 orders à € 2",
+         "€ 48"
+        ]
+       ],
+       "totaal": "€ 132"
+      },
+      "verschil": "De hobby kost € 112 per jaar meer",
+      "later": "Na 20 jaar: ongeveer € 7.100 minder",
+      "voetnoot": "Elk € 10.000 belegd · elke maand een aandeel van € 1.000 wisselen · beurstaks 0,35% · 7% per jaar vóór kosten, beiden even goed als de markt."
+     },
+     "coach": [
       {
        "id": "l15-b4-4",
+       "tekst": "Kijk nu naar beleggen als hobby. Stel: je hebt 10.000 euro. De hobbybelegger wisselt elke maand een aandeel van 1.000 euro: één keer verkopen en één keer kopen. De hangmatbelegger heeft een wereld-ETF en laat die staan. Op het einde van het jaar maken ze allebei de rekening. De hobby kost ongeveer 110 euro per jaar meer. Na 20 jaar, met de rentesneeuwbal van de kosten, is dat ongeveer 7.000 euro minder. En dan rekenden we nog met een hobbybelegger die even goed kiest als de markt. Een hobby mag geld kosten, maar het is goed om te weten hoeveel."
+      },
+      {
+       "id": "l15-b4-5",
        "tekst": "De onderzoekers Barber en Odean bekeken de rekeningen van tienduizenden Amerikaanse beleggers. Het vijfde dat het meest kocht en verkocht, haalde per jaar ruim 6 procentpunt minder dan de markt. Vaak handelen kostte hen dus veel.",
        "verdieping": true
       }
