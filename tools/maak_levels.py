@@ -205,7 +205,7 @@ C[9] = dict(
                                ['Hert', 'Egel', 'Uil', 'Haas', 'Pinguïn', 'Panda', 'Kat', 'Vos', 'Wolf', 'Beer'],
                                ['Egel', 'Wolf', 'Panda', 'Kat', 'Vos', 'Hert', 'Beer', 'Uil', 'Haas', 'Pinguïn']],
                      'markt': [12, -4, 18, 7, 9]}},
-             3: {0: kaarten([('🌍', 'Brede ETF’s'), ('📅', 'Regelmatig bijleggen'), ('🙉', 'Niet verkopen door nieuws'), ('⏳', 'Tijd')], '🌴 De hangmatbelegger', kolommen=2, opeenvolgend=True)}},
+             3: {0: kaarten([('🌍', 'Brede ETF’s'), ('📅', 'Regelmatig bijleggen'), ('🙉', 'Niet verkopen door nieuws'), ('⏳', 'Vele jaren laten groeien')], '🌴 De hangmatbelegger', kolommen=2, opeenvolgend=True)}},
     sim=dict(type='beheerders', start='Tien beheerders en de index starten elk met 1.000 euro. Kijk hoe ze het jaar na jaar doen.',
              sleutels={'Coach bij de pauze': 'pauze', 'Coach op het einde': 'einde'}),
     fixes=[])
