@@ -413,7 +413,7 @@ function beheerders(sim, ctx) {
   };
   const teken = () => {
     const rij = (naam, v, cls = '') => h('div', { class: `beheerder ${cls}` }, h('span', {}, naam), h('b', {}, e0(v)));
-    tabel.replaceChildren(rij('📈 Index (0,2% kost)', st.index, 'index'), ...BEHEERDERS.map((n, i) => rij(n, st.ben[i], `${st.ben[i] > st.index ? 'boven' : ''} ${st.keuze === i ? 'jouw' : ''}`)));
+    tabel.replaceChildren(rij('📈 Index (0,2% kost)', st.index, 'index'), ...BEHEERDERS.map((n, i) => rij(n, st.ben[i], `${st.jaar === 0 ? '' : st.ben[i] > st.index ? 'boven' : 'onder'} ${st.keuze === i ? 'jouw' : ''}`)));
     melding.textContent = `Jaar ${st.jaar} van 10`;
   };
   const loop = () => {

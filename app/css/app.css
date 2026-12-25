@@ -469,3 +469,7 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .pd-groot b { font-size: 36px; color: var(--juist); line-height: 1; margin-right: 2px; }
 .pd-uitleg { font-size: 14px; line-height: 1.3; }
 .levelrij .rij-badge { font-size: 24px; }
+.beheerder.onder { background: var(--fout-zacht); }
+.beheerder.onder b { color: var(--fout); }
+.beheerder.boven { background: var(--juist-zacht); }
+.beheerder.boven b { color: var(--juist); }
