@@ -177,7 +177,7 @@ function leerpad() {
     const open = l.afgewerkt || (isNu && l.beschikbaar) || (beheerder && l.klaar);
     const sub = (l.afgewerkt ? 'Afgewerkt' : isNu ? (l.beschikbaar ? 'Nu aan de beurt' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
       + (beheerder && l.test ? ' · nog niet vrijgegeven, zonder stem' : '');
-    return h('button', { class: `levelrij${isNu ? ' nu' : ''}${!open ? ' dicht' : ''}`, disabled: !open || undefined, onclick: () => openLevel(l.level) },
+    return h('button', { class: `levelrij${isNu ? ' nu' : ''}${l.afgewerkt && !isNu ? ' af' : ''}${!open ? ' dicht' : ''}`, disabled: !open || undefined, onclick: () => openLevel(l.level) },
       h('span', { class: 'nr' }, open ? l.level : svg('slot', 16)),
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, l.titel), h('span', { class: 'sub' }, sub)),
       l.afgewerkt ? h('span', { class: 'rechts' }, sterren(l.sterren || 0)) : null);

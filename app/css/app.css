@@ -434,3 +434,10 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .rl-pct.neg { color: var(--fout); }
 .rl-teller { font-size: 14px; min-height: 2.5em; line-height: 1.25; }
 .rl-teller b { color: #f5c542; }
+
+/* Afgewerkte levels in het leerpad: rustiger, zodat het volgende level opvalt */
+.levelrij.af { background: transparent; border-color: var(--rand); box-shadow: none; padding: 10px 16px; }
+.levelrij.af .nr { width: 30px; height: 30px; border-radius: 9px; background: var(--spoor); color: var(--zacht); font-size: 14px; }
+.levelrij.af .naam { font-weight: 600; color: var(--zacht); }
+.levelrij.af .sub { color: var(--zachter); }
+.levelrij.af .rechts { opacity: .7; font-size: 13px; }
