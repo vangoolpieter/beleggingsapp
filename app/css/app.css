@@ -500,3 +500,6 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .rw-wegen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .rw-vak { display: flex; flex-direction: column; gap: 3px; text-align: center; align-items: center; transition: opacity .4s; }
 .rw-vak .label { font-size: 12px; font-weight: 800; }
+
+/* Uitleg bij een rood bolletje: groot en goed leesbaar */
+.grafiek-info.laag { font-size: 17px; line-height: 1.45; font-weight: 600; padding: 16px 40px 16px 16px; display: flex; align-items: safe center; }
