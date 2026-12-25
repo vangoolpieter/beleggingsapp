@@ -478,19 +478,36 @@ function rentewip(sim, ctx) {
 // ---------- Level 11: een crisisjaar met en zonder goud (verdieping) ----------
 const CRISIS = { 2008: [-37.6, 11], 2013: [21.2, -31], 2022: [-12.8, 6] };
 function goudcrisis(sim, ctx) {
+  // Twee portefeuilles naast elkaar (zonder goud | met goud), het verschil in het midden.
   let goud = 20, jaar = null; const gezien = new Set();
-  const uit = h('div', { class: 'melding', style: { background: 'var(--spoor)' } }, 'Kies een jaar.');
+  const zonderW = h('b', { class: 'groot-getal', style: { fontSize: '24px' } }, '–'), zonderSub = h('div', { class: 'klein' }, '100% aandelen');
+  const metW = h('b', { class: 'groot-getal', style: { fontSize: '24px' } }, '–'), metSub = h('div', { class: 'klein' });
+  const verschil = h('b', { class: 'verschil-getal' }, '');
+  const jaarUitleg = h('div', { class: 'klein', style: { textAlign: 'center', minHeight: '1.3em' } }, 'Kies een jaar.');
+  const kleur = (d) => (d > 0 ? 'var(--juist)' : d < 0 ? 'var(--fout)' : '');
   const reken = () => {
+    metSub.textContent = `${100 - goud}% aandelen · ${goud}% goud`;
     if (!jaar) return;
-    const [a, g] = CRISIS[jaar]; const v = 1000 * ((1 - goud / 100) * (1 + a / 100) + goud / 100 * (1 + g / 100));
-    const zonder = 1000 * (1 + a / 100);
-    uit.textContent = `${jaar}: met ${goud}% goud wordt € 1.000 → ${e0(v)}. Zonder goud: ${e0(zonder)}. (aandelen ${pct(a)}, goud ${pct(g, 0)})`;
+    const [a, g] = CRISIS[jaar];
+    const zonder = 1000 * (1 + a / 100), met = 1000 * ((1 - goud / 100) * (1 + a / 100) + goud / 100 * (1 + g / 100));
+    zonderW.textContent = e0(zonder); zonderW.style.color = kleur(zonder - 1000);
+    metW.textContent = e0(met); metW.style.color = kleur(met - 1000);
+    const d = Math.round(met - zonder);
+    verschil.textContent = d === 0 ? '€ 0' : `${d > 0 ? '+' : '−'}${e0(Math.abs(d))}`; verschil.style.color = kleur(d);
+    jaarUitleg.textContent = `${jaar}: aandelen ${pct(a)}, goud ${pct(g, 0)} · start € 1.000`;
     gezien.add(`${jaar}-${goud}`); if (gezien.size >= 3) ctx.zeg('naPaarKeer');
   };
   const jaren = Object.keys(CRISIS).map((j) => h('button', { class: 'chip', onclick: (e) => { jaar = j; jaren.forEach((b) => b.classList.toggle('gekozen', b === e.currentTarget)); reken(); } }, j));
-  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Het verleden is geen belofte voor de toekomst · cijfers in euro, afgerond'),
+  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Het verleden is geen belofte voor de toekomst · cijfers in euro, afgerond'),
     schuif({ label: 'Deel in goud', min: 0, max: 50, stap: 10, waarde: goud, toon: (v) => `${v}%`, opWijzig: (v) => { goud = v; reken(); } }),
-    h('div', { class: 'chips' }, jaren), uit);
+    h('div', { class: 'chips' }, jaren),
+    h('div', { class: 'rij-verschil' },
+      h('div', { class: 'vakje rw-vak' }, h('span', { class: 'label' }, 'Zonder goud'), zonderW, zonderSub),
+      h('div', { class: 'verschil' }, h('span', { class: 'klein' }, 'verschil'), verschil),
+      h('div', { class: 'vakje rw-vak' }, h('span', { class: 'label' }, 'Met goud'), metW, metSub)),
+    jaarUitleg);
+  reken();
+  return el;
 }
 
 // ---------- Level 12: wanneer stap je in? ----------

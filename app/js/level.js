@@ -504,27 +504,56 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
 
   // Terugblik (level 2 en verder): 2 vragen uit eerdere levels, die niet meetellen.
   // Eén uit het vorige level en één uit een ouder level, zodat oudere leerstof terugkomt.
+  // De herhaling bij de start: vanaf level 4 drie vragen, anders twee. Eén uit het vorige level, de rest uit
+  // de oudere levels die tot nu toe het minst herhaald werden, zodat elk level evenveel terugkomt.
+  // Binnen een level: eerst wat je eerder fout had, dan wat je het langst niet zag. Wie de verdieping volgt,
+  // kan ook verdiepingsvragen krijgen. Telt niet mee voor de score.
   async function terugblik() {
     st.fase = 1;
+    const metV = profiel.niveau === 'verdieping';
     const pool = [];
     for (let n = 1; n < L.level; n++) {
       try {
         const inh = await fetch(`content/level${n}.json`).then((r) => r.json());
-        for (const [c, v] of Object.entries(inh.vragen)) if (c.startsWith('B')) pool.push({ n, c, v });
+        for (const [c, v] of Object.entries(inh.vragen)) if (c.startsWith('B') || (metV && c.startsWith('V'))) pool.push({ n, c, v, sleutel: `L${n}-${c}` });
       } catch { /* offline: dan minder keuze */ }
     }
-    const kies = (lijst) => lijst[Math.floor(Math.random() * lijst.length)];
+    const historiek = await data.laadAntwoorden(gebruiker.id).catch(() => []);
+    // Per vraag: hoe vaak herhaald, wanneer laatst gezien (volgnummer) en of het laatste antwoord fout was.
+    const info = {}; const perLevel = {};
+    historiek.forEach((r, k) => {
+      const sleutel = r.soort === 'terugblik' ? r.vraag : `L${r.level}-${r.vraag}`;
+      const i = (info[sleutel] ||= { herhaald: 0, laatst: -1, fout: false });
+      i.laatst = k; if (r.juist !== null && r.juist !== undefined) i.fout = r.juist === false;
+      if (r.soort === 'terugblik') { i.herhaald++; const n = Number(r.vraag.slice(1).split('-')[0]); perLevel[n] = (perLevel[n] || 0) + 1; }
+    });
+    const gezien = (q) => info[q.sleutel] || { herhaald: 0, laatst: -1, fout: false };
+    const kiesUit = (lijst) => { // fout eerst, dan minst herhaald, dan het langst geleden gezien; gelijk = toeval
+      const r = lijst.map((q) => ({ q, t: Math.random() }));
+      r.sort((x, y) => (gezien(y.q).fout - gezien(x.q).fout) || (gezien(x.q).herhaald - gezien(y.q).herhaald) || (gezien(x.q).laatst - gezien(y.q).laatst) || (x.t - y.t));
+      return r[0]?.q;
+    };
+    const aantal = L.level >= 4 ? 3 : 2;
     const gekozen = [];
-    const vorig = pool.filter((q) => q.n === L.level - 1); const ouder = pool.filter((q) => q.n < L.level - 1);
-    if (vorig.length) gekozen.push(kies(vorig));
-    const rest = (ouder.length ? ouder : pool).filter((q) => !gekozen.includes(q));
-    if (rest.length) gekozen.push(kies(rest));
+    const neem = (q) => { if (!q) return; gekozen.push(q); perLevel[q.n] = (perLevel[q.n] || 0) + 1; };
+    neem(kiesUit(pool.filter((q) => q.n === L.level - 1)));
+    while (gekozen.length < aantal) {
+      const vrij = pool.filter((q) => !gekozen.includes(q));
+      if (!vrij.length) break;
+      const ouder = vrij.filter((q) => q.n < L.level - 1);
+      const bron = ouder.length ? ouder : vrij;
+      const levelsHier = [...new Set(bron.map((q) => q.n))].filter((n) => !gekozen.some((g) => g.n === n) || bron.every((q) => gekozen.some((g) => g.n === q.n)));
+      const minst = Math.min(...levelsHier.map((n) => perLevel[n] || 0));
+      const kandidaten = levelsHier.filter((n) => (perLevel[n] || 0) === minst);
+      const n = kandidaten[Math.floor(Math.random() * kandidaten.length)];
+      neem(kiesUit(bron.filter((q) => q.n === n)));
+    }
     const vragen = schud(gekozen);
     let i = 0;
     const volgende = () => {
       if (i >= vragen.length) return alleBlokjes(naBlokjes);
       const q = vragen[i++];
-      vraag(`L${q.n}-${q.c}`, 'terugblik', volgende, { ...q.v, uitleg: zonderVerwijzing(q.v.uitleg) });
+      vraag(q.sleutel, 'terugblik', volgende, { ...q.v, uitleg: zonderVerwijzing(q.v.uitleg) });
     };
     lesPagina([L.terugblik], volgende);
   }

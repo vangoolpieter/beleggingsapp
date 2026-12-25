@@ -93,6 +93,14 @@ export async function wachtrijLegen() {
 
 export const bewaarAntwoord = (rij) => schrijf({ soort: 'antwoord', rij });
 
+// Alle antwoorden van een speler, oudste eerst (voor de herhaling bij de start van een level).
+// Antwoorden die nog in de wachtrij staan (offline), tellen ook mee.
+export async function laadAntwoorden(id) {
+  const wacht = JSON.parse(localStorage.getItem(WACHT) || '[]').filter((a) => a.soort === 'antwoord').map((a) => a.rij);
+  const { data, error } = await sb.from('antwoorden').select('level, vraag, soort, juist, tijd').eq('speler', id).order('id', { ascending: true });
+  return [...(error ? [] : data), ...wacht];
+}
+
 // Welke vragen van de eindtest (level 17) kreeg deze speler al? Zo komen eerst nieuwe vragen.
 export async function laadGesteldeVragen(id, level = 17) {
   const lokaal = JSON.parse(localStorage.getItem(`kdk-gesteld-${level}`) || '[]');

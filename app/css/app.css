@@ -504,3 +504,4 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 /* Uitleg bij een rood bolletje: groot en goed leesbaar */
 .grafiek-info.laag { font-size: 17px; line-height: 1.45; font-weight: 600; padding: 16px 40px 16px 16px; display: flex; align-items: safe center; }
 .icoon-img { width: 1.1em; height: 1.1em; vertical-align: -0.15em; display: inline-block; }
+.rij-verschil > .vakje { align-self: stretch; justify-content: center; }
