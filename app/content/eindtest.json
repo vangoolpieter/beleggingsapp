@@ -601,7 +601,7 @@
     },
     {
      "code": "T4-V4",
-     "vraag": "Wat voegt IMIE toe tegenover IWDA?",
+     "vraag": "IWDA en IMIE zijn allebei wereldaandelen-ETF’s. Wat voegt IMIE toe tegenover IWDA?",
      "opties": [
       "Enkel Europese bedrijven",
       "Opkomende landen en kleinere bedrijven",
@@ -612,7 +612,7 @@
     },
     {
      "code": "T4-V5",
-     "vraag": "In IWDA was eind 2025 ongeveer 70% Amerikaans. Wat klopt?",
+     "vraag": "In de wereldaandelen-ETF IWDA was eind 2025 ongeveer 70% Amerikaans. Wat klopt?",
      "opties": [
       "Daardoor is het eigenlijk geen spreiding",
       "Het is breed gespreid over bedrijven, maar met veel gewicht op één land",

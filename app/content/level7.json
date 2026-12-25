@@ -479,7 +479,7 @@
  },
  "vragen": {
   "B1": {
-   "vraag": "Zitten Chinese en Indiase bedrijven in IWDA?",
+   "vraag": "IWDA is een wereldaandelen-ETF die de index MSCI World volgt. Zitten er Chinese en Indiase bedrijven in?",
    "opties": [
     "Ja, het is een wereld-ETF",
     "Enkel hun allergrootste bedrijven",
@@ -509,7 +509,7 @@
    "uitleg": "Twee ETF’s kunnen dezelfde bedrijven bevatten. Spreiden gaat over wat erin zit, niet over het aantal ETF’s."
   },
   "B4": {
-   "vraag": "Wat is het verschil tussen IWDA en IMIE?",
+   "vraag": "IWDA en IMIE zijn allebei wereldaandelen-ETF’s. Wat is het verschil tussen de twee?",
    "opties": [
     "IWDA bevat meer landen dan IMIE",
     "Ze bevatten dezelfde bedrijven, enkel de kost verschilt",
