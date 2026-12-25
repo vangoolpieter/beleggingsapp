@@ -194,8 +194,9 @@ C[8] = dict(
 C[9] = dict(
     start=dict(emoji('🚴', 'Beheerder tegen index', 'Wie wint de wedstrijd?'), spiegel=True), badge='🌴',
     beelden={1: {0: vergelijk(('🧑‍💼', 'Actief beheerd fonds', ['een beheerder kiest', 'meer werk, meer kosten', 'jaarlijks ± 1,5 à 2%']), ('📋', 'Indexfonds of ETF', ['passief: volgt een index', 'niemand kiest, lage kosten', 'jaarlijks ± 0,1 à 0,3%'], True), 'Actief of passief')},
-             2: {0: {'type': 'raster', 'titel': 'Na 15 jaar versloeg ongeveer 1 op 10 fondsen zijn index', 'totaal': 10, 'kolommen': 10, 'aan': 1, 'kleur': 'juist',
-                     'legende': [{'kleur': 'juist', 'tekst': 'versloeg de index'}, {'kleur': 'zacht', 'tekst': 'deed het minder goed'}], 'voetnoot': 'Bron: SPIVA, S&P Dow Jones Indices (Amerikaanse aandelenfondsen).'},
+             2: {0: {'type': 'periodes', 'titel': 'Hoeveel fondsen versloegen hun index?',
+                     'stappen': [{'label': '1 jaar', 'wint': 21}, {'label': '5 jaar', 'wint': 11}, {'label': '15 jaar', 'wint': 10}, {'label': '20 jaar', 'wint': 7}],
+                     'voetnoot': 'Bron: SPIVA, S&P Dow Jones Indices, Amerikaanse fondsen voor grote bedrijven, tot eind 2025.'},
                  2: {'type': 'ranglijst', 'titel': 'Tien beheerders: wie staat bovenaan?',
                      'deelnemers': {'Vos': '🦊', 'Uil': '🦉', 'Beer': '🐻', 'Hert': '🦌', 'Kat': '🐱', 'Haas': '🐰', 'Egel': '🦔', 'Pinguïn': '🐧', 'Panda': '🐼', 'Wolf': '🐺'},
                      'jaren': [['Vos', 'Uil', 'Beer', 'Hert', 'Kat', 'Haas', 'Egel', 'Pinguïn', 'Panda', 'Wolf'],

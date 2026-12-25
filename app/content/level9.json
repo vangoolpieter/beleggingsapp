@@ -81,23 +81,27 @@
    "kaarten": [
     {
      "visual": {
-      "type": "raster",
-      "titel": "Na 15 jaar versloeg ongeveer 1 op 10 fondsen zijn index",
-      "totaal": 10,
-      "kolommen": 10,
-      "aan": 1,
-      "kleur": "juist",
-      "legende": [
+      "type": "periodes",
+      "titel": "Hoeveel fondsen versloegen hun index?",
+      "stappen": [
        {
-        "kleur": "juist",
-        "tekst": "versloeg de index"
+        "label": "1 jaar",
+        "wint": 21
        },
        {
-        "kleur": "zacht",
-        "tekst": "deed het minder goed"
+        "label": "5 jaar",
+        "wint": 11
+       },
+       {
+        "label": "15 jaar",
+        "wint": 10
+       },
+       {
+        "label": "20 jaar",
+        "wint": 7
        }
       ],
-      "voetnoot": "Bron: SPIVA, S&P Dow Jones Indices (Amerikaanse aandelenfondsen)."
+      "voetnoot": "Bron: SPIVA, S&P Dow Jones Indices, Amerikaanse fondsen voor grote bedrijven, tot eind 2025."
      },
      "coach": [
       {

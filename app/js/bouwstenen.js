@@ -607,7 +607,40 @@ function ranglijst(spec) {
   });
 }
 
-const BOUWSTENEN = { ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
+// Honderd fondsen als bolletjes, periode na periode: groen wie de index versloeg, rood wie het minder goed deed.
+// Elk bolletje heeft een vaste plaats in de rangorde, zodat je ziet hoe de groene groep krimpt naarmate de periode langer wordt.
+function periodes(spec) {
+  const N = 100;
+  let zaad = 7; const toeval = () => { zaad = (zaad * 16807) % 2147483647; return zaad / 2147483647; };
+  const rang = Array.from({ length: N }, (_, i) => i).sort(() => toeval() - 0.5);
+  const bol = Array.from({ length: N }, () => h('i'));
+  const chips = spec.stappen.map((st) => h('span', { class: 'pd-chip' }, st.label));
+  const groot = h('div', { class: 'pd-groot' });
+  const uitleg = h('div', { class: 'pd-uitleg' });
+  function toon(k) {
+    chips.forEach((c, j) => { c.classList.toggle('aan', j === k); c.classList.toggle('voorbij', j < k); });
+    if (k < 0) { bol.forEach((b) => { b.className = ''; }); groot.textContent = ''; uitleg.textContent = 'Tik op Start'; return; }
+    const st = spec.stappen[k];
+    bol.forEach((b, i) => { b.className = rang[i] < st.wint ? 'wint' : 'verliest'; });
+    groot.innerHTML = '';
+    groot.append(h('b', {}, String(st.wint)), ' van 100');
+    uitleg.textContent = st.tekst || `versloegen de index over ${st.label}`;
+  }
+  toon(-1);
+  const el = h('div', { class: 'kaart visual periodes' }, kop(spec),
+    h('div', { class: 'pd-chips' }, chips),
+    h('div', { class: 'pd-midden' }, h('div', { class: 'bolletjes pd-bollen', style: { gridTemplateColumns: 'repeat(10, 1fr)' } }, bol),
+      h('div', { class: 'pd-tekst' }, groot, uitleg)),
+    h('div', { class: 'legende' }, h('span', {}, h('i', { style: { background: 'var(--juist)' } }), 'versloeg de index'), h('span', {}, h('i', { style: { background: 'var(--fout)' } }), 'deed het minder goed')),
+    voet(spec));
+  let timers = [];
+  return bewegend(el, () => {
+    timers.forEach(clearTimeout); timers = []; toon(-1);
+    spec.stappen.forEach((_, k) => timers.push(setTimeout(() => { if (el.isConnected) toon(k); }, 300 + k * (spec.tempo || 2600))));
+  });
+}
+
+const BOUWSTENEN = { periodes, ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {

@@ -452,3 +452,19 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .levelrij .rij-badge { font-size: 20px; line-height: 1; letter-spacing: 0; }
 .levelrij.af .rechts { opacity: 1; }
 .levelrij.af .rechts > :not(.rij-badge) { opacity: .7; }
+
+/* Periodes (level 9): honderd fondsen over steeds langere periodes */
+.pd-chips { display: flex; gap: 6px; }
+.pd-chip { flex: 1; text-align: center; padding: 5px 0; border-radius: 999px; font-size: 13px; font-weight: 700;
+  background: var(--paneel-rand); color: var(--zacht); transition: background .3s, color .3s; }
+.pd-chip.voorbij { color: var(--tekst); }
+.pd-chip.aan { background: var(--accent); color: var(--op-accent); }
+.pd-midden { display: flex; gap: 14px; align-items: center; }
+.pd-bollen { flex: 1.3; gap: 3px; }
+.pd-bollen i { transition: background .5s; }
+.pd-bollen i.wint { background: var(--juist); }
+.pd-bollen i.verliest { background: var(--fout); opacity: .8; }
+.pd-tekst { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.pd-groot { font-size: 15px; font-weight: 700; color: var(--zacht); min-height: 40px; }
+.pd-groot b { font-size: 36px; color: var(--juist); line-height: 1; margin-right: 2px; }
+.pd-uitleg { font-size: 14px; line-height: 1.3; }
