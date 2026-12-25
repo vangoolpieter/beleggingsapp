@@ -1040,11 +1040,11 @@
      "vraag": "Waarom doet de gemiddelde actieve belegger het slechter dan de markt?",
      "opties": [
       "Omdat actieve beleggers meestal slecht geïnformeerd zijn over de bedrijven",
-      "Omdat de markt altijd stijgt",
-      "Omdat ze samen de markt zijn, en daarna nog kosten betalen"
+      "Omdat de markt altijd stijgt, wat ze ook kopen of verkopen",
+      "Omdat ze samen vóór kosten het marktrendement halen, en daarna kosten betalen"
      ],
      "juist": 2,
-     "uitleg": "Vóór kosten halen alle beleggers samen het marktrendement. Na kosten moet het gemiddelde dus lager liggen."
+     "uitleg": "Vóór kosten halen alle beleggers samen het marktrendement, en wie een index volgt ook. Dan halen de actieve beleggers samen ook het marktrendement. Na hun kosten ligt hun gemiddelde dus lager."
     },
     {
      "code": "T7-V2",

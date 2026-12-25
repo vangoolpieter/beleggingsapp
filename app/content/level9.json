@@ -207,7 +207,7 @@
       },
       {
        "id": "l9-b2-4",
-       "tekst": "Waarom lukt het zo weinig beheerders? Alle beleggers samen bezitten de hele markt. Samen halen ze dus precies het rendement van de markt, vóór kosten. Wint de ene belegger meer dan de markt, dan wint een andere minder. Na aftrek van hun hogere kosten komt de gemiddelde actieve belegger dus onder de markt uit.",
+       "tekst": "Waarom lukt het zo weinig beheerders? Eerst het gemiddelde. Alle beleggers samen bezitten de hele markt. Samen halen ze dus precies het rendement van de markt, vóór kosten. Wie een index volgt, haalt ook dat marktrendement. Dan halen de actieve beleggers samen óók het marktrendement: wint de ene meer, dan wint een andere minder. Na hun hogere kosten komen ze samen onder de markt uit. En jaar na jaar boven de markt blijven, is nog moeilijker. Een beheerder moet elk jaar opnieuw meer winnen dan zijn kosten. Bij elke aankoop staat aan de andere kant vaak ook een expert, en nieuws zit snel in de koers. Op korte termijn speelt geluk een grote rol. En een klein aantal bedrijven zorgt voor het grootste deel van de beurswinst: wie die mist, blijft achter. Een index heeft ze altijd.",
        "verdieping": true
       },
       {
@@ -373,12 +373,12 @@
   "V1": {
    "vraag": "Waarom doen de meeste actieve fondsen het minder goed dan de markt?",
    "opties": [
-    "Ze rekenen hogere kosten, en samen vormen ze zelf de markt",
-    "Ze zijn slecht opgeleid en volgen het nieuws niet",
-    "Ze mogen wettelijk enkel in grote bedrijven beleggen"
+    "Samen halen ze vóór kosten het marktrendement, en ze rekenen hogere kosten",
+    "Ze zijn slecht opgeleid en volgen het nieuws niet op de voet",
+    "Ze mogen wettelijk enkel in de grootste bedrijven van één land beleggen"
    ],
    "juist": 0,
-   "uitleg": "Alle beleggers samen halen het marktrendement. Na kosten komt de gemiddelde actieve belegger dus onder de markt uit."
+   "uitleg": "Alle beleggers samen halen het marktrendement, en wie een index volgt ook. Dan halen de actieve beleggers samen vóór kosten ook het marktrendement. Na hun hogere kosten komen ze samen onder de markt uit."
   },
   "V2": {
    "vraag": "Wat is het risico van één fonds dat de laatste 5 jaar de beste was?",
