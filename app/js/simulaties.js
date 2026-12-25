@@ -479,7 +479,7 @@ function rentewip(sim, ctx) {
 const CRISIS = { 2008: [-37.6, 11], 2013: [21.2, -31], 2022: [-12.8, 6] };
 function goudcrisis(sim, ctx) {
   // Twee portefeuilles naast elkaar (zonder goud | met goud), het verschil in het midden.
-  let goud = 20, jaar = null; const gezien = new Set();
+  let goud = 5, jaar = null; const gezien = new Set(); // start bij 5%: wie goud heeft, houdt het meestal bij 5 à 10%
   const zonderW = h('b', { class: 'groot-getal', style: { fontSize: '24px' } }, '–'), zonderSub = h('div', { class: 'klein' }, '100% aandelen');
   const metW = h('b', { class: 'groot-getal', style: { fontSize: '24px' } }, '–'), metSub = h('div', { class: 'klein' });
   const verschil = h('b', { class: 'verschil-getal' }, '');
@@ -499,7 +499,7 @@ function goudcrisis(sim, ctx) {
   };
   const jaren = Object.keys(CRISIS).map((j) => h('button', { class: 'chip', onclick: (e) => { jaar = j; jaren.forEach((b) => b.classList.toggle('gekozen', b === e.currentTarget)); reken(); } }, j));
   const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Het verleden is geen belofte voor de toekomst · cijfers in euro, afgerond'),
-    schuif({ label: 'Deel in goud', min: 0, max: 50, stap: 10, waarde: goud, toon: (v) => `${v}%`, opWijzig: (v) => { goud = v; reken(); } }),
+    schuif({ label: 'Deel in goud', min: 0, max: 15, stap: 1, waarde: goud, toon: (v) => `${v}%`, opWijzig: (v) => { goud = v; reken(); } }),
     h('div', { class: 'chips' }, jaren),
     h('div', { class: 'rij-verschil' },
       h('div', { class: 'vakje rw-vak' }, h('span', { class: 'label' }, 'Zonder goud'), zonderW, zonderSub),

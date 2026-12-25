@@ -237,7 +237,7 @@
      "coach": [
       {
        "id": "l11-b4-1",
-       "tekst": "Aandelen koop je makkelijk met een ETF: met één aankoop heb je een mandje met duizenden bedrijven. Bij goud werkt het anders: daar zitten geen bedrijven achter, maar het metaal zelf. Wie in goud wil beleggen zonder goudstaaf, kan een ETC kopen. Daar bestaan er veel van. Een ETC volgt de goudprijs, en de echte goudstaven liggen bij een bewaarder in een kluis. Je hoeft dus geen goudstaaf thuis te bewaren."
+       "tekst": "Aandelen koop je makkelijk met een ETF: met één aankoop heb je een mandje met duizenden bedrijven. Bij goud werkt het anders: daar zitten geen bedrijven achter, maar het metaal zelf. Wie in goud wil beleggen zonder goudstaaf, kan een ETC kopen, een exchange traded commodity: een belegging in een grondstof die je op de beurs koopt. Daar bestaan er veel van. Een goud-ETC volgt de goudprijs, en de echte goudstaven liggen bij een bewaarder in een kluis. Je hoeft dus geen goudstaaf thuis te bewaren."
       },
       {
        "id": "l11-b4-2",
@@ -262,7 +262,7 @@
   "coach": {
    "start": {
     "id": "l11-sim-1",
-    "tekst": "Kies hoeveel goud je wil en kies dan een jaar. Kijk wat er gebeurt."
+    "tekst": "Wie goud heeft, houdt het meestal bij 5 à 10 procent van het geheel. Kies hoeveel goud je wil en kies dan een jaar. Kijk wat er gebeurt."
    },
    "naPaarKeer": {
     "id": "l11-sim-2",
