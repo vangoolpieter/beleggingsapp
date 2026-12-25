@@ -2,7 +2,7 @@
  "level": 11,
  "titel": "Goud",
  "badge": "Goudzoeker",
- "badgeIcoon": "🪙",
+ "badgeIcoon": "img/goudstaven.svg",
  "duur": {
   "basis": 13,
   "verdieping": 16
@@ -11,7 +11,7 @@
  "start": {
   "visual": {
    "type": "emoji",
-   "icoon": "🥇",
+   "icoon": "img/goudstaven.svg",
    "titel": "Al duizenden jaren gewild"
   },
   "coach": [
@@ -41,7 +41,7 @@
        ]
       },
       "rechts": {
-       "icoon": "🥇",
+       "icoon": "🪙",
        "titel": "Goud",
        "regels": [
         "ligt stil in een kluis",
@@ -203,7 +203,7 @@
       "type": "kaarten",
       "items": [
        {
-        "icoon": "🥇",
+        "icoon": "🪙",
         "titel": "Goud-ETC",
         "tekst": "volgt de goudprijs · kleine jaarlijkse kost · schommelt ongeveer even sterk als aandelen"
        },

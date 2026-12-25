@@ -174,7 +174,7 @@ C[7] = dict(
                      'voetnoot': 'Nikkei 225 in yen, stand op het einde van elk jaar, zonder dividenden. Afgerond.'},
                  5: kaarten([('🇧🇪', 'België', 'zit erin, met een klein stukje'), ('🇪🇺', 'Een Europa-ETF erbij?', 'extra gewicht op Europa, geen extra spreiding')], 'Spreiden gaat over wat erin zit')},
              3: {0: kaarten([('🌍', 'Wereldaandelen-ETF', 'een index van aandelen uit de hele wereld'), ('📄', 'Obligatie-ETF', 'een index van obligaties'),
-                             ('💻', 'ETF op de Nasdaq-100', '100 grote bedrijven op de Amerikaanse technologiebeurs'), ('🥇', 'Goud', 'volgt de goudprijs'), ('₿', 'Bitcoin', 'volgt de bitcoinprijs')],
+                             ('💻', 'ETF op de Nasdaq-100', '100 grote bedrijven op de Amerikaanse technologiebeurs'), ('🪙', 'Goud', 'volgt de goudprijs'), ('₿', 'Bitcoin', 'volgt de bitcoinprijs')],
                             'Wat volgt elke belegging?', voetnoot='Er bestaan duizenden ETF’s; dit zijn maar voorbeelden.') | {'rijen': True},
                  2: vergelijk(('💵⬇️', 'De dollar daalt', ['de ETF is in euro minder waard']), ('💵⬆️', 'De dollar stijgt', ['de ETF is in euro meer waard']), 'Dollar en euro')}},
     sim=dict(type='wereldkaart', sleutels={'Coach bij de start': 'start', 'Coach na de opdrachten': 'na'}),
@@ -221,8 +221,8 @@ C[10] = dict(
     sim=dict(type='rentewip', sleutels={'Coach bij de start': 'start', 'Coach na het schuiven': 'naSchuiven', 'Coach op het einde': 'einde'}),
     fixes=[])
 C[11] = dict(
-    start=emoji('🥇', 'Al duizenden jaren gewild'), badge='🪙',
-    beelden={1: {0: vergelijk(('🏭', 'Een bedrijf', ['maakt producten', 'maakt winst, betaalt soms dividend']), ('🥇', 'Goud', ['ligt stil in een kluis', 'geen winst, geen rente']), 'Werkt het?')},
+    start=emoji('img/goudstaven.svg', 'Al duizenden jaren gewild'), badge='img/goudstaven.svg',
+    beelden={1: {0: vergelijk(('🏭', 'Een bedrijf', ['maakt producten', 'maakt winst, betaalt soms dividend']), ('🪙', 'Goud', ['ligt stil in een kluis', 'geen winst, geen rente']), 'Werkt het?')},
              2: {0: {'type': 'plusmin', 'titel': 'Wereldaandelen en goud in drie jaren', 'eenheid': '%',
                      'reeksen': [{'naam': 'wereldaandelen', 'kleur': 'navy'}, {'naam': 'goud', 'kleur': 'accent'}],
                      'groepen': [{'label': '2008', 'waarden': [-38, 11]}, {'label': '2013', 'waarden': [21, -31]}, {'label': '2022', 'waarden': [-13, 6]}],
@@ -231,12 +231,12 @@ C[11] = dict(
                      {'positie': pos(10, 47), 'label': '1980–2000', 'tekst': '1980–2000: twintig jaar na de top was goud nog ongeveer een derde waard. Wie op de top kocht, wachtte meer dan 25 jaar.'},
                      {'positie': pos(45, 47), 'label': '2024–2026', 'tekst': '2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager.'}],
                      'voetnoot': 'Goudprijs, benadering op basis van jaarcijfers.'}},
-             4: {0: kaarten([('🥇', 'Goud-ETC', 'volgt de goudprijs · kleine jaarlijkse kost · schommelt ongeveer even sterk als aandelen'), ('🏦', 'Bij een bewaarder', 'echte goudstaven in een kluis')], 'Goud zonder goudstaaf')}},
+             4: {0: kaarten([('🪙', 'Goud-ETC', 'volgt de goudprijs · kleine jaarlijkse kost · schommelt ongeveer even sterk als aandelen'), ('🏦', 'Bij een bewaarder', 'echte goudstaven in een kluis')], 'Goud zonder goudstaaf')}},
     sim=dict(type='goudcrisis', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])
 C[12] = dict(
     start=emoji('🪙', 'Bitcoin', 'Een munt die op en neer stuitert'), badge='🌡️',
-    beelden={1: {0: kaarten([('🖥️', 'Duizenden computers', 'houden samen bij wie wat heeft'), ('🔢', 'Maximaal 21 miljoen', 'er kunnen er nooit meer bestaan'), ('🥇', 'Zoals goud', 'geen winst, geen rente')],
+    beelden={1: {0: kaarten([('🖥️', 'Duizenden computers', 'houden samen bij wie wat heeft'), ('🔢', 'Maximaal 21 miljoen', 'er kunnen er nooit meer bestaan'), ('🪙', 'Zoals goud', 'geen winst, geen rente')],
                             'Wat is bitcoin?', opeenvolgend=True)},
              2: {0: {'type': 'lijnen', 'titel': 'De bitcoinprijs sinds 2015', 'log': True, 'series': [{'bron': 'bitcoin'}], 'xLabels': ['2015', '2020', '2026'], 'duur': 3000, 'markers': [
                      {'positie': pos(9, 31), 'label': '2018', 'tekst': '2018: meer dan 80% lager dan de top van eind 2017.'},
@@ -287,7 +287,7 @@ C[16] = dict(
     start=emoji('🪜', 'De risicoladder', 'Alles op een rij'), badge='🔑',
     beelden={1: {0: {'type': 'ladder', 'titel': 'De risicoladder', 'treden': [
                      {'icoon': '🏦', 'naam': 'Spaarrekening', 'level': 'level 1', 'score': 0}, {'icoon': '📄', 'naam': 'Wereldobligaties', 'level': 'level 10', 'score': 2},
-                     {'icoon': '🌍', 'naam': 'Wereldaandelen', 'level': 'level 6 en 7', 'score': 4}, {'icoon': '🥇', 'naam': 'Goud', 'level': 'level 11', 'score': 4},
+                     {'icoon': '🌍', 'naam': 'Wereldaandelen', 'level': 'level 6 en 7', 'score': 4}, {'icoon': '🪙', 'naam': 'Goud', 'level': 'level 11', 'score': 4},
                      {'icoon': '💻', 'naam': 'Nasdaq-100', 'level': 'level 7', 'score': 5}, {'icoon': '₿', 'naam': 'Bitcoin', 'level': 'level 12', 'score': 6}],
                      'voetnoot': 'Bron: het essentiële-informatiedocument (EID) van elke belegging.'}},
              2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (voorbeeld, 10 jaar)', 'kolommen': ['', 'Score', 'Per jaar', 'Schom\u00admeling', 'Slecht\u00adste jaar'],
@@ -297,7 +297,7 @@ C[16] = dict(
                      'voetnoot': 'Voorbeeldcijfers in euro over 2016–2025. Het verleden is geen belofte voor de toekomst.'},
                  1: {'type': 'puntenwolk', 'titel': 'Meer schommeling, meer rendement', 'xLabel': 'schommeling', 'yLabel': 'rendement per jaar', 'xMax': 20, 'yMax': 20, 'punten': [
                      {'icoon': '🏦', 'label': 'sparen', 'x': 0, 'y': 1, 'dx': 2, 'dy': -16}, {'icoon': '📄', 'label': 'obligaties', 'x': 5, 'y': 0}, {'icoon': '🌍', 'label': 'aandelen', 'x': 14, 'y': 11, 'dx': 14, 'dy': 10},
-                     {'icoon': '🥇', 'label': 'goud', 'x': 15, 'y': 12, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 18, 'y': 19}],
+                     {'icoon': '🪙', 'label': 'goud', 'x': 15, 'y': 12, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 18, 'y': 19}],
                      'buiten': {'icoon': '₿', 'tekst': 'bitcoin: ± 60% schommeling, ± 55% per jaar, ver buiten de grafiek'},
                      'voetnoot': 'Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen belofte voor de toekomst.'}},
              3: {0: 'watPast'}},

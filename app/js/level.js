@@ -2,7 +2,7 @@
 // Elk scherm heeft dezelfde opbouw, zodat niets verspringt: bovenaan de voortgang, dan de begeleider met een
 // tekstballon van vaste grootte, dan een vak voor het beeld of de vraag (dat krimpt mee tot alles op één scherm past),
 // en onderaan de knop.
-import { h, toon, begeleiderBlok, stemKnop, svg, sterren, schud, toast } from './ui.js';
+import { h, toon, begeleiderBlok, stemKnop, svg, sterren, schud, toast, toonIcoon } from './ui.js';
 import { beeld, simulatieGsm } from './visuals.js';
 import { bouwBeeld } from './bouwstenen.js';
 import { SIMULATIES, EXTRA_BEELDEN } from './simulaties.js';
@@ -396,7 +396,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const foutTekst = h('p', { class: 'fout-tekst' }, 'Je resultaat kon nog niet bewaard worden. Zorg voor internet en tik op Verder.');
     P.zetSlot(h('div', { 'data-scrollen': '', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
       h('div', { class: 'kaart feest', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' } },
-        h('div', { style: { fontSize: '36px', lineHeight: 1 } }, L.badgeIcoon && L.badgeIcoon !== 'mandje' ? L.badgeIcoon : '🧺'),
+        h('div', { style: { fontSize: '36px', lineHeight: 1 } }, toonIcoon(L.badgeIcoon && L.badgeIcoon !== 'mandje' ? L.badgeIcoon : '🧺')),
         h('span', { class: 'label' }, 'Badge behaald'), h('h2', {}, L.badge)),
       st.extraTotaal ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Extra vragen: ${st.extraJuist} van ${st.extraTotaal} juist`) : null,
       // Alle badges: wat je al hebt in kleur, wat nog komt in grijs
@@ -405,7 +405,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         h('div', { class: 'badges groot' }, levels.map((l) => {
           const heb = l.afgewerkt || l.level === L.level;
           return h('div', { class: `badge-tegel${heb ? ' heb' : ''}${l.level === L.level ? ' nieuw' : ''}`, title: heb ? l.badge : `Level ${l.level}` },
-            h('span', { class: 'badge-icoon', 'aria-hidden': 'true' }, heb ? (l.badgeIcoon || '🏅') : '🔒'),
+            h('span', { class: 'badge-icoon', 'aria-hidden': 'true' }, heb ? toonIcoon(l.badgeIcoon || '🏅') : '🔒'),
             h('small', {}, heb ? l.badge : `Level ${l.level}`));
         }))),
       bewaard ? null : foutTekst));

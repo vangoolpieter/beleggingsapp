@@ -1,5 +1,5 @@
 // Kraak de kluis – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
-import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor } from './ui.js';
+import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon } from './ui.js';
 import { speler } from './audio.js';
 import { maakWiel } from './wiel.js';
 import { speelLevel } from './level.js';
@@ -181,7 +181,7 @@ function leerpad() {
     return h('button', { class: `levelrij${isNu ? ' nu' : ''}${l.afgewerkt && !isNu ? ' af' : ''}${!open ? ' dicht' : ''}`, disabled: !open || undefined, onclick: () => openLevel(l.level) },
       h('span', { class: 'nr' }, open ? l.level : svg('slot', 16)),
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, l.titel), h('span', { class: 'sub' }, sub)),
-      l.afgewerkt ? h('span', { class: 'rechts' }, h('span', { class: 'rij-badge', title: l.badge || '', 'aria-hidden': 'true' }, l.badgeIcoon || '🏅')) : null);
+      l.afgewerkt ? h('span', { class: 'rechts' }, h('span', { class: 'rij-badge', title: l.badge || '', 'aria-hidden': 'true' }, toonIcoon(l.badgeIcoon || '🏅'))) : null);
   });
   // De eindtest: open als alle 16 levels afgewerkt zijn (de beheerder kan hem altijd testen).
   const et = eindtestStand();
@@ -244,7 +244,7 @@ function kluis() {
     h('h3', {}, 'Jouw code'), h('div', { class: 'code-raster' }, vakjes),
     h('h3', {}, `Jouw badges · ${st.levels.filter((l) => l.afgewerkt).length} van 16`),
     h('div', { class: 'badges groot' }, st.levels.map((l) => h('div', { class: `badge-tegel${l.afgewerkt ? ' heb' : ''}` },
-      h('span', { class: 'badge-icoon', 'aria-hidden': 'true' }, l.afgewerkt ? (l.badgeIcoon || '🏅') : '🔒'),
+      h('span', { class: 'badge-icoon', 'aria-hidden': 'true' }, l.afgewerkt ? toonIcoon(l.badgeIcoon || '🏅') : '🔒'),
       h('small', {}, l.afgewerkt ? l.badge : `Level ${l.level}`)))),
     (() => {
       const et = eindtestStand();

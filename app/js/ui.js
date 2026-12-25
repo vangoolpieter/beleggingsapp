@@ -219,3 +219,8 @@ export function schud(lijst) {
 }
 
 export const euro = (x, dec = 2) => '€ ' + Number(x).toLocaleString('nl-BE', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+// Een icoon: meestal een emoji, soms een eigen tekening (bv. 'img/goudstaven.svg').
+export function toonIcoon(waarde) {
+  return typeof waarde === 'string' && waarde.startsWith('img/') ? h('img', { class: 'icoon-img', src: waarde, alt: '' }) : waarde;
+}

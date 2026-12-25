@@ -1,7 +1,7 @@
 // Herbruikbare beelden voor de levels. Elk level beschrijft zijn beelden in zijn inhoudsbestand
 // ({ "type": "staven", ... }); deze bouwstenen tekenen ze. Een bewegend beeld krijgt start(),
 // dat de motor oproept als de begeleider uitgesproken is (of als je op het beeld tikt).
-import { h, euro } from './ui.js';
+import { h, euro, toonIcoon } from './ui.js';
 import { LANDEN as KAART, PUNTEN as KAART_PUNTEN, KAART_W, KAART_H } from './wereldkaart.js';
 import { KOERSEN } from './koersen.js';
 
@@ -34,7 +34,7 @@ const voet = (spec) => (spec.voetnoot ? h('p', { class: 'klein', style: { margin
 // Een groot icoon met titel en tekst (startschermen, eenvoudige beelden).
 function emoji(spec) {
   return h('div', { class: 'kaart visual', style: { alignItems: 'center', textAlign: 'center' } },
-    h('div', { class: 'groot-icoon', 'aria-hidden': 'true', style: spec.spiegel ? { transform: 'scaleX(-1)' } : undefined }, spec.icoon),
+    h('div', { class: 'groot-icoon', 'aria-hidden': 'true', style: spec.spiegel ? { transform: 'scaleX(-1)' } : undefined }, toonIcoon(spec.icoon)),
     spec.titel ? h('h3', {}, spec.titel) : null,
     spec.tekst ? h('p', { class: 'klein', style: { margin: 0 } }, spec.tekst) : null);
 }
