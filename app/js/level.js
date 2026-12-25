@@ -326,7 +326,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const C = S.coach;
     const P = pagina({ klasse: 'met-sim' });
     const gezegd = new Set();
-    const ctx = { verdieping: metVerdieping, zeg: (k, opnieuw = false) => {
+    const ctx = { verdieping: metVerdieping, geboortejaar: profiel.geboortejaar, zeg: (k, opnieuw = false) => {
       if (!C[k] || !P.blok.isConnected || (!opnieuw && gezegd.has(k))) return;
       gezegd.add(k); P.blok.zeg(C[k]);
     } };
@@ -397,6 +397,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     P.zetSlot(h('div', { 'data-scrollen': '', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
       h('div', { class: 'kaart feest', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' } },
         h('div', { style: { fontSize: '36px', lineHeight: 1 } }, toonIcoon(L.badgeIcoon && L.badgeIcoon !== 'mandje' ? L.badgeIcoon : '🧺')),
+        profiel.voornaam ? h('b', { class: 'feest-naam' }, `Proficiat, ${profiel.voornaam}!`) : null,
         h('span', { class: 'label' }, 'Badge behaald'), h('h2', {}, L.badge)),
       st.extraTotaal ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Extra vragen: ${st.extraJuist} van ${st.extraTotaal} juist`) : null,
       // Alle badges: wat je al hebt in kleur, wat nog komt in grijs

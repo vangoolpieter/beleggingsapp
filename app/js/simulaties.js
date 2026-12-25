@@ -475,37 +475,45 @@ function rentewip(sim, ctx) {
   return el;
 }
 
-// ---------- Level 11: een crisisjaar met en zonder goud (verdieping) ----------
-const CRISIS = { 2008: [-37.6, 11], 2013: [21.2, -31], 2022: [-12.8, 6] };
+// ---------- Level 11: goud sinds je geboorte (verdieping) ----------
+// € 1.000 belegd in je geboortejaar (ten vroegste 1980): helemaal in wereldaandelen, of met een deel goud.
+// Twee uitkomsten naast elkaar, het verschil in het midden. Echte jaarcijfers in euro, elk jaar terug in dezelfde verhouding.
 function goudcrisis(sim, ctx) {
-  // Twee portefeuilles naast elkaar (zonder goud | met goud), het verschil in het midden.
-  let goud = 5, jaar = null; const gezien = new Set(); // start bij 5%: wie goud heeft, houdt het meestal bij 5 à 10%
-  const zonderW = h('b', { class: 'groot-getal', style: { fontSize: '24px' } }, '–'), zonderSub = h('div', { class: 'klein' }, '100% aandelen');
-  const metW = h('b', { class: 'groot-getal', style: { fontSize: '24px' } }, '–'), metSub = h('div', { class: 'klein' });
-  const verschil = h('b', { class: 'verschil-getal' }, '');
-  const jaarUitleg = h('div', { class: 'klein', style: { textAlign: 'center', minHeight: '1.3em' } }, 'Kies een jaar.');
+  const J = KOERSEN.jaarEUR; const laatste = Math.max(...Object.keys(J.wereld).map(Number));
+  const geb = Number(ctx.geboortejaar) || null;
+  const eigen = geb ? Math.min(Math.max(geb, 1980), laatste - 1) : 2000;
+  const keuzes = [eigen, ...[2000, 1980, 2010].filter((j) => j !== eigen)].slice(0, 3); // eerst je geboortejaar
+  let goud = 5, start = eigen; const gezien = new Set();
+  const groei = (van, g) => { let v = 1000; for (let j = van; j <= laatste; j++) v *= (1 - g / 100) * (1 + J.wereld[j] / 100) + (g / 100) * (1 + J.goud[j] / 100); return v; };
+  const inleiding = h('div', { style: { textAlign: 'center', fontWeight: 700 } });
+  const zonderW = h('b', { class: 'groot-getal', style: { fontSize: '24px' } }), metW = h('b', { class: 'groot-getal', style: { fontSize: '24px' } });
+  const metSub = h('div', { class: 'klein' }), verschil = h('b', { class: 'verschil-getal' });
+  const periode = h('div', { class: 'klein', style: { textAlign: 'center' } });
   const kleur = (d) => (d > 0 ? 'var(--juist)' : d < 0 ? 'var(--fout)' : '');
+  const knoppen = keuzes.map((j) => h('button', { class: 'chip', onclick: () => { start = j; reken(); } }, j === eigen && geb ? `Sinds je geboorte (${geb < 1980 ? 1980 : j})` : `Sinds ${j}`));
   const reken = () => {
+    knoppen.forEach((k, i) => k.classList.toggle('gekozen', keuzes[i] === start));
+    inleiding.textContent = start === eigen && geb
+      ? (geb < 1980 ? 'Je bent vóór 1980 geboren. Van daarvoor zijn er geen betrouwbare cijfers in euro, dus we starten in 1980 met € 1.000.' : `Stel: in ${geb}, je geboortejaar, werd er € 1.000 voor je belegd.`)
+      : `Stel: in ${start} werd er € 1.000 belegd.`;
+    const zonder = groei(start, 0), met = groei(start, goud), d = Math.round(met - zonder);
+    zonderW.textContent = e0(zonder); metW.textContent = e0(met);
+    [zonderW, metW].forEach((w) => { w.style.whiteSpace = 'nowrap'; w.style.fontSize = w.textContent.length > 8 ? '19px' : '24px'; });
     metSub.textContent = `${100 - goud}% aandelen · ${goud}% goud`;
-    if (!jaar) return;
-    const [a, g] = CRISIS[jaar];
-    const zonder = 1000 * (1 + a / 100), met = 1000 * ((1 - goud / 100) * (1 + a / 100) + goud / 100 * (1 + g / 100));
-    zonderW.textContent = e0(zonder); zonderW.style.color = kleur(zonder - 1000);
-    metW.textContent = e0(met); metW.style.color = kleur(met - 1000);
-    const d = Math.round(met - zonder);
     verschil.textContent = d === 0 ? '€ 0' : `${d > 0 ? '+' : '−'}${e0(Math.abs(d))}`; verschil.style.color = kleur(d);
-    jaarUitleg.textContent = `${jaar}: aandelen ${pct(a)}, goud ${pct(g, 0)} · start € 1.000`;
-    gezien.add(`${jaar}-${goud}`); if (gezien.size >= 3) ctx.zeg('naPaarKeer');
+    periode.textContent = `Van begin ${start} tot eind november ${laatste} · elk jaar terug in dezelfde verhouding · vóór kosten`;
+    gezien.add(`${start}-${goud}`); if (gezien.size >= 3 && new Set([...gezien].map((x) => x.split('-')[0])).size >= 2) ctx.zeg('naPaarKeer');
   };
-  const jaren = Object.keys(CRISIS).map((j) => h('button', { class: 'chip', onclick: (e) => { jaar = j; jaren.forEach((b) => b.classList.toggle('gekozen', b === e.currentTarget)); reken(); } }, j));
-  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Het verleden is geen belofte voor de toekomst · cijfers in euro, afgerond'),
+  const el = h('div', { class: 'kaart visual sim' },
+    h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Echte jaarcijfers in euro · het verleden is geen belofte voor de toekomst'),
+    inleiding,
     schuif({ label: 'Deel in goud', min: 0, max: 15, stap: 1, waarde: goud, toon: (v) => `${v}%`, opWijzig: (v) => { goud = v; reken(); } }),
-    h('div', { class: 'chips' }, jaren),
     h('div', { class: 'rij-verschil' },
-      h('div', { class: 'vakje rw-vak' }, h('span', { class: 'label' }, 'Zonder goud'), zonderW, zonderSub),
+      h('div', { class: 'vakje rw-vak' }, h('span', { class: 'label' }, 'Zonder goud'), zonderW, h('div', { class: 'klein' }, '100% aandelen')),
       h('div', { class: 'verschil' }, h('span', { class: 'klein' }, 'verschil'), verschil),
       h('div', { class: 'vakje rw-vak' }, h('span', { class: 'label' }, 'Met goud'), metW, metSub)),
-    jaarUitleg);
+    periode, h('div', { class: 'chips', style: { justifyContent: 'center' } }, knoppen),
+    h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Bron: Icaria Capital (MSCI World en LBMA-goudprijs, in euro).'));
   reken();
   return el;
 }

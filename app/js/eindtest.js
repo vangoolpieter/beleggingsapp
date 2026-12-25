@@ -143,6 +143,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       return { t, uitslag: idx.map((k) => antwoorden[k].juist) };
     });
     const themaKaart = h('div', { class: 'kaart thema-overzicht' },
+      geslaagd && profiel.voornaam ? h('b', { class: 'feest-naam' }, `Proficiat, ${profiel.voornaam}!`) : null,
       h('div', { class: 'groot-getal' }, `${score}/20`),
       h('div', { class: 'thema-bollen' }, perThema.map(({ t, uitslag }) => h('div', { class: 'thema-bol' },
         h('span', {}, uitslag.map((j) => h('i', { class: j ? 'juist' : 'fout' }))), h('small', {}, t.naam)))));

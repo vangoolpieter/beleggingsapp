@@ -24,6 +24,13 @@ export async function inloggen(email, wachtwoord) {
   return data.user;
 }
 
+// Voornaam en geboortejaar van de speler: bewaard bij het eigen account (geen extra databasekolom nodig).
+export async function bewaarOverJou({ voornaam, geboortejaar }) {
+  const { data, error } = await sb.auth.updateUser({ data: { voornaam, geboortejaar } });
+  if (error) throw new Error('Bewaren lukte niet. ' + (error.message || ''));
+  return data?.user || null;
+}
+
 export async function uitloggen() {
   await sb.auth.signOut();
   localStorage.removeItem('kdk-profiel');

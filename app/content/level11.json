@@ -257,16 +257,16 @@
   }
  ],
  "simulatie": {
-  "titel": "Een crisisjaar met en zonder goud",
+  "titel": "Goud sinds je geboorte",
   "type": "goudcrisis",
   "coach": {
    "start": {
     "id": "l11-sim-1",
-    "tekst": "Wie goud heeft, houdt het meestal bij 5 à 10 procent van het geheel. Kies hoeveel goud je wil en kies dan een jaar. Kijk wat er gebeurt."
+    "tekst": "Wie goud heeft, houdt het meestal bij 5 à 10 procent van het geheel. Kies hoeveel goud je wil en kijk wat het sinds je geboorte gedaan zou hebben. Probeer daarna ook een ander startjaar."
    },
    "naPaarKeer": {
     "id": "l11-sim-2",
-    "tekst": "In 2008 hielp goud je verlies kleiner te maken. In 2013 kostte het je net geld. Goud maakt het geheel anders, niet automatisch beter."
+    "tekst": "Het hangt ervan af wanneer je begint. Sinds 2000 hielp een beetje goud. Sinds 1980, en ook sinds 2010 of 2013, kostte het rendement. Goud maakt het geheel anders, niet automatisch beter."
    }
   },
   "enkelVerdieping": true

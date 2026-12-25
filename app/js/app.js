@@ -21,6 +21,8 @@ function zetThema(thema) {
 
 async function laadAlles() {
   st.profiel = await data.laadProfiel(st.gebruiker.id);
+  const md = st.gebruiker.user_metadata || {};
+  st.profiel.voornaam = md.voornaam || ''; st.profiel.geboortejaar = Number(md.geboortejaar) || null;
   zetThema(st.profiel.thema);
   speler.stem = st.profiel.begeleider === 'man' ? 'man' : 'vrouw';
   laadBeeldenVoor(st.profiel);
@@ -66,7 +68,7 @@ function loginScherm(fout = '') {
 // ---------------------------------------------------------------------------
 // Kennismaking (eerste keer)
 // ---------------------------------------------------------------------------
-function stipjes(n) { return h('div', { class: 'stipjes', 'aria-hidden': 'true' }, [0, 1, 2, 3].map((i) => h('i', { class: i === n ? 'aan' : '' }))); }
+function stipjes(n) { return h('div', { class: 'stipjes', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map((i) => h('i', { class: i === n ? 'aan' : '' }))); }
 
 function welkom() {
   const video = h('video', { src: 'img/welkom.mp4', poster: 'img/welkom.webp', autoplay: true, muted: true, playsinline: true, loop: true, 'aria-hidden': 'true' });
@@ -75,7 +77,36 @@ function welkom() {
     h('div', { style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px' } },
       h('h1', {}, 'Kraak de kluis'), h('b', { style: { color: 'var(--accent-donker)' } }, 'leren beleggen is de sleutel'),
       h('p', { class: 'zacht', style: { margin: 0 } }, 'Achter de kluis zit een echte belegging, speciaal voor jou. Leer stap voor stap hoe beleggen werkt, en kraak getal per getal de code.')),
-    h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: kiesThema }, 'Aan de slag'))));
+    h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: () => overJou({ stap: 'Stap 1 van 4', stip: 1, verder: kiesThema }) }, 'Aan de slag'))));
+}
+
+// Over jou: voornaam en geboortejaar. De naam komt hier en daar terug in geschreven tekst (nooit in wat de stem zegt),
+// het geboortejaar gebruiken we voor rekenvoorbeelden 'sinds je geboorte'.
+function overJou({ stap = null, stip = null, verder }) {
+  const p = st.profiel;
+  const nu = new Date().getFullYear();
+  const naam = h('input', { id: 'voornaam', type: 'text', maxlength: 20, autocomplete: 'given-name', value: p.voornaam || '' });
+  const jaar = h('select', { id: 'geboortejaar', style: { minHeight: '48px', borderRadius: '12px', border: '1.5px solid var(--rand)', background: 'var(--card)', padding: '0 10px', fontSize: '17px' } },
+    h('option', { value: '' }, 'Kies je geboortejaar'),
+    Array.from({ length: nu - 6 - 1930 + 1 }, (_, k) => nu - 6 - k).map((j) => h('option', { value: j, selected: p.geboortejaar === j || undefined }, String(j))));
+  const fout = h('p', { class: 'fout-tekst', role: 'alert' });
+  toon(h('main', { class: 'scherm' }, stap ? h('span', { class: 'label' }, stap) : null, h('h1', {}, 'Even kennismaken'),
+    h('p', { class: 'zacht', style: { margin: 0 } }, 'Zo kan de app je bij je naam noemen, en rekenen we sommige voorbeelden uit vanaf je geboortejaar.'),
+    h('div', { class: 'veld' }, h('label', { for: 'voornaam' }, 'Je voornaam'), naam),
+    h('div', { class: 'veld' }, h('label', { for: 'geboortejaar' }, 'Je geboortejaar'), jaar),
+    fout,
+    h('div', { class: 'duw-onder' }, stip !== null ? stipjes(stip) : null, h('button', { class: 'knop', onclick: async (e) => {
+      const v = naam.value.trim().replace(/\s+/g, ' '), j = Number(jaar.value);
+      if (!v) { fout.textContent = 'Vul je voornaam in.'; return; }
+      if (!j) { fout.textContent = 'Kies je geboortejaar.'; return; }
+      e.target.disabled = true;
+      try {
+        const u = await data.bewaarOverJou({ voornaam: v, geboortejaar: j });
+        if (u) st.gebruiker = u;
+        Object.assign(p, { voornaam: v, geboortejaar: j });
+        verder();
+      } catch (err) { fout.textContent = err.message; e.target.disabled = false; }
+    } }, 'Volgende'))));
 }
 
 function kiesThema() {
@@ -83,10 +114,10 @@ function kiesThema() {
   const knoppen = THEMAS.map(([id, naam, kleur]) => h('button', { class: `kleur${id === keuze ? ' gekozen' : ''}`, 'aria-pressed': String(id === keuze),
     onclick: () => { keuze = id; zetThema(id); knoppen.forEach((k, i) => { k.classList.toggle('gekozen', THEMAS[i][0] === id); k.setAttribute('aria-pressed', String(THEMAS[i][0] === id)); }); } },
   h('span', { class: 'stip', style: { background: kleur } }), naam));
-  toon(h('main', { class: 'scherm' }, h('span', { class: 'label' }, 'Stap 1 van 3'), h('h1', {}, 'Kies je kleur'),
+  toon(h('main', { class: 'scherm' }, h('span', { class: 'label' }, 'Stap 2 van 4'), h('h1', {}, 'Kies je kleur'),
     h('p', { class: 'zacht', style: { margin: 0 } }, 'Overdag licht, ’s avonds donker. Dat volgt je telefoon vanzelf.'),
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, knoppen),
-    h('div', { class: 'duw-onder' }, stipjes(1), h('button', { class: 'knop', onclick: () => { st.profiel.thema = keuze; kiesFiguur(); } }, 'Volgende'))));
+    h('div', { class: 'duw-onder' }, stipjes(2), h('button', { class: 'knop', onclick: () => { st.profiel.thema = keuze; kiesFiguur(); } }, 'Volgende'))));
 }
 
 function kiesFiguur() {
@@ -97,12 +128,12 @@ function kiesFiguur() {
   const kaarten = [kaart('vrouw', 'Vrouw'), kaart('man', 'Man')];
   kaarten[0].dataset.id = 'vrouw'; kaarten[1].dataset.id = 'man';
   const luister = h('span', {}, keuze === 'man' ? 'Luister naar zijn stem' : 'Luister naar haar stem');
-  toon(h('main', { class: 'scherm' }, h('span', { class: 'label' }, 'Stap 2 van 3'), h('h1', {}, 'Kies wie je helpt'),
+  toon(h('main', { class: 'scherm' }, h('span', { class: 'label' }, 'Stap 3 van 4'), h('h1', {}, 'Kies wie je helpt'),
     h('p', { class: 'zacht', style: { margin: 0 } }, 'Zij of hij legt alles uit, stelt de vragen en juicht als het lukt.'),
     h('div', { class: 'figuren' }, kaarten),
     h('button', { class: 'linkknop', style: { display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }, onclick: () => { speler.stem = keuze; speler.speel(['alg-stem-1']); } },
       svg('luister', 18), luister),
-    h('div', { class: 'duw-onder' }, stipjes(2), h('button', { class: 'knop', onclick: () => { st.profiel.begeleider = keuze; speler.stem = keuze; kiesNaam(); } }, 'Volgende'))));
+    h('div', { class: 'duw-onder' }, stipjes(3), h('button', { class: 'knop', onclick: () => { st.profiel.begeleider = keuze; speler.stem = keuze; kiesNaam(); } }, 'Volgende'))));
 }
 
 function kiesNaam() {
@@ -110,12 +141,12 @@ function kiesNaam() {
   const inp = h('input', { id: 'naam', type: 'text', maxlength: 20, autocomplete: 'off', value: p.begeleider_naam || '' });
   const fout = h('p', { class: 'fout-tekst', role: 'alert' });
   const ballon = begeleiderBlok(p, 'Geef me een naam. Je mag hem later nog veranderen.', { klein: true, metKnop: false });
-  toon(h('main', { class: 'scherm' }, h('span', { class: 'label' }, 'Stap 3 van 3'), h('h1', {}, 'Hoe wil je me noemen?'), ballon,
+  toon(h('main', { class: 'scherm' }, h('span', { class: 'label' }, 'Stap 4 van 4'), h('h1', {}, 'Hoe wil je me noemen?'), ballon,
     h('div', { class: 'veld' }, h('label', { for: 'naam' }, 'Naam'), inp),
     h('span', { class: 'klein' }, 'Of kies een voorstel'),
     h('div', { class: 'chips' }, NAMEN[p.begeleider === 'man' ? 'man' : 'vrouw'].map((n) => h('button', { class: 'chip', onclick: () => { inp.value = n; } }, n))),
     fout,
-    h('div', { class: 'duw-onder' }, stipjes(3), h('button', { class: 'knop', onclick: async (e) => {
+    h('div', { class: 'duw-onder' }, stipjes(4), h('button', { class: 'knop', onclick: async (e) => {
       const naam = inp.value.trim();
       if (!naam) { fout.textContent = 'Kies eerst een naam.'; return; }
       e.target.disabled = true;
@@ -155,7 +186,7 @@ function leerpad() {
   const p = st.profiel;
   const etV = st.voortgang.find((x) => x.level === 17);
   const tekst = !nu ? (etV?.afgewerkt ? 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel van de kluis.')
-    : nu.beschikbaar ? (st.voortgang.length ? `Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : 'Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.')
+    : nu.beschikbaar ? (st.voortgang.length ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.`)
       : `Level ${nu.level} is nog in de maak. Je hoort het als het klaar is.`;
   const coach = h('div', { class: 'paneel', style: { display: 'flex', gap: '12px', alignItems: 'flex-end' } },
     h('img', { class: 'avatar', src: avatarSrc(p), alt: p.begeleider_naam || '' }),
@@ -270,6 +301,8 @@ function ik() {
       h('img', { class: 'avatar klein', src: avatarSrc(p), alt: '' }),
       h('div', {}, h('b', {}, p.begeleider_naam || 'Je begeleider'), h('div', { class: 'klein' }, p.niveau === 'verdieping' ? 'Versie: verdieping' : 'Versie: basis'))),
     h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
+      p.voornaam ? h('div', {}, h('b', {}, p.voornaam), h('div', { class: 'klein' }, p.geboortejaar ? `geboren in ${p.geboortejaar}` : '')) : null,
+      h('button', { class: 'knop tweede', onclick: () => overJou({ verder: ik }) }, 'Je naam of geboortejaar wijzigen'),
       h('button', { class: 'knop tweede', onclick: () => { kiesThemaOpnieuw(); } }, 'Kleur, begeleider of naam wijzigen'),
       h('label', { style: { display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 700 } }, stil, 'Stem uitzetten')),
     !geinstalleerd ? h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
@@ -327,7 +360,9 @@ async function start() {
     return;
   }
   data.wachtrijLegen();
-  if (!st.profiel.onboarding_klaar) welkom(); else leerpad();
+  if (!st.profiel.onboarding_klaar) welkom();
+  else if (!st.profiel.voornaam || !st.profiel.geboortejaar) overJou({ verder: leerpad });
+  else leerpad();
 }
 
 async function opstart() {
