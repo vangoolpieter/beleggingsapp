@@ -177,12 +177,12 @@ function leerpad() {
     const beheerder = st.profiel?.rol === 'beheerder';
     // De beheerder kan elk level dat klaar is openen, om te testen; spelers volgen de volgorde.
     const open = l.afgewerkt || (isNu && l.beschikbaar) || (beheerder && l.klaar);
-    const sub = (l.afgewerkt ? 'Afgewerkt' : isNu ? (l.beschikbaar ? 'Nu aan de beurt' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
+    const sub = (l.afgewerkt ? (l.badge ? `Badge behaald: ${l.badge}` : 'Afgewerkt') : isNu ? (l.beschikbaar ? 'Nu aan de beurt' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
       + (beheerder && l.test ? ' · nog niet vrijgegeven, zonder stem' : '');
     return h('button', { class: `levelrij${isNu ? ' nu' : ''}${l.afgewerkt && !isNu ? ' af' : ''}${!open ? ' dicht' : ''}`, disabled: !open || undefined, onclick: () => openLevel(l.level) },
       h('span', { class: 'nr' }, open ? l.level : svg('slot', 16)),
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, l.titel), h('span', { class: 'sub' }, sub)),
-      l.afgewerkt ? h('span', { class: 'rechts' }, h('span', { class: 'rij-badge', title: l.badge || '', 'aria-hidden': 'true' }, l.badgeIcoon || '🏅'), sterren(l.sterren || 0)) : null);
+      l.afgewerkt ? h('span', { class: 'rechts' }, h('span', { class: 'rij-badge', title: l.badge || '', 'aria-hidden': 'true' }, l.badgeIcoon || '🏅')) : null);
   });
   // De eindtest: open als alle 16 levels afgewerkt zijn (de beheerder kan hem altijd testen).
   const et = eindtestStand();
