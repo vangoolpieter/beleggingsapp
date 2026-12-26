@@ -133,7 +133,7 @@
        [
         "Obligaties",
         "2/7",
-        "± 0%",
+        "± 1%",
         "± 5%",
         "−14%"
        ],
@@ -141,13 +141,13 @@
         "Aandelen",
         "4/7",
         "± 11%",
-        "± 14%",
+        "± 13%",
         "−13%"
        ],
        [
         "Goud",
         "4/7",
-        "± 12%",
+        "± 14%",
         "± 15%",
         "−1%"
        ],
@@ -161,7 +161,7 @@
        [
         "Bitcoin",
         "6/7",
-        "± 55%",
+        "± 69%",
         "± 60%",
         "−72%"
        ]
@@ -196,12 +196,12 @@
         "icoon": "📄",
         "label": "obligaties",
         "x": 5,
-        "y": 0
+        "y": 1
        },
        {
         "icoon": "🌍",
         "label": "aandelen",
-        "x": 14,
+        "x": 13,
         "y": 11,
         "dx": 14,
         "dy": 10
@@ -210,7 +210,7 @@
         "icoon": "🪙",
         "label": "goud",
         "x": 15,
-        "y": 12,
+        "y": 14,
         "dx": -14,
         "dy": -8
        },
@@ -223,7 +223,7 @@
       ],
       "buiten": {
        "icoon": "₿",
-       "tekst": "bitcoin: ± 60% schommeling, ± 55% per jaar, ver buiten de grafiek"
+       "tekst": "bitcoin: ± 60% schommeling, ± 69% per jaar, ver buiten de grafiek"
       },
       "voetnoot": "Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen belofte voor de toekomst."
      },

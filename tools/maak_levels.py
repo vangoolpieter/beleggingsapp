@@ -32,6 +32,12 @@ def teller(titel, stappen, **kw): return {'type': 'teller', 'titel': titel, 'sta
 def staven(titel, items, **kw): return {'type': 'staven', 'titel': titel, 'items': items, **kw}
 def stroom(titel, stappen): return {'type': 'stroom', 'titel': titel, 'stappen': [dict(zip(('icoon', 'titel', 'tekst'), s)) | ({'accent': True} if len(s) > 3 else {}) for s in stappen]}
 def keuze(titel, opties, **kw): return {'type': 'keuze', 'titel': titel, 'opties': [{'label': a, 'resultaat': b, **({'kleur': c} if c else {})} for a, b, c in opties], **kw}
+def afr1(x):
+    """Afronden op één decimaal, een 5 naar boven (6,25 → 6,3)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return float(Decimal(str(round(x, 6))).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
+
+
 BENADERING = 'In euro, benadering op basis van jaarcijfers. Het verleden is geen belofte voor de toekomst.'
 
 # Reeksen die in de beelden nodig zijn
@@ -262,7 +268,7 @@ C[14] = dict(
     beelden={1: {0: {'type': 'lijnen', 'titel': '📱 Beurs zakt 30%', 'yAs': '€', 'eindWaarde': True, 'series': [{'bron': 'wereldMaand', 'van': [2019, 6], 'tot': [2021, 6], 'start': 1000}], 'xLabels': ['2019', '2020', '2021'],
                      'markers': [{'positie': pos(9, 25), 'label': 'corona', 'tekst': '2020: in een paar weken ongeveer een derde lager, en binnen het jaar terug.'}], 'voetnoot': BENADERING}},
              2: {0: emoji('🐑🐑🐑', 'Stijgt al maanden!', 'Met de kudde meelopen voelt veilig.')},
-             3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m} (koers {k})', 'waarde': round(50 / k, 1), 'tekst': f"{f'{50 / k:.1f}'.replace('.', ',')} st."}
+             3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m} (koers {k})', 'waarde': afr1(50 / k), 'tekst': f"{f'{afr1(50 / k):.1f}'.replace('.', ',')} st."}
                                                                                for m, k in [('jan', 10), ('feb', 8), ('maa', 6), ('apr', 8), ('mei', 10), ('jun', 12)]],
                          opeenvolgend=True, tempo=450),
                  4: 'strategieen'},
@@ -293,13 +299,13 @@ C[16] = dict(
                      'voetnoot': 'Bron: het essentiële-informatiedocument (EID) van elke belegging.'}},
              2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (voorbeeld, 10 jaar)', 'kolommen': ['', 'Score', 'Per jaar', 'Schom\u00admeling', 'Slecht\u00adste jaar'],
                      'rijen': [[a, b, c.replace(' ', '\u00a0'), d.replace(' ', '\u00a0'), e.replace(' ', '\u00a0')] for a, b, c, d, e in [
-                         ['Spaar\u00adrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 0%', '± 5%', '−14%'], ['Aandelen', '4/7', '± 11%', '± 14%', '−13%'],
-                         ['Goud', '4/7', '± 12%', '± 15%', '−1%'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28%'], ['Bitcoin', '6/7', '± 55%', '± 60%', '−72%']]],
+                         ['Spaar\u00adrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 1%', '± 5%', '−14%'], ['Aandelen', '4/7', '± 11%', '± 13%', '−13%'],
+                         ['Goud', '4/7', '± 14%', '± 15%', '−1%'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28%'], ['Bitcoin', '6/7', '± 69%', '± 60%', '−72%']]],
                      'voetnoot': 'Voorbeeldcijfers in euro over 2016–2025. Het verleden is geen belofte voor de toekomst.'},
                  1: {'type': 'puntenwolk', 'titel': 'Meer schommeling, meer rendement', 'xLabel': 'schommeling', 'yLabel': 'rendement per jaar', 'xMax': 20, 'yMax': 20, 'punten': [
-                     {'icoon': '🏦', 'label': 'sparen', 'x': 0, 'y': 1, 'dx': 2, 'dy': -16}, {'icoon': '📄', 'label': 'obligaties', 'x': 5, 'y': 0}, {'icoon': '🌍', 'label': 'aandelen', 'x': 14, 'y': 11, 'dx': 14, 'dy': 10},
-                     {'icoon': '🪙', 'label': 'goud', 'x': 15, 'y': 12, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 18, 'y': 19}],
-                     'buiten': {'icoon': '₿', 'tekst': 'bitcoin: ± 60% schommeling, ± 55% per jaar, ver buiten de grafiek'},
+                     {'icoon': '🏦', 'label': 'sparen', 'x': 0, 'y': 1, 'dx': 2, 'dy': -16}, {'icoon': '📄', 'label': 'obligaties', 'x': 5, 'y': 1}, {'icoon': '🌍', 'label': 'aandelen', 'x': 13, 'y': 11, 'dx': 14, 'dy': 10},
+                     {'icoon': '🪙', 'label': 'goud', 'x': 15, 'y': 14, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 18, 'y': 19}],
+                     'buiten': {'icoon': '₿', 'tekst': 'bitcoin: ± 60% schommeling, ± 69% per jaar, ver buiten de grafiek'},
                      'voetnoot': 'Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen belofte voor de toekomst.'}},
              3: {0: 'watPast'}},
     sim=None, fixes=[])
