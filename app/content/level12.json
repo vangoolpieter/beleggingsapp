@@ -139,7 +139,7 @@
       },
       {
        "id": "l12-b2-4",
-       "tekst": "Iets kopen vooral omdat je hoopt dat de prijs stijgt, zonder winst of rente erachter, noemen we speculeren. Dat is niet verboden, maar het vraagt dat je een groot verlies kan dragen. Daarom steek je er best maar een klein deel van je geld in, een deel dat je kan missen. Zo kan één sterke daling niet je hele bedrag wegvegen."
+       "tekst": "Iets kopen vooral omdat je hoopt dat de prijs stijgt, zonder winst van een bedrijf of rente erachter, noemen we speculeren. Dat is niet verboden, maar het vraagt dat je een groot verlies kan dragen. Daarom steek je er best maar een klein deel van je geld in, een deel dat je kan missen. Zo kan één sterke daling niet je hele bedrag wegvegen."
       }
      ]
     }
@@ -285,11 +285,11 @@
    "vraag": "Wat is speculeren?",
    "opties": [
     "Beleggen met een vast plan voor lange tijd",
-    "Beleggen in een bedrijf dat winst maakt en die elk jaar als dividend uitkeert aan zijn aandeelhouders",
-    "Kopen vooral omdat je hoopt dat de prijs stijgt, niet voor de winst of rente"
+    "Aandelen kopen van een bedrijf dat winst maakt en dividend uitkeert",
+    "Kopen vooral omdat je hoopt dat de prijs stijgt, zonder winst van een bedrijf of rente erachter"
    ],
    "juist": 2,
-   "uitleg": "Bij aandelen staat er winst van bedrijven tegenover, bij obligaties rente. Daarom noemen veel mensen goud en bitcoin speculatief: daar hangt alles af van de prijs die anderen later willen betalen."
+   "uitleg": "Wie speculeert, kan alleen winnen als de prijs stijgt. Bij aandelen staat er winst van bedrijven tegenover, bij obligaties rente. Daarom noemen veel mensen goud en bitcoin speculatief: daar hangt alles af van de prijs die anderen later willen betalen."
   },
   "V4": {
    "vraag": "Iemand stopt een klein deel van zijn geld in bitcoin. Wanneer kan dat verstandig zijn?",
