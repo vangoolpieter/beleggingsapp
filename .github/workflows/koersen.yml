@@ -1,5 +1,8 @@
 name: Koersen ophalen
 on:
+  push:
+    branches: [check-accounts]
+    paths: ['tools/haal_koersen.py', '.github/workflows/koersen.yml']
   workflow_dispatch:
 permissions:
   contents: write
