@@ -17,6 +17,7 @@ def haal(code):
     reeks = data['indexes']['INDEX_LEVELS']
     return url, [{'datum': str(p['calc_date']), 'stand': p['level_eod']} for p in reeks]
 
+os.makedirs(MAP, exist_ok=True)
 fout = False
 for naam, code in INDEXEN.items():
     try:
