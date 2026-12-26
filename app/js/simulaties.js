@@ -548,11 +548,11 @@ function instap(sim, ctx) {
     h('div', { class: 'chips' }, knoppen), uit);
 }
 
-// ---------- Level 13: echt of fraude? ----------
+// ---------- Level 13: in orde of verdacht? ----------
 const BERICHTEN = [
-  { soort: 'Advertentie', tekst: 'Met deze app maakte ik van € 300 al € 5.000. Schrijf je vandaag nog in, nog maar 12 plaatsen!', van: '⭐ bekend gezicht', juist: 'fraude', signalen: ['winst', 'haast', 'gezicht'], na: 'na1' },
-  { soort: 'Groepschat', tekst: 'Onze beleggingsclub geeft 2% per week, gegarandeerd. Stort naar dit rekeningnummer.', van: '👥 beleggingsclub', juist: 'fraude', signalen: ['winst', 'storten'], na: 'na2' },
-  { soort: 'Nieuwssite', tekst: 'Wat is een indexfonds en wat kost het?', van: '📰 artikel', juist: 'echt', signalen: [], na: 'na3' },
+  { soort: 'Advertentie', tekst: 'Met deze app maakte ik van € 300 al € 5.000. Schrijf je vandaag nog in, nog maar 12 plaatsen!', van: '⭐ bekend gezicht', juist: 'verdacht', signalen: ['winst', 'haast', 'gezicht'], na: 'na1' },
+  { soort: 'Groepschat', tekst: 'Onze beleggingsclub geeft 2% per week, gegarandeerd. Stort naar dit rekeningnummer.', van: '👥 beleggingsclub', juist: 'verdacht', signalen: ['winst', 'storten'], na: 'na2' },
+  { soort: 'Nieuwssite', tekst: 'Wat is een indexfonds en wat kost het?', van: '📰 artikel', juist: 'inorde', signalen: [], na: 'na3' },
 ];
 const SIGNALEN = [['winst', 'Veel winst, geen risico'], ['haast', 'Haast'], ['gezicht', 'Een bekend gezicht'], ['storten', 'Geld storten naar een onbekende rekening']];
 function fraude(sim, ctx) {
@@ -561,16 +561,16 @@ function fraude(sim, ctx) {
     if (k >= BERICHTEN.length) { vak2.replaceChildren(h('div', { class: 'melding goed' }, 'Alle berichten bekeken.'), h('button', { class: 'linkknop', onclick: () => { k = 0; toon(); } }, '↻ Nog eens')); return; }
     const b = BERICHTEN[k]; let oordeel = null; const aan = new Set();
     const fb = h('div', { class: 'klein' });
-    const oordelen = ['echt', 'fraude', 'twijfel'].map((o) => h('button', { class: 'knop tweede klein-knop', onclick: (e) => { oordeel = o; oordelen.forEach((x) => x.classList.toggle('gekozen', x === e.currentTarget)); } }, o[0].toUpperCase() + o.slice(1)));
+    const oordelen = [['inorde', 'In orde'], ['twijfel', 'Twijfel'], ['verdacht', 'Verdacht']].map(([o, t]) => h('button', { class: 'knop tweede klein-knop', onclick: (e) => { oordeel = o; oordelen.forEach((x) => x.classList.toggle('gekozen', x === e.currentTarget)); } }, t));
     const vinkjes = SIGNALEN.map(([id, t]) => h('button', { class: 'chip', onclick: (e) => { if (aan.has(id)) aan.delete(id); else aan.add(id); e.currentTarget.classList.toggle('gekozen', aan.has(id)); } }, t));
     vak2.replaceChildren(
       h('div', { class: 'bericht' }, h('small', {}, `${b.soort} · ${b.van}`), h('p', { style: { margin: '4px 0 0' } }, b.tekst)),
       h('div', { class: 'keuzeknoppen' }, oordelen),
       h('span', { class: 'klein' }, 'Welke alarmsignalen zie je?'), h('div', { class: 'chips' }, vinkjes), fb,
       h('button', { class: 'knop klein-knop', onclick: () => {
-        if (!oordeel) { fb.textContent = 'Kies eerst: echt, fraude of twijfel.'; return; }
+        if (!oordeel) { fb.textContent = 'Kies eerst: in orde, twijfel of verdacht.'; return; }
         const gemist = b.signalen.filter((x) => !aan.has(x)).map((x) => SIGNALEN.find((y) => y[0] === x)[1]);
-        fb.textContent = `${b.juist === 'fraude' ? 'Dit is fraude.' : 'Dit is gewone informatie.'}${gemist.length ? ` Gemist: ${gemist.join(', ')}.` : b.signalen.length ? ' Je zag alle alarmsignalen.' : ''}`;
+        fb.textContent = `${b.juist === 'verdacht' ? 'Dit is verdacht: zo werken oplichters vaak.' : 'Dit is gewone informatie.'}${gemist.length ? ` Gemist: ${gemist.join(', ')}.` : b.signalen.length ? ' Je zag alle alarmsignalen.' : ''}`;
         ctx.zeg(b.na, true);
         setTimeout(() => { if (vak2.isConnected) { k++; toon(); } }, 4500);
       } }, 'Controleer'));

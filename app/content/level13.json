@@ -172,12 +172,12 @@
   }
  ],
  "simulatie": {
-  "titel": "Echt of fraude?",
+  "titel": "In orde of verdacht?",
   "type": "fraude",
   "coach": {
    "start": {
     "id": "l13-sim-1",
-    "tekst": "Lees elk bericht en kies: echt, fraude of twijfel. Duid daarna aan welke alarmsignalen je ziet."
+    "tekst": "Lees elk bericht en kies: in orde, twijfel of verdacht. Duid daarna aan welke alarmsignalen je ziet."
    },
    "na1": {
     "id": "l13-sim-2",
