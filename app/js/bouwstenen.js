@@ -146,7 +146,7 @@ function lijnen(spec) {
   // Eindwaarden naast de lijnen
   if (spec.eindWaarde) reeksen.forEach((r, k) => { // de eindwaarde automatisch, afgerond
     if (r.eindLabel || r.stippel || (k > 0 && !r.naam)) return;
-    const v = r.p[r.p.length - 1], st = v >= 10000 ? 1000 : v >= 1000 ? 100 : 10;
+    const v = r.p[r.p.length - 1], st = v >= 10000 ? 1000 : v >= 1000 ? 100 : v >= 100 ? 10 : 1; // afrondingsregel
     r.eindLabel = `± ${euroKort(Math.round(v / st) * st)}`;
   });
   const eindLabels = reeksen.filter((r) => r.eindLabel).map((r) => {

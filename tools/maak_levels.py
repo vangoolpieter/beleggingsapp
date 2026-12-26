@@ -81,7 +81,7 @@ C[2] = dict(
                      'xLabels': ['15', '35 jaar', '45', '55 jaar'], 'duur': 3200, 'markers': [
                          {'reeks': 0, 'positie': 0.5, 'label': '20 jaar', 'tekst': 'Na 20 jaar (12.000 ingelegd): spaarrekening ± € 13.000, obligaties ± € 16.000, aandelen ± € 25.000.'},
                          {'reeks': 0, 'positie': 0.75, 'label': '30 jaar', 'tekst': 'Na 30 jaar (18.000 ingelegd): spaarrekening ± € 21.000, obligaties ± € 29.000, aandelen ± € 58.000.'},
-                         {'reeks': 0, 'positie': 1, 'label': '40 jaar', 'tekst': 'Na 40 jaar (24.000 ingelegd): spaarrekening ± € 30.000, obligaties ± € 46.000, aandelen ± € 124.000.'}],
+                         {'reeks': 0, 'positie': 1, 'label': '40 jaar', 'tekst': 'Na 40 jaar (24.000 ingelegd): spaarrekening ± € 29.000, obligaties ± € 46.000, aandelen ± € 124.000.'}],
                      'voetnoot': 'Rekenvoorbeeld met 1%, 3% en 7% per jaar. Geen voorspelling: echte rendementen gaan op en neer.'}}},
     sim=dict(type='sneeuwbal', sleutels={'Coach': 'start', 'Coach als de jaren boven 30 gaan': 'steil', 'Coach als de schakelaar op winst opnemen staat': 'opnemen',
                                          'Coach als het rendement op 0 staat': 'nul', 'Coach als iemand de jaren verdubbelt': 'verdubbel'}),
@@ -228,7 +228,7 @@ C[11] = dict(
                      'groepen': [{'label': '2008', 'waarden': [-38, 11]}, {'label': '2013', 'waarden': [21, -31]}, {'label': '2022', 'waarden': [-13, 6]}],
                      'voetnoot': 'Rendement over het hele jaar, in euro, afgerond (benadering).'}},
              3: {0: {'type': 'lijnen', 'titel': '€ 100 in goud, gekocht op de top van 1980', 'yAs': '€', 'series': [{'bron': 'goud'}], 'xLabels': ['1980', {'tekst': '2000', 'positie': 20 / 46}, '2026'], 'duur': 3000,
-                     'waarden': [{'positie': 0, 'tekst': '€ 100'}, {'positie': 20 / 46, 'tekst': '± € 30', 'onder': False}, {'positie': 45 / 46, 'tekst': '± € 470'}], 'markers': [
+                     'waarden': [{'positie': 0, 'tekst': '€ 100'}, {'positie': 20 / 46, 'tekst': '± € 32', 'onder': False}, {'positie': 45 / 46, 'tekst': '± € 470'}], 'markers': [
                      {'positie': pos(10, 47), 'label': '1980–2000', 'tekst': '1980–2000: twintig jaar na de top was goud nog ongeveer een derde waard. Wie op de top kocht, wachtte meer dan 25 jaar.'},
                      {'positie': pos(45, 47), 'label': '2024–2026', 'tekst': '2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager.'}],
                      'voetnoot': 'Eind 2026: ± € 340. Goudprijs, benadering op basis van jaarcijfers (in dollar, omgerekend naar € 100 aan de start).'}},

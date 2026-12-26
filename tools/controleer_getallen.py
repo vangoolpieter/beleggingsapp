@@ -13,7 +13,10 @@ from getallen import GETALLEN, BRONNEN, GERAADPLEEGD
 APP = os.path.join(os.path.dirname(__file__), '..', 'app', 'content')
 
 
-def inhoud(level):
+def inhoud(level, bestand=None):
+    if bestand:  # bv. 'js/simulaties.js': getallen die in de code van een simulatie staan
+        with open(os.path.join(APP, '..', bestand), encoding='utf-8') as f:
+            return f.read()
     naam = 'eindtest.json' if level == 'eindtest' else f'level{level}.json'
     with open(os.path.join(APP, naam), encoding='utf-8') as f:
         return json.dumps(json.load(f), ensure_ascii=False)
@@ -32,7 +35,9 @@ def controleer():
     fouten, open_ = [], []
     cache = {}
     for g in GETALLEN:
-        t = cache.setdefault(g['level'], inhoud(g['level']))
+        sleutel = (g['level'], g.get('bestand'))
+        if sleutel not in cache: cache[sleutel] = inhoud(*sleutel)
+        t = cache[sleutel]
         if g['tekst'] not in t:
             fouten.append(f"Level {g['level']}: tekst niet meer gevonden: «{g['tekst']}»")
         if g['soort'] == 'berekening':
@@ -54,7 +59,7 @@ def markdown():
     uit = ['# Bronnen en berekeningen', '',
            'Elk getal in de app, met waar het vandaan komt of hoe het berekend is. Bij elke publicatie rekent een script '
            'alle berekeningen opnieuw uit en kijkt het na of de tekst nog in de app staat. Klopt iets niet, dan wordt er niet gepubliceerd.', '',
-           '**Afrondingsregel:** bedragen tot 100 op € 1, daarboven op € 10 of € 100; procenten op hele procenten (kleine verschillen '
+           '**Afrondingsregel (hoogstens zo grof, preciezer mag altijd):** bedragen tot 100 op € 1, tot 1.000 op € 10, tot 10.000 op € 100, daarboven op € 1.000; procenten op hele procenten (kleine verschillen '
            'met één cijfer na de komma); altijd ‘ongeveer’ of ‘±’ als er afgerond is.', '',
            f'Bronnen geraadpleegd op {GERAADPLEEGD}.', '', '## Bronnenlijst', '']
     for k, b in BRONNEN.items():
@@ -71,7 +76,8 @@ def markdown():
             bron = ('bron ' + ' en '.join(map(str, echte))) if echte else 'rekenvoorbeeld'
             uitleg = f'{uitleg} ({bron})' if uitleg else bron.capitalize()
             status = '✓' if g.get('status') == 'ok' else f"Na te kijken: {g.get('opmerking', '')}"
-            uit.append(f"| {g['tekst']} | {uitleg} | {status} |")
+            if g.get('bestand'): uitleg = f"Simulatie: {uitleg}"
+            uit.append(f"| {g.get('toon', g['tekst'])} | {uitleg} | {status} |")
     return '\n'.join(uit)
 
 
