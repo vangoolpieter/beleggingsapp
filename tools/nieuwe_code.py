@@ -8,7 +8,7 @@ import json, os, random, urllib.request
 AFSTAND = 25
 URL = os.environ['SUPABASE_URL'].rstrip('/') + '/rest/v1/code'
 SLEUTEL = os.environ['SUPABASE_SECRET_KEY']
-KOP = {'apikey': SLEUTEL, 'Authorization': f'Bearer {SLEUTEL}', 'Content-Type': 'application/json'}
+KOP = {'apikey': SLEUTEL, 'Content-Type': 'application/json', 'User-Agent': 'kraakdekluis-code'}  # nieuwe sleutels: enkel apikey, geen Bearer
 
 
 def vraag(methode, url, data=None):
