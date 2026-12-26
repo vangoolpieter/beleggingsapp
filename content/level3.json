@@ -1,0 +1,442 @@
+{
+ "level": 3,
+ "titel": "Een stukje van een bedrijf",
+ "badge": "Mede-eigenaar",
+ "badgeIcoon": "🍟",
+ "duur": {
+  "basis": 13,
+  "verdieping": 16
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🍟",
+   "titel": "Frituur De Gouden Friet"
+  },
+  "coach": [
+   {
+    "id": "l3-start-1",
+    "tekst": "Level 3. Tot nu toe ging het over sparen. Vandaag word je eigenaar. Niet van een heel bedrijf, wel van een klein stukje."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l3-terug-1",
+  "tekst": "Eerst twee vragen van vorige keer."
+ },
+ "blokjes": [
+  {
+   "titel": "Wat is een aandeel?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "raster",
+      "titel": "De frituur in 100 stukjes van € 1.000",
+      "totaal": 100,
+      "kolommen": 10,
+      "aan": 40,
+      "jij": 0,
+      "legende": [
+       {
+        "kleur": "accent",
+        "tekst": "te koop"
+       },
+       {
+        "kleur": "navy",
+        "tekst": "jouw stukje"
+       },
+       {
+        "kleur": "zacht",
+        "tekst": "houdt de eigenares"
+       }
+      ]
+     },
+     "coach": [
+      {
+       "id": "l3-b1-1",
+       "tekst": "Dit is Frituur De Gouden Friet. De eigenares wil een tweede zaak openen, maar daarvoor heeft ze 40.000 euro nodig. Ze heeft een idee: ze verdeelt haar frituur in honderd stukjes van 1.000 euro en verkoopt er veertig. De andere zestig houdt ze zelf, zo blijft zij de baas."
+      },
+      {
+       "id": "l3-b1-2",
+       "tekst": "Koop jij één stukje, dan ben je voor 1 procent eigenaar van de frituur. Zo’n stukje heet een aandeel. Wie aandelen heeft, is aandeelhouder."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🍟",
+        "titel": "De Gouden Friet",
+        "tekst": "100 stukjes"
+       },
+       {
+        "icoon": "🏢",
+        "titel": "Groot bedrijf",
+        "tekst": "miljoenen stukjes"
+       },
+       {
+        "icoon": "🏛️",
+        "titel": "De beurs",
+        "tekst": "waar je ze koopt en verkoopt"
+       }
+      ],
+      "titel": "Van frituur tot beurs",
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l3-b1-3",
+       "tekst": "Grote bedrijven doen hetzelfde, maar dan met miljoenen of zelfs miljarden stukjes. Die kan je kopen en verkopen op de beurs. Hoe dat werkt, leggen we je later nog uit."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "pizza",
+      "titel": "Twee even grote pizza’s van € 16",
+      "links": {
+       "stukken": 8,
+       "aan": 1,
+       "label": "8 stukken van € 2"
+      },
+      "rechts": {
+       "stukken": 80,
+       "aan": 10,
+       "label": "80 stukjes van € 0,20"
+      },
+      "conclusie": "Voor € 2 krijg je 1 groot stuk of 10 kleine stukjes: evenveel pizza."
+     },
+     "coach": [
+      {
+       "id": "l3-b1-4",
+       "tekst": "Let op: de prijs van één aandeel kan je niet vergelijken tussen bedrijven. Snij je een pizza in 8 stukken, dan is elk stuk groot. Snij je dezelfde pizza in 80 stukken, dan is elk stuk klein, en dus goedkoper. Toch krijg je voor je geld evenveel pizza. Bij aandelen is het net zo: je moet weten hoe groot jouw stuk van het hele bedrijf is."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "B5"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "Winst en dividend",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "stroom",
+      "titel": "Van friet tot winst",
+      "stappen": [
+       {
+        "icoon": "💶",
+        "titel": "Omzet",
+        "tekst": "alles wat binnenkomt"
+       },
+       {
+        "icoon": "🥔",
+        "titel": "Kosten",
+        "tekst": "aardappelen, olie, loon, huur"
+       },
+       {
+        "icoon": "⭐",
+        "titel": "Winst",
+        "tekst": "wat overblijft",
+        "accent": true
+       },
+       {
+        "icoon": "🔀",
+        "titel": "Twee keuzes",
+        "tekst": "dividend voor de aandeelhouders, of terug in de frituur"
+       }
+      ]
+     },
+     "coach": [
+      {
+       "id": "l3-b2-1",
+       "tekst": "Een bedrijf verkoopt iets: hier friet. Alles wat binnenkomt, heet omzet. Daar gaan de kosten af: aardappelen, olie, loon en huur. Wat overblijft, is de winst."
+      },
+      {
+       "id": "l3-b2-2",
+       "tekst": "Met die winst kan het bedrijf twee dingen doen. Het kan een deel uitdelen aan de aandeelhouders. Dat heet een dividend. Of het steekt de winst terug in het bedrijf, bijvoorbeeld in die tweede frituur."
+      },
+      {
+       "id": "l3-b2-3",
+       "tekst": "Allebei kan goed zijn. Een dividend is een keuze, geen verplichting. Groeit het bedrijf, dan zijn beleggers vaak bereid meer te betalen voor een stukje. Let wel: jij verdient aan een hogere prijs voor je stukje, de koers, of aan een dividend, niet rechtstreeks aan de winst. Hoe die koers tot stand komt, leggen we je later nog uit."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "📈",
+       "titel": "Voor het dividend",
+       "regels": [
+        "aandeel € 100",
+        "op je rekening € 0"
+       ]
+      },
+      "rechts": {
+       "icoon": "💶",
+       "titel": "Na het dividend",
+       "regels": [
+        "aandeel ± € 98",
+        "op je rekening € 2"
+       ],
+       "accent": true
+      },
+      "titel": "Een dividend is geen gratis geld",
+      "voetnoot": "In beide gevallen heb je samen € 100."
+     },
+     "coach": [
+      {
+       "id": "l3-b2-4",
+       "tekst": "Een dividend is geen gratis geld. Staat een aandeel op 100 euro en betaalt het 2 euro dividend, dan zakt de koers ongeveer naar 98 euro. Je hebt nog altijd 100 euro, alleen zit 2 euro nu op je rekening in plaats van in het bedrijf.",
+       "verdieping": true
+      },
+      {
+       "id": "l3-b2-5",
+       "tekst": "Je kan een dividend ook meteen opnieuw beleggen in extra aandelen. Dan krijg je volgend jaar dividend op meer aandelen. Zo rolt de rentesneeuwbal verder.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2",
+    "B3"
+   ],
+   "extra": [
+    "V1",
+    "V2"
+   ]
+  },
+  {
+   "titel": "En als de waarde daalt?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "verloop",
+      "titel": "Wat jouw aandeel waard was",
+      "tempo": 2300,
+      "punten": [
+       {
+        "waarde": 1000,
+        "label": "je koopt\n1 aandeel"
+       },
+       {
+        "waarde": 600,
+        "label": "2de frituur:\nweinig klanten"
+       },
+       {
+        "waarde": 200,
+        "label": "schulden\nbij de bank"
+       },
+       {
+        "waarde": 0,
+        "label": "failliet"
+       }
+      ],
+      "vloerTekst": "Lager dan € 0 kan niet: je verliest hooguit je € 1.000. De schulden betaal jij niet."
+     },
+     "coach": [
+      {
+       "id": "l3-b3-1",
+       "tekst": "Eigenaar zijn heeft ook een andere kant. Verdient het bedrijf minder, dan willen beleggers vaak minder betalen voor een stukje. In het uiterste geval gaat het bedrijf failliet."
+      },
+      {
+       "id": "l3-b3-2",
+       "tekst": "Dan is je aandeel bijna niets meer waard. Maar je kan hooguit verliezen wat je erin stak. De schulden van het bedrijf hoef jij niet te betalen."
+      },
+      {
+       "id": "l3-b3-3",
+       "tekst": "Daarom zet je beter niet al je geld op één bedrijf. Hoe je dat slim spreidt, leggen we je later nog uit."
+      },
+      {
+       "id": "l3-b3-4",
+       "tekst": "Bij een faillissement worden eerst de schuldeisers betaald, zoals wie het bedrijf geld leende: de obligatiehouders. Aandeelhouders komen pas daarna, en meestal blijft er dan niets over. Daarom is een aandeel riskanter dan een lening aan hetzelfde bedrijf.",
+       "verdieping": true
+      },
+      {
+       "id": "l3-b3-5",
+       "tekst": "Dat is het grote verschil tussen sparen en beleggen. Sparen is stabiel maar groeit traag. Beleggen geeft kans op meer rendement, met kans op tijdelijk of zelfs definitief verlies.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B4"
+   ],
+   "extra": [
+    "V3",
+    "V4"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "Jouw stukje van de frituur",
+  "type": "frituur",
+  "coach": {
+   "start": {
+    "id": "l3-sim-0",
+    "tekst": "Nu ben jij aandeelhouder. Je hebt één aandeel van 1.000 euro in De Gouden Friet. Vijf jaar lang gebeurt er van alles, en twee keer mag jij mee stemmen."
+   },
+   "dividend": {
+    "id": "l3-sim-1",
+    "tekst": "Je kreeg geld op je rekening, maar je stukje werd niet meer waard. Het geld zit nu bij jou in plaats van in de frituur."
+   },
+   "investering": {
+    "id": "l3-sim-2",
+    "tekst": "Geen dividend dit jaar, maar de frituur investeert. Als dat lukt, willen kopers later vaak meer betalen voor jouw stukje."
+   },
+   "failliet": {
+    "id": "l3-sim-3",
+    "tekst": "Zo kan het ook aflopen. Je aandeel is bijna niets meer waard, maar meer dan 1.000 euro verlies je niet. Stel je voor dat je al je geld in deze ene frituur had gestoken."
+   },
+   "groei": {
+    "id": "l3-sim-4",
+    "tekst": "Deze keer groeide de frituur. Onthoud wel: je wist op voorhand niet hoe het zou aflopen. Speel gerust nog eens: de afloop is elke keer anders."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l3-einde-1",
+   "tekst": "Level 3 is klaar. Met een aandeel ben je eigenaar van een stukje bedrijf: de waarde kan stijgen en dalen, en meer dan je inleg kan je niet verliezen. Tijd voor het derde getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l3-kraak-1",
+   "tekst": "Weer een getal buitgemaakt:"
+  },
+  "titel": "Schijf drie valt op zijn plaats!",
+  "naKlik": {
+   "id": "l3-kraak-3",
+   "tekst": "Drie van de zestien. Je begint dit te kunnen."
+  },
+  "naGetal": {
+   "id": "l3-kraak-2",
+   "tekst": "Draai rustig, een kluis vergeeft geen haast."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Je koopt een aandeel van Frituur De Gouden Friet. Wat bezit je dan?",
+   "opties": [
+    "Een lening aan het bedrijf, met rente",
+    "Een klein stukje van het bedrijf",
+    "Een recht op een vast deel van de omzet"
+   ],
+   "juist": 1,
+   "uitleg": "Een aandeel is een eigendomsbewijs. Een lening aan een bedrijf heet een obligatie; daarover later meer."
+  },
+  "B2": {
+   "vraag": "Wat is een dividend?",
+   "opties": [
+    "Rente die het bedrijf je elk jaar verplicht betaalt",
+    "De kost die je betaalt om het aandeel te bewaren",
+    "Een deel van de winst dat aan aandeelhouders uitbetaald wordt"
+   ],
+   "juist": 2,
+   "uitleg": "Een bedrijf met winst kan een deel uitbetalen als dividend. Dat is een keuze, geen verplichting."
+  },
+  "B3": {
+   "vraag": "Een bedrijf maakt winst maar betaalt geen dividend uit. Wat kan het met die winst doen?",
+   "opties": [
+    "Ze opnieuw in het bedrijf steken om te groeien",
+    "Het moet ze volledig afgeven aan de overheid",
+    "Het moet ze later toch verdelen onder de aandeelhouders"
+   ],
+   "juist": 0,
+   "uitleg": "Veel groeibedrijven investeren hun winst in nieuwe producten of fabrieken. Als dat lukt, zijn beleggers vaak bereid meer te betalen voor een aandeel. Jij verdient dan aan die hogere koers."
+  },
+  "B4": {
+   "vraag": "Het bedrijf waarvan je een aandeel hebt, gaat failliet. Wat gebeurt er meestal?",
+   "opties": [
+    "Je krijgt terug wat je erin stak, want de bank waar je het kocht betaalt je terug",
+    "Je moet als eigenaar mee de schulden van het bedrijf afbetalen, naar verhouding van je aandelen",
+    "Je aandeel is bijna niets meer waard, maar meer dan wat je erin stak verlies je niet"
+   ],
+   "juist": 2,
+   "uitleg": "Als aandeelhouder kan je hooguit verliezen wat je erin stak. Daarom spreid je beter over veel bedrijven."
+  },
+  "B5": {
+   "vraag": "Een aandeel van bedrijf A kost €10, een aandeel van bedrijf B kost €400. Welk is de betere belegging?",
+   "opties": [
+    "A, want goedkope aandelen stijgen sneller",
+    "B, want een duur aandeel is van een beter bedrijf",
+    "Dat kan je aan de prijs alleen niet zien"
+   ],
+   "juist": 2,
+   "uitleg": "De prijs van één aandeel zegt niets zolang je niet weet hoe groot je stuk van het bedrijf is. Een klein stuk pizza is goedkoper, maar je krijgt ook minder pizza. Met €400 koop je 40 aandelen van A of 1 aandeel van B."
+  },
+  "V1": {
+   "vraag": "Een aandeel staat op €100 en betaalt €2 dividend uit. Wat gebeurt er ongeveer met de koers op de dag dat het dividend van het aandeel afgaat?",
+   "opties": [
+    "Die stijgt naar ongeveer €102, want het bedrijf deelt winst",
+    "Die zakt naar ongeveer €98, want het geld verlaat het bedrijf",
+    "Die blijft €100, want dividend staat los van de koers"
+   ],
+   "juist": 1,
+   "uitleg": "Een dividend is geen gratis geld, maar een deel van je bezit dat je in cash krijgt. Die dag heet de ex-dividenddatum; de uitbetaling volgt een paar dagen later."
+  },
+  "V2": {
+   "vraag": "Je krijgt dividend en belegt het meteen opnieuw in extra aandelen van hetzelfde bedrijf. Wat gebeurt er?",
+   "opties": [
+    "Volgend jaar krijg je dividend op meer aandelen",
+    "Het bedrijf moet je volgend jaar een hoger dividend per aandeel geven",
+    "Je dividend wordt een lening aan het bedrijf"
+   ],
+   "juist": 0,
+   "uitleg": "Met je dividend koop je extra aandelen. Volgend jaar krijg je dus dividend op meer aandelen. Zo rolt de rentesneeuwbal verder."
+  },
+  "V3": {
+   "vraag": "Een bedrijf gaat failliet. Wie krijgt als eerste geld terug uit wat er overblijft?",
+   "opties": [
+    "De aandeelhouders, want zij zijn de eigenaars",
+    "De schuldeisers, zoals obligatiehouders",
+    "Iedereen tegelijk, volgens wat hij inlegde"
+   ],
+   "juist": 1,
+   "uitleg": "Schuldeisers gaan voor. Aandeelhouders krijgen pas iets als alle schulden betaald zijn, en dat is zelden. Daarom is een aandeel riskanter dan een obligatie van hetzelfde bedrijf."
+  },
+  "V4": {
+   "vraag": "Wat is het belangrijkste verschil tussen sparen en beleggen?",
+   "opties": [
+    "Beleggen brengt na een paar jaar zeker meer op dan sparen",
+    "Sparen brengt op lange termijn meestal meer op, beleggen geeft vooral snel resultaat op korte termijn",
+    "Beleggen geeft kans op meer rendement, met kans op tijdelijk of definitief verlies"
+   ],
+   "juist": 2,
+   "uitleg": "Bij sparen is je bedrag stabiel maar groeit het traag. Bij beleggen draag je risico in ruil voor een hoger verwacht rendement op lange termijn."
+  }
+ },
+ "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

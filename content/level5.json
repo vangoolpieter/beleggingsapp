@@ -1,0 +1,472 @@
+{
+ "level": 5,
+ "titel": "Waarom koersen schommelen",
+ "badge": "Golfrijder",
+ "badgeIcoon": "🌊",
+ "duur": {
+  "basis": 14,
+  "verdieping": 17
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🌊",
+   "titel": "Op en neer, en toch vooruit"
+  },
+  "coach": [
+   {
+    "id": "l5-start-1",
+    "tekst": "Level 5. Je weet al hoe een koers ontstaat. Vandaag kijken we hoe die koers over de jaren beweegt. Op en neer, en toch vooruit."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l5-terug-1",
+  "tekst": "Eerst een paar vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Op en neer",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "keuze",
+      "titel": "Je wereldaandelen-ETF na een maand",
+      "opties": [
+       {
+        "label": "Verkopen",
+        "resultaat": "Je hebt nu € 800 cash. Het verlies van € 200 staat vast.",
+        "kleur": "fout"
+       },
+       {
+        "label": "Laten staan",
+        "resultaat": "Je bezit is nu € 800 waard, maar het verlies staat nog niet vast. De koers kan ook weer stijgen."
+       }
+      ],
+      "icoon": "📉",
+      "waarde": "€ 1.000 → € 800",
+      "tekst": "Wat doe je?"
+     },
+     "coach": [
+      {
+       "id": "l5-b1-1",
+       "tekst": "Stel: je hebt 1.000 euro in een wereldaandelen-ETF. Na een maand staat er 800 euro. Ben je dan 200 euro kwijt?"
+      },
+      {
+       "id": "l5-b1-2",
+       "tekst": "Je bezit is op dat moment 200 euro minder waard. Maar het verlies staat pas vast als je verkoopt. Laat je het staan, dan kan de koers ook weer stijgen."
+      },
+      {
+       "id": "l5-b1-3",
+       "tekst": "En ja, ook een wereldaandelen-ETF daalt. Hij volgt de markt, en als de markt daalt, daalt hij mee. Soms duurt dat een paar maanden, soms een paar jaar. Spreiden beschermt je tegen één bedrijf dat het minder doet, niet tegen een markt die daalt."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "B4"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "Twintig jaar in één lijn",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "lijnen",
+      "titel": "Twintig jaar wereldaandelen (start € 1.000)",
+      "yAs": "€",
+      "eindWaarde": true,
+      "series": [
+       {
+        "bron": "wereldMaand",
+        "van": [
+         2006,
+         1
+        ],
+        "tot": [
+         2025,
+         12
+        ],
+        "start": 1000
+       }
+      ],
+      "xLabels": [
+       "2006",
+       "2015",
+       "2025"
+      ],
+      "duur": 3000,
+      "markers": [
+       {
+        "positie": 0.155,
+        "label": "2008",
+        "tekst": "2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in mei 2007 tot februari 2009: ongeveer de helft lager. Pas in februari 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau."
+       },
+       {
+        "positie": 0.711,
+        "label": "2020",
+        "tekst": "2020, corona: winkels en fabrieken gingen dicht en niemand wist hoe lang het zou duren. In een paar weken ongeveer een derde lager. De grafiek toont de stand op het einde van elke maand, daarom zie je hier een kleinere daling. Binnen het jaar was het oude niveau terug."
+       },
+       {
+        "positie": 0.837,
+        "label": "2022",
+        "tekst": "2022, inflatie: de prijzen stegen snel, onder meer door dure energie, en daarom ging de rente snel omhoog. Over het hele jaar ongeveer 13% lager. Halfweg 2023, anderhalf jaar na de top van eind 2021, stond de koers terug op het oude niveau."
+       }
+      ],
+      "voetnoot": "MSCI World in euro, met dividenden, stand op het einde van elke maand. Het verleden is geen belofte voor de toekomst."
+     },
+     "coach": [
+      {
+       "id": "l5-b2-1",
+       "tekst": "Dit is twintig jaar wereldaandelen in één lijn. Zie je de richting? Over het geheel ging het omhoog. Maar niet in een rechte lijn."
+      },
+      {
+       "id": "l5-b2-2",
+       "tekst": "In 2008, tijdens de bankencrisis, daalde de wereldbeurs in één jaar met ongeveer 38 procent, in euro. Pas in 2013, bijna zes jaar na de top van 2007, stond de koers in euro terug op het oude niveau. In 2020, bij corona, ging het in een paar weken ongeveer een derde omlaag. Toen was het oude niveau binnen het jaar terug. In 2022, toen de prijzen en de rente snel stegen, daalde de koers ongeveer 13 procent."
+      },
+      {
+       "id": "l5-b2-3",
+       "tekst": "Sinds 1900 brachten aandelen wereldwijd meer op dan sparen of obligaties, met dalingen zoals deze onderweg. Obligaties zijn leningen aan landen of bedrijven; daarover later meer. Dat is wat er gebeurde. Het is geen belofte voor de toekomst."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "bereik",
+      "titel": "Slechtste en beste rendement per jaar, naargelang je belegd bleef",
+      "eenheid": "%",
+      "items": [
+       {
+        "label": "1 jaar",
+        "min": -39,
+        "max": 47
+       },
+       {
+        "label": "5 jaar",
+        "min": -3,
+        "max": 28
+       },
+       {
+        "label": "10 jaar",
+        "min": -1,
+        "max": 19
+       },
+       {
+        "label": "20 jaar",
+        "min": 6,
+        "max": 17
+       }
+      ],
+      "voetnoot": "S&P 500 met dividenden, in dollar, 1950–2021. Bron: J.P. Morgan Asset Management, Guide to the Markets. Het verleden is geen garantie."
+     },
+     "coach": [
+      {
+       "id": "l5-b2-4",
+       "tekst": "Hoe langer je belegd bleef, hoe kleiner de kans op verlies. Wie sinds 1950 maar één jaar in de Amerikaanse beurs belegde, kon eindigen tussen min 39 en plus 47 procent. Wie twintig jaar bleef, haalde in de slechtste periode nog ongeveer 6 procent per jaar. Dat is geen garantie: in Japan duurde het 34 jaar voor de beurs terug op haar top stond. Wie over de hele wereld spreidde, kwam in het verleden wel sneller terug. En over lange periodes brachten aandelen meer op dan sparen. Een belofte voor de toekomst is dat niet."
+      },
+      {
+       "id": "l5-b2-5",
+       "tekst": "Hoeveel was dat? Volgens een jaarlijks onderzoek van de Zwitserse bank UBS groeiden aandelen wereldwijd sinds 1900 met ongeveer 5 procent per jaar bovenop de inflatie. Dat is een gemiddelde over meer dan 100 jaar, met grote verschillen tussen periodes. Een groot deel van het rendement komt ook van een klein aantal sterke dagen, vaak vlak na een grote daling. Wie in zo’n periode uitstapt en een paar van die dagen mist, haalt over de jaren een veel lager rendement.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🐂",
+       "titel": "Stierenmarkt",
+       "regels": [
+        "minstens 20% boven het dieptepunt",
+        "de stier stoot zijn hoorns omhoog"
+       ],
+       "accent": true
+      },
+      "rechts": {
+       "icoon": "🐻",
+       "titel": "Berenmarkt",
+       "regels": [
+        "minstens 20% onder de top",
+        "de beer slaat zijn klauwen omlaag"
+       ]
+      },
+      "titel": "Een weetje"
+     },
+     "coach": [
+      {
+       "id": "l5-b2-6",
+       "tekst": "Een weetje. Zakt de beurs minstens 20 procent onder haar top, dan spreken beleggers van een berenmarkt. Stijgt de beurs minstens 20 procent vanaf een dieptepunt, dan spreken ze van een stierenmarkt. Denk aan hoe ze vechten: een stier stoot zijn hoorns omhoog, een beer slaat zijn klauwen naar beneden."
+      },
+      {
+       "id": "l5-b2-7",
+       "tekst": "En kon iemand die dalingen op voorhand zien aankomen? Achteraf lijkt het logisch. Op voorhand voorspelde niemand ze betrouwbaar, en ook niet wanneer het herstel zou komen. Daarom verandert een langetermijnbelegger zijn plan niet door het nieuws van één dag."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2",
+    "B3",
+    "B5"
+   ],
+   "extra": [
+    "V5"
+   ]
+  },
+  {
+   "titel": "Niet alles schommelt even veel",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "staven",
+      "titel": "Hoeveel schommelt het meestal per jaar?",
+      "items": [
+       {
+        "label": "spaargeld",
+        "waarde": 0.5,
+        "tekst": "± 0%"
+       },
+       {
+        "label": "obligaties",
+        "waarde": 5,
+        "tekst": "± 5%"
+       },
+       {
+        "label": "aandelen",
+        "waarde": 13,
+        "tekst": "± 13%"
+       },
+       {
+        "label": "bitcoin",
+        "waarde": 57,
+        "tekst": "± 57%",
+        "accent": true
+       }
+      ],
+      "voetnoot": "Afgeronde voorbeelden van de normale schommeling per jaar."
+     },
+     "coach": [
+      {
+       "id": "l5-b3-1",
+       "tekst": "Niet elke belegging beweegt even veel. Spaargeld blijft bijna vlak. Obligaties bewegen wat meer, aandelen nog meer, en bitcoin, een digitale munt, het meest. Wat meer kan opbrengen, schommelt meestal ook meer."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "emoji",
+      "icoon": "💰",
+      "titel": "Geld dat je lang kan missen",
+      "tekst": "Alleen dat geld beleg je."
+     },
+     "coach": [
+      {
+       "id": "l5-b3-2",
+       "tekst": "Daarom beleg je alleen geld dat je lange tijd kan missen. Heb je het toch nodig terwijl de koers lager staat, dan moet je misschien verkopen op een moment dat je zelf niet kiest. Lenen om te beleggen maakt dat risico nog groter."
+      },
+      {
+       "id": "l5-b3-3",
+       "tekst": "Beleggers noemen die schommeling volatiliteit. Wie meer rendement wil, moet meestal meer volatiliteit aanvaarden. Maar meer volatiliteit is geen garantie op meer rendement. En een daling herstellen vraagt meer dan je denkt: zakt iets 50 procent, van 1.000 naar 500 euro, dan moet het daarna verdubbelen, plus 100 procent, om terug op 1.000 euro te staan.",
+       "verdieping": true
+      },
+      {
+       "id": "l5-b3-4",
+       "tekst": "Hoeveel schommeling jij aankan, hangt vooral af van twee dingen: hoe lang je het geld niet nodig hebt, en of je rustig blijft als je waarde daalt. Wat vrienden verdienen of wat de beurs vorig jaar deed, zegt daar niets over.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B6"
+   ],
+   "extra": [
+    "V1",
+    "V2",
+    "V3",
+    "V4"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "Blijven of verkopen?",
+  "type": "blijven",
+  "coach": {
+   "start": {
+    "id": "l5-sim-0",
+    "tekst": "Nu speel je twintig jaar af als een film. Je start met 1.000 euro. Bij elke grote daling pauzeert de film en kies jij: blijven of verkopen."
+   },
+   "pauze": {
+    "id": "l5-sim-1",
+    "tekst": "Je waarde is gedaald. Wat doe je? Er is geen fout antwoord in deze oefening. Kijk vooral wat er daarna gebeurt."
+   },
+   "verkoopt": {
+    "id": "l5-sim-2",
+    "tekst": "Je hebt verkocht. Nu moet je nog een keuze maken: wanneer stap je terug in? Dat is de tweede keer dat je het moment moet raden."
+   },
+   "blijft": {
+    "id": "l5-sim-3",
+    "tekst": "Je blijft zitten. De waarde blijft voorlopig lager. Kijk wat er de volgende jaren gebeurt."
+   },
+   "einde": {
+    "id": "l5-sim-4",
+    "tekst": "Vergelijk je eindbedrag met dat van wie altijd bleef. Bij deze twintig jaar haalde blijven meestal meer op dan verkopen en later terugkopen. Dat komt omdat de sterkste dagen vaak vlak na de zwakste kwamen."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l5-einde-1",
+   "tekst": "Level 5 is klaar. Koersen gaan op en neer, niemand weet op voorhand wanneer, en een daling is pas een verlies als je verkoopt. Tijd voor het vijfde getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l5-kraak-1",
+   "tekst": "Getal nummer vijf is van jou:"
+  },
+  "titel": "Vijf schijven op een rij!",
+  "naKlik": {
+   "id": "l5-kraak-3",
+   "tekst": "Bijna een derde van de code. Nog 11 te gaan."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Stel: je hebt een ETF die 20% zakt in een maand. Je verkoopt niet. Heb je verlies gemaakt?",
+   "opties": [
+    "Nee, zolang je niet verkoopt is er niets veranderd",
+    "Je bezit is minder waard, maar het verlies staat pas vast als je verkoopt",
+    "Ja, je bent die 20% definitief kwijt, ook als de koers later weer helemaal herstelt"
+   ],
+   "juist": 1,
+   "uitleg": "Een daling is tijdelijk zolang je belegd blijft: de koers kan herstellen. Wie in paniek verkoopt, maakt een tijdelijke daling definitief."
+  },
+  "B2": {
+   "vraag": "Wat deed de aandelenmarkt historisch op lange termijn?",
+   "opties": [
+    "Ze steeg elk jaar een beetje",
+    "Ze bleef gemiddeld ongeveer gelijk",
+    "Ze steeg, met grote dalingen onderweg"
+   ],
+   "juist": 2,
+   "uitleg": "Aandelen brachten sinds 1900 meer op dan sparen en obligaties, maar met jaren van grote dalingen. Het verleden is wel geen garantie voor de toekomst."
+  },
+  "B3": {
+   "vraag": "Kan iemand betrouwbaar voorspellen wanneer de beurs gaat dalen?",
+   "opties": [
+    "Nee, niemand kan dat betrouwbaar",
+    "Ja, experten zien het meestal aankomen",
+    "Ja, als je het nieuws elke dag goed volgt"
+   ],
+   "juist": 0,
+   "uitleg": "Sommige mensen raden het eens juist, maar niemand doet het telkens opnieuw. Daarom blijf je beter belegd."
+  },
+  "B4": {
+   "vraag": "Kan een wereldaandelen-ETF ook dalen?",
+   "opties": [
+    "Nee, als het ene land daalt, stijgt meestal een ander",
+    "Ja, als de markt daalt, daalt hij mee, soms jaren",
+    "Ja, maar meestal maar een paar dagen, daarna herstelt hij"
+   ],
+   "juist": 1,
+   "uitleg": "Een wereldaandelen-ETF volgt de markt, bij stijgingen en bij dalingen. Spreiden beschermt je tegen één bedrijf dat het minder doet, niet tegen een dalende markt."
+  },
+  "B5": {
+   "vraag": "Op het nieuws: ‘Beurs zakt 5% vandaag’. Wat doet een langetermijnbelegger?",
+   "opties": [
+    "Snel verkopen en later goedkoper terugkopen",
+    "Bijkopen in de belegging die vandaag steeg",
+    "Niets bijzonders: het plan blijft hetzelfde"
+   ],
+   "juist": 2,
+   "uitleg": "Één dag zegt weinig over twintig jaar. Niet meegaan in de waan van de dag is een van de sterkste gewoontes die je kan hebben."
+  },
+  "B6": {
+   "vraag": "Met welk geld beleg je?",
+   "opties": [
+    "Met geld voor volgende maand, als de koers goed staat",
+    "Met geld dat je lange tijd volledig kan missen",
+    "Met geleend geld, zodat je sneller winst maakt"
+   ],
+   "juist": 1,
+   "uitleg": "Beleggingen kunnen jaren lager staan. Wie het geld toch nodig heeft, moet dan misschien verkopen op een ongunstig moment. Lenen om te beleggen maakt het risico nog groter. Geld dat je lange tijd niet nodig hebt, is daar het meest geschikt voor."
+  },
+  "V1": {
+   "vraag": "Beleggers spreken van volatiliteit. Wat betekent dat, en hoe hangt het samen met rendement?",
+   "opties": [
+    "Hoe sterk een koers schommelt; meer kans op rendement gaat meestal samen met meer volatiliteit",
+    "Hoe snel een koers stijgt; meer volatiliteit betekent altijd meer rendement op termijn",
+    "Hoeveel kosten een belegging heeft; meer volatiliteit betekent meestal minder rendement"
+   ],
+   "juist": 0,
+   "uitleg": "Volatiliteit is het woord voor schommeling. Wie meer rendement wil, moet meestal meer volatiliteit aanvaarden, maar meer volatiliteit is geen garantie op meer rendement."
+  },
+  "V2": {
+   "vraag": "Een belegging steeg vorig jaar 40%. Wat zegt dat over volgend jaar?",
+   "opties": [
+    "Dat het waarschijnlijk opnieuw sterk stijgt",
+    "Dat het volgend jaar waarschijnlijk daalt, want na een sterk jaar volgt meestal een terugval",
+    "Weinig: het verleden is geen garantie voor de toekomst"
+   ],
+   "juist": 2,
+   "uitleg": "Een sterk jaar trekt veel kopers aan, maar zegt niets betrouwbaars over het volgende."
+  },
+  "V3": {
+   "vraag": "Wat bepaalt het meest hoeveel risico jij kan nemen?",
+   "opties": [
+    "Hoeveel rendement je vrienden halen",
+    "Hoe lang je het geld niet nodig hebt, en of je rustig blijft bij dalingen",
+    "Hoe goed de beurs het de laatste maanden deed, en wat de experts voor volgend jaar verwachten"
+   ],
+   "juist": 1,
+   "uitleg": "Wie het geld pas over jaren nodig heeft, heeft tijd om dalingen uit te zitten. Je risicobereidheid kan ook veranderen naarmate je ouder wordt."
+  },
+  "V4": {
+   "vraag": "Zet deze beleggingen in volgorde van weinig naar veel schommeling, zoals het meestal is.",
+   "opties": [
+    "Spaargeld, aandelen, obligaties, bitcoin",
+    "Spaargeld, obligaties, aandelen, bitcoin",
+    "Obligaties, spaargeld, bitcoin, aandelen"
+   ],
+   "juist": 1,
+   "uitleg": "Deze volgorde zie je later nog terug op de risicoladder."
+  },
+  "V5": {
+   "vraag": "Wat is een berenmarkt?",
+   "opties": [
+    "Een daling van minstens 20% vanaf de top",
+    "Een periode waarin de koersen lang stijgen",
+    "Een beurs waar je enkel kan verkopen"
+   ],
+   "juist": 0,
+   "uitleg": "Zakt de beurs minstens 20% onder haar top, dan spreken beleggers van een berenmarkt. Stijgt ze minstens 20% vanaf een dieptepunt, dan is het een stierenmarkt."
+  }
+ },
+ "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

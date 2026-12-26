@@ -1,0 +1,1577 @@
+{
+ "stem": false,
+ "drempel": 16,
+ "aantal": 20,
+ "teksten": {
+  "intro": {
+   "id": "et-intro",
+   "tekst": "Dit is de eindtest: de sleutel van de kluis. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, dan gaat de kluis open. Lukt het niet, dan mag je opnieuw, zo vaak je wil."
+  },
+  "verdieping": {
+   "id": "et-verdieping",
+   "tekst": "Omdat je de verdieping volgt, tellen hier ook de verdiepingsvragen mee."
+  },
+  "herhalingTip": {
+   "id": "et-herhalingTip",
+   "tekst": "De extra vragen in de levels liepen niet altijd vlot. Kijk eerst even naar de tien thema’s, dan ben je er klaar voor."
+  },
+  "herhaling": {
+   "id": "et-herhaling",
+   "tekst": "Dit zijn de tien thema’s van de eindtest. Lees ze rustig door. Tik op een level als je het nog eens wil spelen."
+  },
+  "tijdens": {
+   "id": "et-tijdens",
+   "tekst": "Kies telkens het antwoord dat volgens jou klopt. Of het juist was, zie je op het einde."
+  },
+  "geslaagdVoor": {
+   "id": "et-geslaagdVoor",
+   "tekst": "Gelukt! Je had er"
+  },
+  "geslaagdNa": {
+   "id": "et-geslaagdNa",
+   "tekst": "van de 20 juist. De sleutel past. Tijd om de kluis te openen."
+  },
+  "nietVoor": {
+   "id": "et-nietVoor",
+   "tekst": "Je had er"
+  },
+  "nietNa": {
+   "id": "et-nietNa",
+   "tekst": "van de 20 juist, en je hebt er 16 nodig. Hieronder zie je wat er misliep, met de uitleg. Herhaal gerust een level en probeer daarna opnieuw."
+  },
+  "sleutel": {
+   "id": "et-sleutel",
+   "tekst": "Je hebt de sleutel verdiend. Sleep hem van het boek naar het sleutelgat."
+  },
+  "kluisOpen": {
+   "id": "et-kluisOpen",
+   "tekst": "De kluis is open! Je hebt de code gekraakt en de sleutel verdiend met je kennis. Wat je met dit bedrag kan doen, bekijk je binnenkort."
+  }
+ },
+ "themas": [
+  {
+   "nr": 1,
+   "naam": "Cash en inflatie",
+   "kern": "Spaargeld verliest koopkracht als de rente onder de inflatie ligt; cash is een maatstaf.",
+   "levels": [
+    1
+   ],
+   "basis": [
+    {
+     "code": "T1-B1",
+     "vraag": "De prijzen stijgen 4%, je spaarrente is 1%. Wat gebeurt er met wat je kan kopen?",
+     "opties": [
+      "Het blijft gelijk, want je krijgt rente",
+      "Het daalt, want de prijzen stijgen sneller dan je geld",
+      "Het stijgt, want je spaargeld wordt elk jaar groter"
+     ],
+     "juist": 1,
+     "uitleg": "Je geld groeit met 1%, de prijzen met 4%. Je kan dus minder kopen, ongeveer 3% minder."
+    },
+    {
+     "code": "T1-B2",
+     "vraag": "Wat bracht over tientallen jaren het meest op?",
+     "opties": [
+      "Spaargeld, en met minder schommeling",
+      "Spaargeld en aandelen ongeveer evenveel",
+      "Aandelen, met grotere schommelingen onderweg"
+     ],
+     "juist": 2,
+     "uitleg": "Sinds 1900 bleef spaargeld ver achter op aandelen. Dat is geen garantie voor de toekomst."
+    },
+    {
+     "code": "T1-B3",
+     "vraag": "Voor welk geld is een spaarrekening het meest geschikt?",
+     "opties": [
+      "Geld dat je binnen korte tijd nodig hebt",
+      "Geld dat je 30 jaar niet nodig hebt",
+      "Geld dat zo snel mogelijk moet groeien"
+     ],
+     "juist": 0,
+     "uitleg": "Spaargeld schommelt bijna niet. Daarom is het geschikt voor korte termijn en als buffer."
+    },
+    {
+     "code": "T1-B4",
+     "vraag": "Je laat je spaargeld tien jaar gewoon op je rekening staan. Wat is het grootste nadeel?",
+     "opties": [
+      "De bank mag na tien jaar een deel ervan houden",
+      "Je moet er elk jaar beurstaks op betalen",
+      "Je verliest koopkracht door de inflatie"
+     ],
+     "juist": 2,
+     "uitleg": "Het bedrag blijft gelijk, maar alles wordt duurder. Daarom beleg je geld dat je lang niet nodig hebt."
+    },
+    {
+     "code": "T1-B5",
+     "vraag": "Je bewaart €100 thuis, 10 jaar lang. De prijzen stijgen elk jaar 2%. Hoeveel koopkracht ben je na 10 jaar ongeveer kwijt?",
+     "opties": [
+      "Ongeveer €2",
+      "Ongeveer €20",
+      "Ongeveer €200"
+     ],
+     "juist": 1,
+     "uitleg": "Het bedrag blijft €100, maar alles wordt duurder. Na 10 jaar kan je er nog kopen wat vandaag ongeveer €82 kost. Je hoeft dat niet exact te berekenen."
+    },
+    {
+     "code": "T1-B6",
+     "vraag": "Wat hoort bij een goed spaardoel?",
+     "opties": [
+      "Een bedrag, een datum en een plan",
+      "Een zo hoog mogelijk bedrag, zonder datum",
+      "Sparen wat er op het einde van de maand overblijft"
+     ],
+     "juist": 0,
+     "uitleg": "Met een bedrag, datum en plan weet je of je op schema zit."
+    }
+   ],
+   "verdieping": [
+    {
+     "code": "T1-V1",
+     "vraag": "Je spaarrente is 3%, de inflatie 1%. Wat is je reële rente ongeveer?",
+     "opties": [
+      "Ongeveer +2%",
+      "Ongeveer +4%",
+      "Ongeveer −2%"
+     ],
+     "juist": 0,
+     "uitleg": "Reële rente is ongeveer rente min inflatie. Hier groeit je koopkracht."
+    },
+    {
+     "code": "T1-V2",
+     "vraag": "Welke uitspraak over spaargeld klopt?",
+     "opties": [
+      "Het verliest elk jaar koopkracht, ook als de rente hoger is dan de inflatie",
+      "Het kan reëel groeien, maar groeide op lange termijn veel trager dan aandelen",
+      "Het groeit op lange termijn ongeveer even snel als aandelen, maar zonder hun schommelingen"
+     ],
+     "juist": 1,
+     "uitleg": "Spaargeld verliest niet altijd waarde. Het is een goede buffer, maar een zwakke motor."
+    },
+    {
+     "code": "T1-V3",
+     "vraag": "Je vertrekt over 3 maanden op reis en hebt daar €600 voor. Waar zet je het?",
+     "opties": [
+      "In een wereldaandelen-ETF, die stijgt meestal",
+      "In goud, dat houdt zijn waarde",
+      "Op een spaarrekening"
+     ],
+     "juist": 2,
+     "uitleg": "Op 3 maanden kan elke belegging dalen. Geld voor de korte termijn beleg je niet."
+    },
+    {
+     "code": "T1-V4",
+     "vraag": "Je spaarrente ligt jaar na jaar iets onder de inflatie. Wat gebeurt er met je koopkracht na 20 jaar?",
+     "opties": [
+      "Die blijft ongeveer gelijk, het verschil is klein",
+      "Die daalt duidelijk, want het kleine verlies telt elk jaar op",
+      "Die stijgt, want je krijgt elk jaar rente bovenop je volledige spaargeld"
+     ],
+     "juist": 1,
+     "uitleg": "1% koopkracht verliezen per jaar lijkt weinig, maar na 20 jaar kan je ongeveer een vijfde minder kopen."
+    },
+    {
+     "code": "T1-V5",
+     "vraag": "Hoe deed spaargeld het op lange termijn tegenover de inflatie?",
+     "opties": [
+      "Het groeide ongeveer even snel als aandelen",
+      "Het hield ongeveer gelijke tred, maar bleef ver achter op aandelen",
+      "Het groeide elk jaar ruim sneller dan de prijzen, zonder risico op verlies"
+     ],
+     "juist": 1,
+     "uitleg": "In België bleef het net onder de inflatie, wereldwijd net erboven. Aandelen deden het veel beter."
+    },
+    {
+     "code": "T1-V6",
+     "vraag": "Waarom houden veel beleggers toch een buffer op een spaarrekening?",
+     "opties": [
+      "Omdat spaargeld op lange termijn meer opbrengt",
+      "Om onverwachte kosten te betalen zonder te verkopen tijdens een daling",
+      "Omdat een bank je pas laat beleggen als je een buffer op je spaarrekening hebt"
+     ],
+     "juist": 1,
+     "uitleg": "Een buffer voorkomt dat je moet verkopen op een ongunstig moment."
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "naam": "Lange termijn",
+   "kern": "Op lange termijn steeg de markt; vroeg beginnen en laten staan doet het werk.",
+   "levels": [
+    2,
+    5
+   ],
+   "basis": [
+    {
+     "code": "T2-B1",
+     "vraag": "Wat is het grootste voordeel van vroeg beginnen met beleggen?",
+     "opties": [
+      "Je kan meer risico nemen met grotere bedragen",
+      "Je geld heeft meer jaren om rente op rente te krijgen",
+      "Je betaalt minder kosten aan je broker"
+     ],
+     "juist": 1,
+     "uitleg": "Tijd is de motor van de rentesneeuwbal."
+    },
+    {
+     "code": "T2-B2",
+     "vraag": "Je belegt €100 en laat het 20 jaar staan, met elk jaar hetzelfde rendement. Wanneer groeit je bedrag het meest in euro?",
+     "opties": [
+      "In de eerste jaren",
+      "Elk jaar evenveel",
+      "In de laatste jaren"
+     ],
+     "juist": 2,
+     "uitleg": "Je krijgt rendement op een steeds groter bedrag. Daarom groeit je geld in de laatste jaren het snelst. Dat is de rentesneeuwbal."
+    },
+    {
+     "code": "T2-B3",
+     "vraag": "Wat deed de aandelenmarkt historisch over lange periodes?",
+     "opties": [
+      "Ze steeg meestal, al is dat geen garantie",
+      "Ze steeg elk jaar een beetje",
+      "Ze steeg en daalde ongeveer even vaak"
+     ],
+     "juist": 0,
+     "uitleg": "Over lange periodes steeg ze meestal, met grote dalingen onderweg."
+    },
+    {
+     "code": "T2-B4",
+     "vraag": "Waarom laat je de opbrengst van je belegging staan?",
+     "opties": [
+      "Omdat je ze pas na 10 jaar mag opnemen",
+      "Omdat je anders belasting betaalt op je startbedrag",
+      "Zodat ook de opbrengst opnieuw kan groeien"
+     ],
+     "juist": 2,
+     "uitleg": "Dat is samengestelde rente: rente op rente."
+    },
+    {
+     "code": "T2-B5",
+     "vraag": "Wat is de grootste troef van wie jong begint met beleggen?",
+     "opties": [
+      "Het bedrag",
+      "De tijd",
+      "De kennis van aandelen"
+     ],
+     "juist": 1,
+     "uitleg": "Wie jong begint, heeft decennia om zijn geld te laten groeien en dalingen uit te zitten."
+    },
+    {
+     "code": "T2-B6",
+     "vraag": "Wat is samengestelde rente?",
+     "opties": [
+      "Rente op je startbedrag én op eerdere rente",
+      "Rente die je enkel op je startbedrag krijgt",
+      "Rente die je bank samen met de overheid bepaalt"
+     ],
+     "juist": 0,
+     "uitleg": "Zo groeit je geld elk jaar sneller. Dat is de rentesneeuwbal."
+    }
+   ],
+   "verdieping": [
+    {
+     "code": "T2-V1",
+     "vraag": "Zonder rente op rente wordt €100 aan 7% per jaar na 30 jaar €310. Hoeveel wordt het ongeveer met rente op rente?",
+     "opties": [
+      "Ongeveer €420",
+      "Ongeveer €2.100",
+      "Ongeveer €760"
+     ],
+     "juist": 2,
+     "uitleg": "Met rente op rente groeit ook de winst zelf mee. Na 30 jaar heb je ongeveer €761, meer dan dubbel zoveel."
+    },
+    {
+     "code": "T2-V2",
+     "vraag": "Sara begint op 16, Tom op 26. Beiden beleggen één keer €100 aan 7% per jaar, tot hun 66ste. Tip: aan 7% per jaar verdubbelt geld ongeveer om de 10 jaar. Wat klopt?",
+     "opties": [
+      "Sara heeft ongeveer 10% meer",
+      "Sara heeft ongeveer dubbel zoveel",
+      "Sara heeft ongeveer tien keer zoveel"
+     ],
+     "juist": 1,
+     "uitleg": "10 jaar extra aan 7% verdubbelt het bedrag ongeveer."
+    },
+    {
+     "code": "T2-V3",
+     "vraag": "Waarom is een lange horizon zo belangrijk bij aandelen?",
+     "opties": [
+      "Omdat aandelen na 10 jaar niet meer kunnen dalen",
+      "Omdat je pas na lange tijd dividend krijgt",
+      "Omdat je tijd hebt om dalingen te laten herstellen"
+     ],
+     "juist": 2,
+     "uitleg": "Op korte termijn is aandelenrendement onzeker; over lange periodes was het historisch veel stabieler."
+    },
+    {
+     "code": "T2-V4",
+     "vraag": "Je verkoopt na elke daling en koopt later terug. Wat doet dat met de rentesneeuwbal?",
+     "opties": [
+      "Je onderbreekt hem en mist vaak het herstel",
+      "Je beschermt hem tegen grote dalingen",
+      "Niets, op lange termijn kom je even ver"
+     ],
+     "juist": 0,
+     "uitleg": "Het herstel komt vaak snel en onverwacht. Wie dan niet belegd is, mist het."
+    },
+    {
+     "code": "T2-V5",
+     "vraag": "Hoeveel brachten wereldaandelen sinds 1900 ongeveer op per jaar, boven de inflatie?",
+     "opties": [
+      "Ongeveer 1% per jaar",
+      "Ongeveer 5% per jaar",
+      "Ongeveer 15% per jaar"
+     ],
+     "juist": 1,
+     "uitleg": "Volgens een jaarlijks onderzoek van de Zwitserse bank UBS ongeveer 5% per jaar reële groei, met grote verschillen tussen periodes."
+    },
+    {
+     "code": "T2-V6",
+     "vraag": "Waarom zegt het rendement van één jaar weinig?",
+     "opties": [
+      "Omdat het altijd gelijk is aan het gemiddelde",
+      "Omdat jaren sterk van elkaar verschillen",
+      "Omdat rendementen pas na een jaar bekend zijn"
+     ],
+     "juist": 1,
+     "uitleg": "Één jaar kan +30% of −30% zijn. Het gemiddelde komt pas over veel jaren dichterbij."
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "naam": "Risico en schommeling",
+   "kern": "Een daling is pas verlies als je verkoopt; ook een brede ETF daalt mee; het verleden is geen garantie.",
+   "levels": [
+    5
+   ],
+   "basis": [
+    {
+     "code": "T3-B1",
+     "vraag": "Stel: je hebt een ETF die 25% zakt. Je verkoopt niet. Wat klopt?",
+     "opties": [
+      "Je bezit is minder waard, maar het verlies staat pas vast als je verkoopt",
+      "Je hebt 25% verloren en dat komt niet meer terug",
+      "Er is niets gebeurd, want zolang je niet verkoopt, verandert de waarde helemaal niet"
+     ],
+     "juist": 0,
+     "uitleg": "Zolang je belegd blijft, kan het herstellen. Wie verkoopt, maakt het verlies definitief."
+    },
+    {
+     "code": "T3-B2",
+     "vraag": "Kan een wereldaandelen-ETF jarenlang lager staan dan wat je betaalde?",
+     "opties": [
+      "Nee, de wereld herstelt altijd binnen een jaar",
+      "Enkel als de beheerder fouten maakt",
+      "Ja, als de hele markt lang daalt"
+     ],
+     "juist": 2,
+     "uitleg": "Een wereldaandelen-ETF volgt de markt, ook in jaren waarin de markt daalt."
+    },
+    {
+     "code": "T3-B3",
+     "vraag": "Een fonds steeg drie jaar na elkaar sterk. Wat zegt dat over volgend jaar?",
+     "opties": [
+      "Dat het waarschijnlijk weer sterk stijgt",
+      "Weinig: het verleden is geen garantie",
+      "Dat het waarschijnlijk zal dalen"
+     ],
+     "juist": 1,
+     "uitleg": "Niemand weet hoe het volgend jaar gaat."
+    },
+    {
+     "code": "T3-B4",
+     "vraag": "Welke uitspraak klopt meestal?",
+     "opties": [
+      "Wie meer risico neemt, haalt na een paar jaar meer rendement",
+      "Met een goede strategie haal je hoog rendement met weinig risico",
+      "Meer kans op rendement komt met meer schommeling"
+     ],
+     "juist": 2,
+     "uitleg": "Risico en rendement horen samen, maar meer risico is geen garantie op meer winst."
+    },
+    {
+     "code": "T3-B5",
+     "vraag": "Wat helpt het meest om een daling rustig uit te zitten?",
+     "opties": [
+      "Dagelijks het nieuws volgen om snel te kunnen reageren",
+      "Weten dat je het geld lang niet nodig hebt",
+      "Automatisch alles laten verkopen zodra de koers 5% zakt"
+     ],
+     "juist": 1,
+     "uitleg": "Wie het geld lang niet nodig heeft, kan een daling rustig afwachten. Snel reageren of automatisch verkopen maakt een tijdelijke daling vaak definitief."
+    },
+    {
+     "code": "T3-B6",
+     "vraag": "Waarom beleg je geld dat je volgend jaar nodig hebt niet in aandelen?",
+     "opties": [
+      "Omdat de koers net dan laag kan staan",
+      "Omdat aandelen pas na 5 jaar verkocht mogen worden",
+      "Omdat aandelen minder opbrengen dan spaargeld"
+     ],
+     "juist": 0,
+     "uitleg": "Op korte termijn kan alles, en dan heb je geen tijd om een daling uit te zitten."
+    },
+    {
+     "code": "T3-B7",
+     "vraag": "Welk geld beleg je best?",
+     "opties": [
+      "Spaargeld voor een aankoop volgend jaar, want dan groeit het sneller",
+      "Geld dat je lange tijd volledig kan missen",
+      "Geleend geld, zodat je met meer geld meer winst maakt"
+     ],
+     "juist": 1,
+     "uitleg": "Een belegging kan jaren lager staan. Wie het geld toch nodig heeft, moet dan misschien verkopen op een ongunstig moment. Lenen om te beleggen maakt het risico nog groter."
+    }
+   ],
+   "verdieping": [
+    {
+     "code": "T3-V1",
+     "vraag": "Een ETF zakt 50%. Hoeveel moet hij dan stijgen om terug op het begin te staan?",
+     "opties": [
+      "50%",
+      "75%",
+      "100%"
+     ],
+     "juist": 2,
+     "uitleg": "Van €100 naar €50 is −50%; van €50 terug naar €100 is +100%."
+    },
+    {
+     "code": "T3-V2",
+     "vraag": "Waarvan hangt het meest af hoeveel risico jij kan nemen?",
+     "opties": [
+      "Van hoeveel je vrienden beleggen",
+      "Van hoe lang je het geld niet nodig hebt en hoe rustig je blijft bij dalingen",
+      "Van hoe goed de beurs het vorige maand deed en wat de experts verwachten voor volgend jaar"
+     ],
+     "juist": 1,
+     "uitleg": "Tijd en karakter bepalen je risicobereidheid, niet het nieuws."
+    },
+    {
+     "code": "T3-V3",
+     "vraag": "Wat betekent ‘het verleden is geen garantie voor de toekomst’?",
+     "opties": [
+      "Dat goede resultaten van vroeger niet zeker herhaald worden",
+      "Dat oude cijfers niets waard zijn",
+      "Dat het volgend jaar meestal het omgekeerde gebeurt van wat er vroeger gebeurde"
+     ],
+     "juist": 0,
+     "uitleg": "Historische cijfers helpen om te begrijpen, maar beloven niets."
+    },
+    {
+     "code": "T3-V4",
+     "vraag": "Je spreidt over 1500 bedrijven. Welk risico blijft?",
+     "opties": [
+      "Het risico dat één bedrijf failliet gaat",
+      "Geen enkel risico",
+      "Het risico dat de hele markt daalt"
+     ],
+     "juist": 2,
+     "uitleg": "Spreiden verkleint het risico van één bedrijf, niet dat van de markt."
+    },
+    {
+     "code": "T3-V5",
+     "vraag": "Wat bedoelt men met ‘volatiliteit’?",
+     "opties": [
+      "Hoeveel rendement een belegging gemiddeld geeft",
+      "Hoe sterk een koers op en neer beweegt",
+      "Hoe snel je een belegging kan verkopen"
+     ],
+     "juist": 1,
+     "uitleg": "Hoe hoger de volatiliteit, hoe groter de schommelingen."
+    },
+    {
+     "code": "T3-V6",
+     "vraag": "Waarom is een daling van 20% minder erg voor iemand van 16 dan voor iemand die zijn geld volgend jaar nodig heeft?",
+     "opties": [
+      "Omdat jongeren minder belasting betalen",
+      "Omdat de koers sneller herstelt voor wie jonger is en minder geld belegd heeft",
+      "Omdat de jongere meer tijd heeft om het herstel af te wachten"
+     ],
+     "juist": 2,
+     "uitleg": "De daling is even groot, maar de tijd om ze uit te zitten verschilt."
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "naam": "Spreiden",
+   "kern": "Veel bedrijven tegelijk via een ETF; snap je iets niet, beleg er dan niet in.",
+   "levels": [
+    6,
+    7
+   ],
+   "basis": [
+    {
+     "code": "T4-B1",
+     "vraag": "Waarom is een mandje met 1500 bedrijven minder riskant dan één aandeel?",
+     "opties": [
+      "Omdat grote mandjes met veel bedrijven niet kunnen dalen",
+      "Omdat één bedrijf dat daalt maar een klein deel is",
+      "Omdat de overheid ETF’s beschermt"
+     ],
+     "juist": 1,
+     "uitleg": "Als één bedrijf het minder doet, merk je dat nauwelijks."
+    },
+    {
+     "code": "T4-B2",
+     "vraag": "Wat is een ETF?",
+     "opties": [
+      "Een mandje van veel beleggingen dat je in één keer koopt",
+      "Een fonds waarin een beheerder de beste aandelen kiest",
+      "Een spaarrekening met een rente die aan de beurs hangt"
+     ],
+     "juist": 0,
+     "uitleg": "Een ETF volgt meestal een index en is via de beurs te koop."
+    },
+    {
+     "code": "T4-B3",
+     "vraag": "Je snapt niet hoe een belegging geld verdient, maar iedereen praat erover. Wat doe je?",
+     "opties": [
+      "Een klein bedrag kopen om te testen of het echt stijgt",
+      "Kopen, want zoveel mensen kunnen niet fout zijn",
+      "Er niet in beleggen tot je het begrijpt"
+     ],
+     "juist": 2,
+     "uitleg": "Snap je iets niet, beleg er dan niet in. Populair is niet hetzelfde als goed."
+    },
+    {
+     "code": "T4-B4",
+     "vraag": "Wat kan het makkelijkst bijna alles verliezen?",
+     "opties": [
+      "Een wereldaandelen-ETF",
+      "Eén enkel aandeel",
+      "Een ETF van Europese aandelen"
+     ],
+     "juist": 1,
+     "uitleg": "Één bedrijf kan failliet gaan. Dat duizenden bedrijven tegelijk failliet gaan, is onwaarschijnlijk."
+    },
+    {
+     "code": "T4-B5",
+     "vraag": "Je hebt twee ETF’s. Ben je daardoor altijd beter gespreid?",
+     "opties": [
+      "Ja, twee ETF’s is altijd dubbel zo goed gespreid als één ETF",
+      "Niet altijd: ze kunnen dezelfde bedrijven bevatten",
+      "Meestal wel, als ze van een andere beheerder komen"
+     ],
+     "juist": 1,
+     "uitleg": "Spreiden gaat over wat erin zit, niet over het aantal ETF’s."
+    },
+    {
+     "code": "T4-B6",
+     "vraag": "Waarom spreiden beleggers ook over landen?",
+     "opties": [
+      "Omdat buitenlandse beurzen meestal meer opbrengen",
+      "Omdat het verplicht is in Europa",
+      "Omdat de beurs van één land lang kan tegenvallen"
+     ],
+     "juist": 2,
+     "uitleg": "Zo ben je niet afhankelijk van de economie van één land."
+    }
+   ],
+   "verdieping": [
+    {
+     "code": "T4-V1",
+     "vraag": "Onderzoek toont dat een klein deel van de bedrijven de meeste beurswinst maakte. Wat volgt daaruit?",
+     "opties": [
+      "Wie breed spreidt, heeft die winnaars vrijwel zeker mee",
+      "Je moet die winnaars zelf op tijd vinden",
+      "Het loont om enkel kleine bedrijven te kopen, want daar zitten de winnaars van morgen"
+     ],
+     "juist": 0,
+     "uitleg": "Die paar winnaars op voorhand kiezen lukt bijna niemand. Met een brede ETF mis je ze niet."
+    },
+    {
+     "code": "T4-V2",
+     "vraag": "Geeft spreiden een gegarandeerd hoger rendement?",
+     "opties": [
+      "Ja, meer bedrijven betekent altijd meer winst",
+      "Nee, het geeft de beste kans op het marktrendement met minder risico",
+      "Nee, spreiden verlaagt je rendement altijd, want de beste bedrijven wegen dan minder"
+     ],
+     "juist": 1,
+     "uitleg": "Spreiden gaat over het risico van één bedrijf vermijden, niet over gegarandeerde winst."
+    },
+    {
+     "code": "T4-V3",
+     "vraag": "De Japanse beurs piekte in 1989. Wat gebeurde er daarna?",
+     "opties": [
+      "Ze herstelde binnen 3 jaar",
+      "Ze steeg daarna sneller dan de rest van de wereld, dankzij de sterke Japanse economie",
+      "Ze deed er meer dan 30 jaar over om die top terug te halen"
+     ],
+     "juist": 2,
+     "uitleg": "Een voorbeeld van waarom spreiden over landen helpt."
+    },
+    {
+     "code": "T4-V4",
+     "vraag": "IWDA en IMIE zijn allebei wereldaandelen-ETF’s. Wat voegt IMIE toe tegenover IWDA?",
+     "opties": [
+      "Enkel Europese bedrijven",
+      "Opkomende landen en kleinere bedrijven",
+      "Obligaties en goud naast de aandelen van IWDA"
+     ],
+     "juist": 1,
+     "uitleg": "De wereldaandelen-ETF IMIE is nog breder gespreid, met meer landen en meer bedrijven."
+    },
+    {
+     "code": "T4-V5",
+     "vraag": "In de wereldaandelen-ETF IWDA was eind 2025 ongeveer 72% Amerikaans. Wat klopt?",
+     "opties": [
+      "Daardoor is het eigenlijk geen spreiding",
+      "Het is breed gespreid over bedrijven, maar met veel gewicht op één land",
+      "Dat is tijdelijk, de beheerder verdeelt het elk jaar weer gelijk over alle landen"
+     ],
+     "juist": 1,
+     "uitleg": "Zo volgt de ETF de markt. Dat is spreiding, met een duidelijke nadruk op de VS. In IMIE is het aandeel van de VS iets kleiner, ongeveer 63%, omdat er ook groeilanden en kleinere bedrijven in zitten."
+    },
+    {
+     "code": "T4-V6",
+     "vraag": "Waarom combineren sommige beleggers aandelen met obligaties?",
+     "opties": [
+      "Omdat obligaties op lange termijn meer opbrengen",
+      "Omdat het samen nooit kan dalen",
+      "Omdat het geheel daardoor meestal rustiger schommelt"
+     ],
+     "juist": 2,
+     "uitleg": "Obligaties bewegen vaak anders dan aandelen, al geldt dat niet altijd."
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "naam": "Assetklassen en hun risico",
+   "kern": "Aandelen, obligaties, goud en bitcoin hebben elk een ander risico: de risicoladder.",
+   "levels": [
+    10,
+    11,
+    12,
+    16
+   ],
+   "basis": [
+    {
+     "code": "T5-B1",
+     "vraag": "Achter welke belegging zit winst van bedrijven?",
+     "opties": [
+      "Een aandeel",
+      "Goud",
+      "Bitcoin"
+     ],
+     "juist": 0,
+     "uitleg": "Een aandeel is een stukje van een bedrijf dat winst kan maken. Goud en bitcoin maken zelf geen winst."
+    },
+    {
+     "code": "T5-B2",
+     "vraag": "Wat is een obligatie?",
+     "opties": [
+      "Een stukje eigendom van een bedrijf, met recht op dividend",
+      "Geld uitlenen aan een bedrijf of land, voor rente",
+      "Een spaarrekening die de staat waarborgt"
+     ],
+     "juist": 1,
+     "uitleg": "Je krijgt rente en op een afgesproken dag je geld terug, als de lener kan betalen."
+    },
+    {
+     "code": "T5-B3",
+     "vraag": "Wat klopt over goud?",
+     "opties": [
+      "Het betaalt elk jaar een kleine rente",
+      "Het kan niet dalen, want er is maar een beperkte hoeveelheid goud",
+      "Het wordt gezien als veilige haven, maar schommelt ook"
+     ],
+     "juist": 2,
+     "uitleg": "Goud hield in sommige crisissen zijn waarde, maar verloor soms ook jarenlang."
+    },
+    {
+     "code": "T5-B4",
+     "vraag": "Welke belegging kan op korte tijd het sterkst stijgen en dalen?",
+     "opties": [
+      "Obligaties",
+      "Wereldaandelen-ETF",
+      "Bitcoin"
+     ],
+     "juist": 2,
+     "uitleg": "Bitcoin verloor in het verleden meerdere keren meer dan 70% en steeg daarna weer sterk."
+    },
+    {
+     "code": "T5-B5",
+     "vraag": "Zet van weinig naar veel schommeling, zoals het meestal is.",
+     "opties": [
+      "Spaargeld, obligaties, aandelen, bitcoin",
+      "Obligaties, spaargeld, bitcoin, aandelen",
+      "Spaargeld, aandelen, obligaties, bitcoin"
+     ],
+     "juist": 0,
+     "uitleg": "Dat is de risicoladder. Het is een ruwe volgorde, geen vaste wet."
+    },
+    {
+     "code": "T5-B6",
+     "vraag": "Waarom steek je best maar een klein deel van je geld in bitcoin?",
+     "opties": [
+      "Omdat bitcoin boven een bepaald bedrag extra belast wordt",
+      "Zodat een sterke daling niet je hele bedrag raakt",
+      "Omdat je op de beurs maar een klein bedrag in bitcoin mag kopen"
+     ],
+     "juist": 1,
+     "uitleg": "Wie weet wat hij doet en een verlies kan dragen, kan er een klein deel in steken."
+    },
+    {
+     "code": "T5-B7",
+     "vraag": "Aandeel A kost €20, aandeel B kost €800. Wat zegt dat over welke de betere belegging is?",
+     "opties": [
+      "A, want goedkope aandelen stijgen sneller",
+      "B, want een duur aandeel is van een beter bedrijf",
+      "Weinig: de prijs van één aandeel zegt dat niet"
+     ],
+     "juist": 2,
+     "uitleg": "Een bedrijf kan in veel of weinig aandelen verdeeld zijn, zoals een pizza in 8 of in 80 stukken. Wat telt, is wat het hele bedrijf waard is en hoeveel winst het maakt."
+    }
+   ],
+   "verdieping": [
+    {
+     "code": "T5-V1",
+     "vraag": "De rente stijgt sterk. Wat gebeurt er meestal met bestaande obligaties?",
+     "opties": [
+      "Ze stijgen, want ze geven meer rente",
+      "Ze dalen in waarde",
+      "Er verandert niets, de rente ligt vast"
+     ],
+     "juist": 1,
+     "uitleg": "Nieuwe obligaties geven dan meer, dus zijn de oude minder waard. Zo zakten obligaties in 2022."
+    },
+    {
+     "code": "T5-V2",
+     "vraag": "Wat zit er achter een goud-ETC?",
+     "opties": [
+      "Echt goud in een kluis bij een bewaarder",
+      "Aandelen van goudmijnbedrijven",
+      "Een belofte van een bank, zonder goud"
+     ],
+     "juist": 0,
+     "uitleg": "De goud-ETC, een belegging die je op de beurs koopt, volgt de goudprijs en is gedekt door echt goud in een kluis."
+    },
+    {
+     "code": "T5-V3",
+     "vraag": "Waarom noemen veel mensen goud en bitcoin speculatief?",
+     "opties": [
+      "Omdat ze verboden zijn in sommige landen",
+      "Omdat ze op lange termijn altijd dalen, ook al stijgen ze soms tijdelijk sterk",
+      "Omdat de prijs enkel afhangt van wat anderen later willen betalen"
+     ],
+     "juist": 2,
+     "uitleg": "Er staat geen winst of rente tegenover. Dat maakt ze niet waardeloos, wel onzekerder."
+    },
+    {
+     "code": "T5-V4",
+     "vraag": "Hoe verschilt een Nasdaq-100-ETF van een wereldaandelen-ETF?",
+     "opties": [
+      "Hij bevat meer landen",
+      "Hij is minder gespreid en zwaar in Amerikaanse technologie",
+      "Hij bevat naast aandelen ook obligaties, zodat hij minder schommelt"
+     ],
+     "juist": 1,
+     "uitleg": "Minder spreiding betekent kans op sterkere stijgingen én sterkere dalingen."
+    },
+    {
+     "code": "T5-V5",
+     "vraag": "Wat bracht historisch op lange termijn het meest op, van hoog naar laag?",
+     "opties": [
+      "Obligaties, aandelen, cash",
+      "Aandelen, obligaties, cash",
+      "Cash, obligaties, aandelen"
+     ],
+     "juist": 1,
+     "uitleg": "Aandelen gaven het hoogste rendement, met de grootste schommelingen. Geen garantie voor de toekomst."
+    },
+    {
+     "code": "T5-V6",
+     "vraag": "Wat is een risico van een bitcoin-ETP dat je bij echte bitcoin niet hebt?",
+     "opties": [
+      "Dat de prijs van bitcoin kan dalen",
+      "Dat er maximaal 21 miljoen bitcoins bestaan",
+      "Dat je afhangt van de uitgever en de bewaarder"
+     ],
+     "juist": 2,
+     "uitleg": "Je bezit een recht, meestal gedekt door echte bitcoin bij een bewaarder. Daar horen kosten en een klein extra risico bij."
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "naam": "Kosten en taksen",
+   "kern": "Kleine kosten worden over jaren groot; beurstaks bij elke aankoop en verkoop; roerende voorheffing op dividend.",
+   "levels": [
+    8,
+    15
+   ],
+   "basis": [
+    {
+     "code": "T6-B1",
+     "vraag": "Wat is de jaarlijkse kost (TER) van een ETF?",
+     "opties": [
+      "Een vast bedrag dat je bij aankoop betaalt",
+      "Een belasting die de overheid jaarlijks heft",
+      "Een percentage dat het fonds elk jaar afhoudt"
+     ],
+     "juist": 2,
+     "uitleg": "Je ziet het niet als rekening, het zit verwerkt in de koers."
+    },
+    {
+     "code": "T6-B2",
+     "vraag": "Twee ETF’s volgen dezelfde index. Welke kies je?",
+     "opties": [
+      "De bekendste, want die is betrouwbaarder",
+      "De goedkoopste, want de inhoud is dezelfde",
+      "De duurste, want die is beter beheerd"
+     ],
+     "juist": 1,
+     "uitleg": "Bij dezelfde inhoud is de kost het belangrijkste verschil."
+    },
+    {
+     "code": "T6-B3",
+     "vraag": "1% kosten per jaar lijkt klein. Wat gebeurt er over 30 jaar?",
+     "opties": [
+      "Het verschil wordt groot, want het gaat elk jaar van je rentesneeuwbal af",
+      "Het blijft klein, want het is maar 1%",
+      "Het valt weg, want een hoger rendement compenseert de kosten op lange termijn"
+     ],
+     "juist": 0,
+     "uitleg": "Kosten groeien mee met je bedrag en remmen de rentesneeuwbal elk jaar."
+    },
+    {
+     "code": "T6-B4",
+     "vraag": "Iemand koopt en verkoopt elke maand. Iemand anders koopt één keer een wereldaandelen-ETF en laat die staan. Wie betaalt meer beurstaks en kosten?",
+     "opties": [
+      "Ze betalen evenveel, want ze beleggen hetzelfde bedrag",
+      "Wie elke maand koopt en verkoopt, want je betaalt bij elke transactie",
+      "Wie laat staan, want die betaalt elk jaar beurstaks"
+     ],
+     "juist": 1,
+     "uitleg": "Beurstaks en kosten van de broker betaal je bij elke aankoop en verkoop. Wie vaak handelt, betaalt ze telkens opnieuw."
+    },
+    {
+     "code": "T6-B5",
+     "vraag": "Waarom is beleggen via een bankfonds vaak duurder?",
+     "opties": [
+      "Omdat bankfondsen vaak riskanter beleggen, en dat kost meer",
+      "Omdat bankfondsen vaak hogere jaar- en instapkosten hebben",
+      "Omdat je via een bank enkel grote bedragen mag beleggen"
+     ],
+     "juist": 1,
+     "uitleg": "Zelf doen via een goedkope broker is goedkoper, als je weet wat je doet."
+    },
+    {
+     "code": "T6-B6",
+     "vraag": "Je betaalt €3 per aankoop en koopt elke week voor €20. Wat klopt?",
+     "opties": [
+      "Dat is goedkoop, want het is maar €3",
+      "Dat maakt niet uit, kosten zijn altijd hetzelfde percentage",
+      "Dat is duur: 15% van elke aankoop gaat naar kosten"
+     ],
+     "juist": 2,
+     "uitleg": "Bij kleine bedragen weegt een vaste kost zwaar. Beter minder vaak grotere bedragen."
+    },
+    {
+     "code": "T6-B7",
+     "vraag": "Een bedrijf keert je €100 dividend uit. Hoeveel komt er in België ongeveer op je rekening?",
+     "opties": [
+      "€100, want dividend is vrij van belasting",
+      "€70, want 30% roerende voorheffing gaat naar de overheid",
+      "€99,88, want enkel de beurstaks gaat eraf"
+     ],
+     "juist": 1,
+     "uitleg": "Op uitgekeerd dividend houdt België 30% roerende voorheffing in. Een kapitaliserende ETF keert niets uit, dus daar betaal je die niet elk jaar."
+    }
+   ],
+   "verdieping": [
+    {
+     "code": "T6-V1",
+     "vraag": "€10.000 blijft 20 jaar belegd aan 7% per jaar vóór kosten. Hoeveel scheelt 1,5% kosten per jaar tegenover 0,2%, ongeveer?",
+     "opties": [
+      "Ongeveer €80",
+      "Ongeveer €800",
+      "Ongeveer €8.000"
+     ],
+     "juist": 2,
+     "uitleg": "Met de lage kosten wordt het ongeveer €37.300, met de hoge ongeveer €29.200. Je hoeft dat niet zelf uit te rekenen: de kosten tellen elk jaar op."
+    },
+    {
+     "code": "T6-V2",
+     "vraag": "Naar wie gaat de beurstaks?",
+     "opties": [
+      "Naar de broker",
+      "Naar de fondsbeheerder",
+      "Naar de overheid"
+     ],
+     "juist": 2,
+     "uitleg": "De transactiekost gaat naar de broker, de TER, de jaarlijkse kost van het fonds, naar de beheerder."
+    },
+    {
+     "code": "T6-V3",
+     "vraag": "Je koopt voor €400 en betaalt €2 transactiekost. Is dat veel of weinig?",
+     "opties": [
+      "Weinig: ongeveer een half procent",
+      "Veel: bijna een vijfde van je aankoop",
+      "Dat hangt af van hoe de koers morgen beweegt"
+     ],
+     "juist": 0,
+     "uitleg": "2 / 400 = 0,5%."
+    },
+    {
+     "code": "T6-V4",
+     "vraag": "Waarom is een actief beheerd fonds meestal duurder dan een ETF?",
+     "opties": [
+      "Omdat het meer beurstaks betaalt",
+      "Omdat het beheerders en onderzoek betaalt om aandelen te kiezen",
+      "Omdat het een hoger rendement garandeert dan de markt, en dat kost extra"
+     ],
+     "juist": 1,
+     "uitleg": "Die extra kost moet je eerst terugverdienen voor je beter doet dan de markt."
+    },
+    {
+     "code": "T6-V5",
+     "vraag": "Waarom vergeten veel beleggers de jaarlijkse kost?",
+     "opties": [
+      "Omdat die nergens als rekening verschijnt, maar in de koers zit",
+      "Omdat die enkel in het eerste jaar betaald wordt, samen met de aankoopkosten",
+      "Omdat die door de broker terugbetaald wordt"
+     ],
+     "juist": 0,
+     "uitleg": "Wat je niet ziet, voelt niet als kost. Kijk daarom naar de TER, de jaarlijkse kost, voor je koopt."
+    },
+    {
+     "code": "T6-V6",
+     "vraag": "Wat vergelijk je best als je twee ETF’s kiest?",
+     "opties": [
+      "Enkel het rendement van vorig jaar",
+      "Enkel de jaarlijkse kost",
+      "Wat erin zit én wat het kost"
+     ],
+     "juist": 2,
+     "uitleg": "Eerst de inhoud, dan de kost. Het rendement van vorig jaar zegt weinig."
+    },
+    {
+     "code": "T6-V7",
+     "vraag": "Je verkoopt een ETF met €3.000 winst, opgebouwd na 1 januari 2026. Het is je enige winst dat jaar. Hoeveel meerwaardebelasting betaal je?",
+     "opties": [
+      "€300, want je betaalt 10% op elke winst",
+      "Niets, want de eerste €10.000 winst per jaar is vrijgesteld",
+      "€900, want het tarief is 30%, zoals op dividend"
+     ],
+     "juist": 1,
+     "uitleg": "De meerwaardebelasting is 10% op winst boven de vrijstelling van €10.000 per jaar. Bij kleine bedragen blijf je daar meestal onder."
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "naam": "De markt volgen",
+   "kern": "Actief beheer doet het op lange termijn meestal slechter dan de markt.",
+   "levels": [
+    9
+   ],
+   "basis": [
+    {
+     "code": "T7-B1",
+     "vraag": "Wat doet een indexfonds of ETF?",
+     "opties": [
+      "Het volgt de markt, zonder te kiezen",
+      "Het kiest de beste aandelen uit de markt",
+      "Het koopt enkel aandelen die net gestegen zijn"
+     ],
+     "juist": 0,
+     "uitleg": "Het koopt alle bedrijven van een index, in verhouding tot hun grootte."
+    },
+    {
+     "code": "T7-B2",
+     "vraag": "Hoeveel actieve aandelenfondsen deden het over 15 jaar beter dan de markt?",
+     "opties": [
+      "Ongeveer de helft",
+      "Ongeveer drie op de vier",
+      "Ongeveer 1 op de 10"
+     ],
+     "juist": 2,
+     "uitleg": "Volgens het SPIVA-onderzoek, dat fondsen met hun index vergelijkt, deed in de VS ongeveer 9 op de 10 het slechter. In Europa is het beeld gelijkaardig."
+    },
+    {
+     "code": "T7-B3",
+     "vraag": "Een beheerder verslaat de markt twee jaar na elkaar. Wat klopt?",
+     "opties": [
+      "Hij heeft bewezen dat hij het kan",
+      "Het kan geluk zijn: dat herhaalt zich zelden",
+      "Hij zal het waarschijnlijk blijven doen"
+     ],
+     "juist": 1,
+     "uitleg": "Winnaars van vandaag zijn zelden die van morgen."
+    },
+    {
+     "code": "T7-B4",
+     "vraag": "Wat is het doel van beleggen via een wereldaandelen-ETF?",
+     "opties": [
+      "De markt verslaan met slimme keuzes",
+      "Het marktrendement halen, aan lage kosten",
+      "Enkel beleggen in de bedrijven die het best presteren"
+     ],
+     "juist": 1,
+     "uitleg": "Je mikt niet op beter dan de markt, maar je vermijdt dat je er ver onder eindigt."
+    },
+    {
+     "code": "T7-B5",
+     "vraag": "Een expert op tv zegt welke aandelen volgend jaar winnen. Wat doe je?",
+     "opties": [
+      "Zijn tips volgen, want hij is expert",
+      "De helft van je geld volgens zijn tips beleggen",
+      "Je plan volgen: niemand voorspelt dat betrouwbaar"
+     ],
+     "juist": 2,
+     "uitleg": "Ook experts zitten er vaak naast. Je plan hoeft daar niet voor te veranderen."
+    },
+    {
+     "code": "T7-B6",
+     "vraag": "Waarom koopt een belegger liever de hele markt dan enkele aandelen?",
+     "opties": [
+      "Omdat de hele markt nooit daalt",
+      "Omdat hij dan zeker de winnaars mee heeft, zonder te moeten kiezen",
+      "Omdat losse aandelen voor jongeren veel duurder zijn om te kopen dan een ETF"
+     ],
+     "juist": 1,
+     "uitleg": "Wie alles koopt, heeft ook de paar bedrijven die de meeste winst maken."
+    }
+   ],
+   "verdieping": [
+    {
+     "code": "T7-V1",
+     "vraag": "Waarom doet de gemiddelde actieve belegger het slechter dan de markt?",
+     "opties": [
+      "Omdat actieve beleggers meestal slecht geïnformeerd zijn over de bedrijven",
+      "Omdat de markt altijd stijgt, wat ze ook kopen of verkopen",
+      "Omdat ze samen vóór kosten het marktrendement halen, en daarna kosten betalen"
+     ],
+     "juist": 2,
+     "uitleg": "Vóór kosten halen alle beleggers samen het marktrendement, en wie een index volgt ook. Dan halen de actieve beleggers samen ook het marktrendement. Na hun kosten ligt hun gemiddelde dus lager."
+    },
+    {
+     "code": "T7-V2",
+     "vraag": "Wat gebeurt er meestal met de best presterende fondsen van de laatste 5 jaar?",
+     "opties": [
+      "Ze blijven zelden aan de top",
+      "Ze blijven meestal aan de top",
+      "Ze worden meestal de slechtste"
+     ],
+     "juist": 0,
+     "uitleg": "Onderzoek toont dat toppresteerders zelden aan de top blijven."
+    },
+    {
+     "code": "T7-V3",
+     "vraag": "Fondsen die minder goed presteren, worden vaak opgedoekt. Wat betekent dat voor de cijfers?",
+     "opties": [
+      "De overblijvers lijken beter dan de fondsen gemiddeld echt deden",
+      "De cijfers worden net slechter dan de werkelijkheid, want slechte jaren tellen dubbel",
+      "Het heeft geen invloed op de cijfers"
+     ],
+     "juist": 0,
+     "uitleg": "Dat heet overlevingsbias. Het SPIVA-onderzoek rekent opgedoekte fondsen wel mee."
+    },
+    {
+     "code": "T7-V4",
+     "vraag": "Iemand verslaat de markt. Wat is het grootste probleem voor jou als belegger?",
+     "opties": [
+      "Dat hij daarvoor veel belasting betaalt",
+      "Dat je op voorhand niet weet wie het zal doen",
+      "Dat zijn winst vooral uit dure, geheime informatie komt"
+     ],
+     "juist": 1,
+     "uitleg": "Achteraf zijn er altijd winnaars. Op voorhand kiezen lukt bijna niemand."
+    },
+    {
+     "code": "T7-V5",
+     "vraag": "Onderzoek bij particuliere beleggers toonde dat wie het meest handelde...",
+     "opties": [
+      "Het hoogste rendement haalde",
+      "Ongeveer even goed deed als de rest",
+      "Het laagste rendement haalde"
+     ],
+     "juist": 2,
+     "uitleg": "Barber en Odean vonden dat veel handelen door kosten en verkeerde timing rendement kost."
+    },
+    {
+     "code": "T7-V6",
+     "vraag": "Waarom kiezen ook veel professionele beleggers voor indexfondsen?",
+     "opties": [
+      "Omdat het verplicht is voor pensioenfondsen",
+      "Omdat de markt verslaan na kosten zo zelden lukt",
+      "Omdat indexfondsen niet kunnen dalen"
+     ],
+     "juist": 1,
+     "uitleg": "Een indexfonds probeert geen winnaar te kiezen, maar volgt de hele markt."
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "naam": "De markt niet timen",
+   "kern": "Veel kopen en verkopen loont niet; beginnen was historisch meestal beter dan wachten.",
+   "levels": [
+    14,
+    15
+   ],
+   "basis": [
+    {
+     "code": "T8-B1",
+     "vraag": "Kan iemand betrouwbaar voorspellen wanneer de beurs daalt?",
+     "opties": [
+      "Ja, wie de grafieken goed leest",
+      "Nee, niemand kan dat betrouwbaar",
+      "Ja, de meeste experts zien het aankomen"
+     ],
+     "juist": 1,
+     "uitleg": "Soms raadt iemand het juist, maar niemand doet het telkens opnieuw."
+    },
+    {
+     "code": "T8-B2",
+     "vraag": "De beurs staat op een record en je wil beginnen. Wat was historisch meestal beter?",
+     "opties": [
+      "Wachten tot de beurs eerst daalt",
+      "Het geld op een spaarrekening laten tot het rustiger is",
+      "Gewoon beginnen"
+     ],
+     "juist": 2,
+     "uitleg": "Records komen vaak voor in een stijgende markt. Wie wachtte, miste meestal meer dan hij won."
+    },
+    {
+     "code": "T8-B3",
+     "vraag": "Waarom is veel kopen en verkopen meestal niet slim?",
+     "opties": [
+      "Elke keer betaal je kosten, en timen lukt bijna niemand",
+      "Omdat koersen trager stijgen als je vaak handelt",
+      "Omdat je broker je account blokkeert als je te vaak koopt en verkoopt"
+     ],
+     "juist": 0,
+     "uitleg": "Kosten, taksen en verkeerde timing knabbelen aan je rendement."
+    },
+    {
+     "code": "T8-B4",
+     "vraag": "Wanneer vallen de beste beursdagen vaak?",
+     "opties": [
+      "In rustige periodes zonder nieuws",
+      "Vlak na de slechtste dagen",
+      "Altijd op het einde van het jaar"
+     ],
+     "juist": 1,
+     "uitleg": "Wie na een daling uitstapt, mist vaak die sterke herstel-dagen."
+    },
+    {
+     "code": "T8-B5",
+     "vraag": "Je belegt elke maand een vast bedrag. Wat is een voordeel?",
+     "opties": [
+      "Je haalt gegarandeerd meer rendement",
+      "Je hoeft nooit meer kosten te betalen",
+      "Je hoeft niet te kiezen wanneer je instapt"
+     ],
+     "juist": 2,
+     "uitleg": "Zo hoef je niet te raden wat de markt doet."
+    },
+    {
+     "code": "T8-B6",
+     "vraag": "Het nieuws meldt: ‘Beurs zakt 4% vandaag’. Wat doe je?",
+     "opties": [
+      "Niets bijzonders: je plan blijft hetzelfde",
+      "Snel alles verkopen voor het morgen nog verder zakt",
+      "Al je spaargeld erbij steken"
+     ],
+     "juist": 0,
+     "uitleg": "Één dag zegt weinig over twintig jaar."
+    }
+   ],
+   "verdieping": [
+    {
+     "code": "T8-V1",
+     "vraag": "Waarom is de markt timen zo moeilijk?",
+     "opties": [
+      "Je moet twee keer juist zijn: bij verkopen én bij terugkopen",
+      "Omdat je daarvoor een speciale, dure broker nodig hebt",
+      "Omdat koersen vooral bewegen als de beurs gesloten is"
+     ],
+     "juist": 0,
+     "uitleg": "Zelfs wie op tijd verkoopt, moet ook nog het juiste moment vinden om terug te kopen."
+    },
+    {
+     "code": "T8-V2",
+     "vraag": "Morningstar vergelijkt het rendement van fondsen met dat van hun beleggers. Wat zien ze?",
+     "opties": [
+      "Beleggers doen het beter dan hun fondsen",
+      "Beleggers halen minder, door verkeerd getimed in- en uitstappen",
+      "Er is geen verschil, beleggers halen exact het rendement van hun fonds"
+     ],
+     "juist": 1,
+     "uitleg": "Ze kopen vaak na stijgingen en verkopen na dalingen. Dat kost hen elk jaar een stukje rendement."
+    },
+    {
+     "code": "T8-V3",
+     "vraag": "Je hebt een bedrag om te beleggen. Wat klopt historisch?",
+     "opties": [
+      "Gespreid instappen bracht bijna altijd meer op",
+      "In één keer instappen bracht meestal meer op, gespreid kan spijt beperken",
+      "Wachten op een daling bracht meestal meer op, omdat je dan goedkoper kon instappen"
+     ],
+     "juist": 1,
+     "uitleg": "Omdat markten meestal stijgen, was meteen beginnen vaak beter. Gespreid instappen is wel rustiger voor wie bang is voor een daling net erna."
+    },
+    {
+     "code": "T8-V4",
+     "vraag": "Iemand zegt: ‘Ik wacht tot het rustiger wordt.’ Wat is het grootste risico?",
+     "opties": [
+      "Dat hij te veel kosten betaalt",
+      "Dat hij te veel belasting betaalt op zijn spaargeld",
+      "Dat hij de stijging mist terwijl hij wacht"
+     ],
+     "juist": 2,
+     "uitleg": "‘rustiger’ komt vaak pas als de koersen al hersteld zijn."
+    },
+    {
+     "code": "T8-V5",
+     "vraag": "Wat toont onderzoek over wie de beste dagen mist?",
+     "opties": [
+      "Zijn rendement daalt sterk, ook als het maar om een paar dagen gaat",
+      "Zijn rendement blijft ongeveer gelijk",
+      "Zijn rendement stijgt, want hij mist ook de slechte dagen"
+     ],
+     "juist": 0,
+     "uitleg": "Een groot deel van het rendement komt van een klein aantal dagen. Die op voorhand aanwijzen kan niemand."
+    },
+    {
+     "code": "T8-V6",
+     "vraag": "Wat is een betere gewoonte dan de markt proberen te timen?",
+     "opties": [
+      "Elke dag je koersen bekijken en snel reageren",
+      "Een plan maken en het volhouden, ook bij dalingen",
+      "Enkel kopen na een daling van minstens 20%"
+     ],
+     "juist": 1,
+     "uitleg": "Tijd in de markt telt meer dan het moment waarop je instapt."
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "naam": "Verdachte beloftes en sociale media",
+   "kern": "Te mooi om waar te zijn is meestal oplichting; tips op sociale media zijn geen advies.",
+   "levels": [
+    13
+   ],
+   "basis": [
+    {
+     "code": "T9-B1",
+     "vraag": "Iemand belooft 20% winst per maand, zonder risico. Wat is het?",
+     "opties": [
+      "Een slimme nieuwe belegging",
+      "Waarschijnlijk oplichting, want zoveel winst zonder risico bestaat niet",
+      "Een unieke kans voor wie er snel bij is"
+     ],
+     "juist": 1,
+     "uitleg": "Hoog rendement zonder risico bestaat niet."
+    },
+    {
+     "code": "T9-B2",
+     "vraag": "Een influencer zegt dat een munt ‘zeker’ gaat verdubbelen. Wat doe je?",
+     "opties": [
+      "Snel kopen voor het te laat is",
+      "Een klein bedrag kopen om te testen of het echt stijgt",
+      "Het niet als advies zien: niemand weet dat zeker"
+     ],
+     "juist": 2,
+     "uitleg": "Influencers worden soms betaald of verkopen zelf als hun volgers kopen."
+    },
+    {
+     "code": "T9-B3",
+     "vraag": "‘Je moet vandaag nog beslissen!’ Wat zegt dat?",
+     "opties": [
+      "Het is een alarmsignaal",
+      "Het bewijst dat de kans uniek is",
+      "Het betekent dat de prijs morgen stijgt"
+     ],
+     "juist": 0,
+     "uitleg": "Druk en haast wijzen vaak op oplichting. Een goede belegging is morgen nog goed."
+    },
+    {
+     "code": "T9-B4",
+     "vraag": "Een vriend vertelt enthousiast dat hij veel won met een aandeel. Wat weet je dan nog niet?",
+     "opties": [
+      "Niets, hij heeft het zelf meegemaakt",
+      "Of en hoeveel hij verloor op andere beleggingen",
+      "Dat het aandeel volgend jaar opnieuw stijgt"
+     ],
+     "juist": 1,
+     "uitleg": "Mensen vertellen vaker over winst dan over verlies. Een succesverhaal toont maar de helft."
+    },
+    {
+     "code": "T9-B5",
+     "vraag": "In een groepschat belooft iemand 2% winst per week, gegarandeerd. Wat is het?",
+     "opties": [
+      "Een veilige belegging, want het is gegarandeerd",
+      "Een alarmsignaal: veel winst zonder risico bestaat niet",
+      "Een kleine winst, want 2% is weinig"
+     ],
+     "juist": 1,
+     "uitleg": "2% per week is meer dan 100% per jaar. Zo’n winst zonder risico bestaat niet."
+    },
+    {
+     "code": "T9-B6",
+     "vraag": "Waarom zie je op sociale media vooral mensen die winst maakten met beleggen?",
+     "opties": [
+      "Omdat bijna iedereen winst maakt met beleggen",
+      "Omdat wie verliest daar zelden over post",
+      "Omdat verliezen tonen verboden is"
+     ],
+     "juist": 1,
+     "uitleg": "Je ziet een selectie: de winnaars posten, de verliezers zwijgen. Daardoor lijkt het makkelijker dan het is."
+    }
+   ],
+   "verdieping": [
+    {
+     "code": "T9-V1",
+     "vraag": "Je hoort thuis, bij vrienden en online vooral verhalen van mensen die winst maakten. Wat is het gevolg?",
+     "opties": [
+      "Je weet dan zeker dat beleggen meestal winst oplevert",
+      "Je denkt al snel dat de kans op winst groter is dan ze echt is",
+      "Er is geen gevolg, want winst en verlies worden even vaak verteld"
+     ],
+     "juist": 1,
+     "uitleg": "Wie verliest, vertelt dat zelden. Je hoort vooral de winnaars, en krijgt zo een te positief beeld."
+    },
+    {
+     "code": "T9-V2",
+     "vraag": "Wat is ‘pump and dump’?",
+     "opties": [
+      "Een manier om kosten te besparen bij je broker",
+      "Iets goedkoop kopen, het luid aanprijzen en verkopen als anderen kopen",
+      "Een strategie om na elke daling meteen bij te kopen en na elke stijging te verkopen"
+     ],
+     "juist": 1,
+     "uitleg": "Wie als laatste koopt, blijft zitten met het verlies."
+    },
+    {
+     "code": "T9-V3",
+     "vraag": "Een finfluencer toont enkel zijn winsten. Wat is het probleem?",
+     "opties": [
+      "Er is geen probleem, winst tonen is eerlijk",
+      "Je ziet zijn verliezen niet, en ook niet of hij betaald wordt",
+      "Hij betaalt waarschijnlijk te veel belasting op al die winsten die hij toont"
+     ],
+     "juist": 1,
+     "uitleg": "Een selectie van winsten geeft een vertekend beeld."
+    },
+    {
+     "code": "T9-V4",
+     "vraag": "Je ziet een advertentie waarin een bekende Belg een beleggingsplatform aanprijst. Wat is het meest waarschijnlijk?",
+     "opties": [
+      "Een betrouwbaar aanbod, want hij is bekend",
+      "Waarschijnlijk een nepadvertentie van oplichters",
+      "Een echte samenwerking, want hij mag zijn naam gebruiken"
+     ],
+     "juist": 1,
+     "uitleg": "Oplichters gebruiken vaak namen en foto’s van bekende mensen zonder hun toestemming."
+    },
+    {
+     "code": "T9-V5",
+     "vraag": "Een kennis zegt dat hij ‘nog nooit verloor’ met beleggen. Hoe kijk je daarnaar?",
+     "opties": [
+      "Hij is een expert: je kan zijn keuzes beter kopiëren",
+      "Dan heeft beleggen voor hem geen risico",
+      "Met gezonde twijfel: mensen vertellen vaker over winst dan over verlies"
+     ],
+     "juist": 2,
+     "uitleg": "Elk beleggen heeft risico. Wie zegt nooit te verliezen, vertelt waarschijnlijk niet alles, of had geluk in een goede periode."
+    },
+    {
+     "code": "T9-V6",
+     "vraag": "Waarom zijn tips op sociale media riskant?",
+     "opties": [
+      "De maker kent jouw situatie niet en heeft soms een eigen belang",
+      "Omdat sociale media altijd liegen",
+      "Omdat tips op sociale media pas na minstens een jaar beginnen te werken"
+     ],
+     "juist": 0,
+     "uitleg": "Een tip is geen advies. Wie iets aanprijst, kan er zelf baat bij hebben."
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "naam": "Gedrag",
+   "kern": "Niet in paniek verkopen, FOMO en de kudde herkennen, elke maand beleggen, verkopen als je het geld nodig hebt.",
+   "levels": [
+    14
+   ],
+   "basis": [
+    {
+     "code": "T10-B1",
+     "vraag": "Je beleggingen staan na een jaar lager dan die van een vriend. Wat doe je?",
+     "opties": [
+      "Overstappen naar de beleggingen van je vriend",
+      "Alles verschuiven naar de veiligste belegging",
+      "Je eigen plan volgen"
+     ],
+     "juist": 2,
+     "uitleg": "Na één jaar zegt een verschil weinig. Wie steeds overstapt naar wat het laatst het best deed, koopt vaak duur en verkoopt goedkoop."
+    },
+    {
+     "code": "T10-B2",
+     "vraag": "Een wereldaandelen-ETF staat na een maand 25% lager. Wat doen veel mensen dan, en wat is het gevolg?",
+     "opties": [
+      "Ze verkopen uit schrik, en maken de daling zo definitief",
+      "Ze kopen meteen extra bij met geleend geld, en verdubbelen zo hun winst",
+      "Ze doen niets, want een daling voelt voor iedereen even licht als een stijging"
+     ],
+     "juist": 0,
+     "uitleg": "Wie na een daling verkoopt, zet het verlies vast. Daarna moet hij ook nog raden wanneer hij terug instapt."
+    },
+    {
+     "code": "T10-B3",
+     "vraag": "Waarom helpt het om elke maand een vast bedrag te beleggen?",
+     "opties": [
+      "Omdat de koers in de maanden erna meestal stijgt",
+      "Je hoeft niet te kiezen wanneer je instapt, en bij een lage koers koop je meer stukjes",
+      "Omdat je zo minder beurstaks betaalt dan met één grote aankoop"
+     ],
+     "juist": 1,
+     "uitleg": "Een vast plan neemt de keuze van het juiste moment weg. Niemand kan dat moment betrouwbaar voorspellen."
+    },
+    {
+     "code": "T10-B4",
+     "vraag": "Iedereen koopt iets wat sterk steeg, en jij voelt dat je iets mist. Hoe heet dat?",
+     "opties": [
+      "Spreiding",
+      "FOMO",
+      "Rente op rente"
+     ],
+     "juist": 1,
+     "uitleg": "FOMO is de angst om iets te missen. Het duwt mensen om te kopen als iets al duur is."
+    },
+    {
+     "code": "T10-B5",
+     "vraag": "Wanneer verkoop je een wereldaandelen-ETF die je voor de lange termijn kocht?",
+     "opties": [
+      "Als je het geld nodig hebt voor een doel",
+      "Zodra hij 10% gestegen is, om de winst veilig te stellen",
+      "Als het nieuws over de beurs een tijd negatief is"
+     ],
+     "juist": 0,
+     "uitleg": "Wie zonder doel verkoopt, stopt de rentesneeuwbal en betaalt kosten en beurstaks."
+    },
+    {
+     "code": "T10-B6",
+     "vraag": "Wat gebeurt er vaak als je elke dag naar je beleggingen kijkt?",
+     "opties": [
+      "Dalingen voelen zwaarder en je gaat sneller handelen",
+      "Je haalt een hoger rendement, omdat je sneller kan reageren",
+      "Je betaalt minder kosten"
+     ],
+     "juist": 0,
+     "uitleg": "Onderzoek toont dat wie vaak kijkt, vaker schrikt en vaker beslissingen neemt waar hij later spijt van heeft."
+    }
+   ],
+   "verdieping": [
+    {
+     "code": "T10-V1",
+     "vraag": "Wat is verliesaversie?",
+     "opties": [
+      "Een regel van je broker die verlies boven een bepaald bedrag automatisch verbiedt",
+      "Een verlies voelt ongeveer twee keer zo zwaar als een even grote winst",
+      "De neiging om nooit iets te verkopen"
+     ],
+     "juist": 1,
+     "uitleg": "Daardoor reageren mensen sterker op dalingen dan op stijgingen."
+    },
+    {
+     "code": "T10-V2",
+     "vraag": "Wat is kuddegedrag?",
+     "opties": [
+      "Doen wat anderen doen, omdat zij het doen",
+      "Spreiden over veel verschillende beleggingen",
+      "Samen met vrienden in één fonds beleggen"
+     ],
+     "juist": 0,
+     "uitleg": "Kuddegedrag zorgt voor hypes en paniek. Je eigen plan helpt daartegen."
+    },
+    {
+     "code": "T10-V3",
+     "vraag": "Waarom helpt het om je plan op te schrijven?",
+     "opties": [
+      "Omdat je anders je belegging later nooit meer kan verkopen",
+      "Om later aan anderen te bewijzen dat je juist had gekozen",
+      "Om bij een daling te herlezen waarom je koos wat je koos"
+     ],
+     "juist": 2,
+     "uitleg": "Wie zijn redenen kent, laat zich minder meeslepen door paniek of hype."
+    },
+    {
+     "code": "T10-V4",
+     "vraag": "Beleggers verkopen vaak hun winnaars te snel en houden hun verliezers te lang. Waarom?",
+     "opties": [
+      "Winst vastzetten voelt goed, verlies toegeven doet pijn",
+      "Omdat winnaars meer beurstaks kosten",
+      "Omdat verliezers altijd herstellen als je maar lang genoeg wacht"
+     ],
+     "juist": 0,
+     "uitleg": "Dat heet het dispositie-effect. Beslis op wat nu het beste is, niet op je gevoel over het verleden."
+    },
+    {
+     "code": "T10-V5",
+     "vraag": "Je zoekt enkel nieuws dat bevestigt dat jouw aandeel goed is. Hoe heet dat?",
+     "opties": [
+      "Spreiding",
+      "Verliesaversie",
+      "Bevestigingsdrang"
+     ],
+     "juist": 2,
+     "uitleg": "Zoek bewust ook argumenten tegen je keuze."
+    },
+    {
+     "code": "T10-V6",
+     "vraag": "Je twijfelt na een grote daling of je moet verkopen. Wat helpt het meest?",
+     "opties": [
+      "Snel beslissen voor het verder zakt",
+      "Je plan herlezen en er een nacht over slapen",
+      "Doen wat de meeste mensen online zeggen"
+     ],
+     "juist": 1,
+     "uitleg": "Beslissingen in paniek zijn zelden goede beslissingen."
+    },
+    {
+     "code": "T10-V7",
+     "vraag": "Een aandeel zakte 60%. Is het nu goedkoop?",
+     "opties": [
+      "Meestal wel: het slechte nieuws zit dan al in de prijs",
+      "Niet per se: het kan verder dalen",
+      "Ja, het moet nu wel herstellen"
+     ],
+     "juist": 1,
+     "uitleg": "Grijp niet naar een vallend mes. Een koers zakt vaak om een reden."
+    },
+    {
+     "code": "T10-V8",
+     "vraag": "Je kocht aan €100, het staat op €70. Waarop baseer je je beslissing?",
+     "opties": [
+      "Op wat nu het beste is, niet op je aankoopprijs",
+      "Op hoe snel je terug op €100 kan komen",
+      "Op wat je vrienden met hun aandelen doen"
+     ],
+     "juist": 0,
+     "uitleg": "De markt weet niet wat jij betaald hebt. Je aankoopprijs zegt niets over wat het nu waard is."
+    },
+    {
+     "code": "T10-V9",
+     "vraag": "Na een sterk jaar wil je al je geld in één aandeel steken. Welke denkfout dreigt?",
+     "opties": [
+      "Verliesangst",
+      "Kuddegedrag",
+      "Overmoed"
+     ],
+     "juist": 2,
+     "uitleg": "Na een goed jaar denken mensen vaak dat het hun verdienste was, terwijl de hele markt steeg."
+    }
+   ]
+  }
+ ]
+}

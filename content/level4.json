@@ -1,0 +1,420 @@
+{
+ "level": 4,
+ "titel": "De beurs en je broker",
+ "badge": "Beursganger",
+ "badgeIcoon": "📈",
+ "duur": {
+  "basis": 14,
+  "verdieping": 17
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "📈",
+   "titel": "Koersen op het scherm",
+   "tekst": "Ze gaan op en neer."
+  },
+  "coach": [
+   {
+    "id": "l4-start-1",
+    "tekst": "Level 4. Je weet nu wat een aandeel is. Maar waar koop je dat eigenlijk? En wie bepaalt de prijs? Dat zoeken we vandaag uit."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l4-terug-1",
+  "tekst": "Eerst een paar vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "De beurs is een markt",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🙋",
+        "titel": "Verkopers",
+        "tekst": "willen verkopen"
+       },
+       {
+        "icoon": "🏛️",
+        "titel": "Euronext Brussel",
+        "tekst": "de markt in het midden"
+       },
+       {
+        "icoon": "🛒",
+        "titel": "Kopers",
+        "tekst": "willen kopen"
+       }
+      ],
+      "titel": "De beurs is een markt",
+      "opeenvolgend": true,
+      "voetnoot": "Andere beurzen: Amsterdam, Parijs, Frankfurt, New York."
+     },
+     "coach": [
+      {
+       "id": "l4-b1-1",
+       "tekst": "De beurs is een markt, net als de markt op zaterdag. Alleen verkoop je hier geen groenten, maar aandelen en ETF’s. Een ETF, een exchange traded fund, is een fonds dat je op de beurs koopt: een mandje met aandelen van veel bedrijven tegelijk. Daarover later meer. En alles gebeurt via computers."
+      },
+      {
+       "id": "l4-b1-2",
+       "tekst": "In Brussel heet die markt Euronext Brussel. De meeste landen hebben er een, en de grootste staan in New York."
+      },
+      {
+       "id": "l4-b1-3",
+       "tekst": "Op een markt hoort bij elke verkoop een koper. Wil jij een aandeel verkopen, dan moet iemand anders het op dat moment willen kopen. Kopers en verkopers hebben elk hun eigen redenen. De een verkoopt omdat hij geld nodig heeft voor een huis, de ander omdat hij verwacht dat de koers zakt. De koper belegt misschien zijn spaargeld voor later, of verwacht net een stijging. Allebei kunnen ze een goede reden hebben."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "B3"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "Hoe ontstaat een koers?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🛒",
+       "titel": "Kopers bieden",
+       "regels": [
+        "€ 980",
+        "€ 990",
+        "€ 1.000"
+       ]
+      },
+      "rechts": {
+       "icoon": "🙋",
+       "titel": "Verkopers vragen",
+       "regels": [
+        "€ 1.000",
+        "€ 1.010",
+        "€ 1.020"
+       ]
+      },
+      "titel": "Een veiling van het aandeel",
+      "voetnoot": "Ze raken elkaar bij € 1.000: dat is de koers."
+     },
+     "coach": [
+      {
+       "id": "l4-b2-1",
+       "tekst": "Weet je nog, Frituur De Gouden Friet? Stel dat haar aandelen op de beurs staan. Wie bepaalt dan de prijs? Niet de frituur, en ook niet de beurs."
+      },
+      {
+       "id": "l4-b2-2",
+       "tekst": "Kopers zeggen wat ze willen betalen, verkopers wat ze willen krijgen. De prijs waarover ze het eens worden, heet de koers."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "teller",
+      "titel": "De koers van De Gouden Friet",
+      "stappen": [
+       {
+        "label": "Kopers en verkopers zijn het eens",
+        "waarde": 1000
+       },
+       {
+        "label": "Er komen kopers bij",
+        "waarde": 1010
+       },
+       {
+        "label": "Nog meer kopers",
+        "waarde": 1020
+       },
+       {
+        "label": "Meer kopers dan verkopers",
+        "waarde": 1030,
+        "sub": "Aan de frituur veranderde niets."
+       }
+      ],
+      "eenheid": "€",
+      "tempo": 1100
+     },
+     "coach": [
+      {
+       "id": "l4-b2-3",
+       "tekst": "Kijk wat er gebeurt als er plots meer mensen willen kopen dan verkopen. De koers stijgt, terwijl er aan de frituur niets veranderd is. Koersen bewegen door verwachtingen en stemming, ook als er geen nieuws is over het bedrijf. De koers is dus wat kopers er op dat moment voor willen betalen. Dat is niet altijd hetzelfde als wat het bedrijf echt waard is."
+      },
+      {
+       "id": "l4-b2-4",
+       "tekst": "Daarom verdien je als aandeelhouder aan een hogere koers of aan een dividend, niet rechtstreeks aan de winst van het bedrijf. Op lange termijn volgt de koers wel meestal hoe het bedrijf het doet. Op korte termijn kan hij daarvan afwijken."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B5"
+   ],
+   "extra": [
+    "V1",
+    "V2",
+    "V4"
+   ]
+  },
+  {
+   "titel": "Je broker",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🧑",
+        "titel": "Jij",
+        "tekst": "geeft een opdracht"
+       },
+       {
+        "icoon": "🚪",
+        "titel": "De broker",
+        "tekst": "brengt ze naar de beurs"
+       },
+       {
+        "icoon": "🏛️",
+        "titel": "De beurs",
+        "tekst": "koper en verkoper vinden elkaar"
+       }
+      ],
+      "titel": "Zo koop je",
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l4-b3-1",
+       "tekst": "Jij kan niet zelf de beurs op lopen. Daarvoor heb je een broker nodig: een bedrijf dat jouw opdracht om te kopen of te verkopen naar de beurs brengt. Er zijn er veel, elk met hun eigen kosten."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "lijst",
+      "titel": "Kassabon van een aankoop (voorbeeld)",
+      "regels": [
+       {
+        "label": "Aankoop",
+        "waarde": "€ 300,00"
+       },
+       {
+        "label": "Transactiekost broker",
+        "waarde": "€ 1,00"
+       },
+       {
+        "label": "Beurstaks 0,12%",
+        "waarde": "€ 0,36"
+       }
+      ],
+      "totaal": {
+       "label": "Samen",
+       "waarde": "€ 301,36"
+      }
+     },
+     "coach": [
+      {
+       "id": "l4-b3-2",
+       "tekst": "Elke keer dat je koopt of verkoopt, betaal je twee dingen. Een kleine kost aan de broker, en beurstaks aan de Belgische staat. Daarom loont het niet om vaak te kopen en te verkopen."
+      },
+      {
+       "id": "l4-b3-3",
+       "tekst": "Goed om te weten: de aandelen die je koopt, zijn van jou, niet van de broker. De broker bewaart ze alleen voor jou, apart van zijn eigen geld. Wat een broker niet doet: je beschermen tegen een dalende koers. Dat risico draag je zelf."
+      },
+      {
+       "id": "l4-b3-4",
+       "tekst": "Je kan op twee manieren kopen. Met een marktorder koop je meteen en betaal je de laagste prijs waarvoor een verkoper op dat moment wil verkopen. Met een limietorder zeg je zelf hoeveel je maximaal wil betalen. Wil niemand zo laag verkopen, dan gebeurt er niets tot de prijs zakt.",
+       "verdieping": true
+      },
+      {
+       "id": "l4-b3-5",
+       "tekst": "Ook tussen brokers verschillen de kosten: per aankoop, per jaar of per beurs. Vergelijken loont, zeker als je vaak kleine bedragen belegt.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2",
+    "B4"
+   ],
+   "extra": [
+    "V3"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "Een aankoop bij een broker, stap voor stap",
+  "type": "broker",
+  "coach": {
+   "start": {
+    "id": "l4-sim-0",
+    "tekst": "Nu koop je zelf een ETF in een broker-app. Volg telkens het knipperende knopje."
+   },
+   "beurs": {
+    "id": "l4-sim-1",
+    "tekst": "Hetzelfde product staat vaak op meerdere beurzen. De kosten kunnen verschillen naargelang waar je koopt."
+   },
+   "biedLaat": {
+    "id": "l4-sim-2",
+    "tekst": "Bied is de hoogste prijs die een koper nu wil betalen. Laat is de laagste prijs waarvoor een verkoper nu wil verkopen. Het verschil ertussen heet de spread. Een aankoop gebeurt pas als een koper en een verkoper het eens zijn over de prijs."
+   },
+   "markt": {
+    "id": "l4-sim-3",
+    "tekst": "Een marktorder gaat meteen door. Je betaalt de laagste prijs waarvoor een verkoper nu wil verkopen: de laatprijs, hier 11,02 euro. Nu doen we dezelfde aankoop met een limietorder. Dan kies je zelf hoeveel je maximaal betaalt."
+   },
+   "limietLaag": {
+    "id": "l4-sim-4",
+    "tekst": "Geen enkele verkoper wil nu zo laag gaan. Je order blijft dus wachten tot iemand akkoord gaat, of tot je hem aanpast."
+   },
+   "limietHoog": {
+    "id": "l4-sim-5",
+    "tekst": "Er is een verkoper die al voor €11,02 wil verkopen. Dus koop je aan €11,02, zelfs al wilde je tot €11,05 betalen. Je limiet is het maximum, niet de prijs die je altijd betaalt."
+   },
+   "overzicht": {
+    "id": "l4-sim-6",
+    "tekst": "Kijk naar dit overzicht voor je bevestigt. Hier zie je wat het echt kost."
+   },
+   "na": {
+    "id": "l4-sim-7",
+    "tekst": "Zo werkt het."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l4-einde-1",
+   "tekst": "Level 4 is klaar. De beurs is een markt, de koers is wat kopers en verkopers samen afspreken, en een broker brengt je erheen. Tijd voor het vierde getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l4-kraak-1",
+   "tekst": "Level 4 gehaald. Het vierde getal fluister ik je in:"
+  },
+  "titel": "De vierde schijf staat goed!",
+  "naKlik": {
+   "id": "l4-kraak-3",
+   "tekst": "Nog 12 schijven tussen jou en de sleutel."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Wat is de beurs?",
+   "opties": [
+    "Een bank die je aandelen bewaart en rente geeft",
+    "Een markt waar kopers en verkopers aandelen verhandelen",
+    "Een organisatie die de prijs van aandelen vastlegt"
+   ],
+   "juist": 1,
+   "uitleg": "Op de beurs zoeken kopers en verkopers elkaar. De prijs ontstaat uit wat ze willen betalen en vragen."
+  },
+  "B2": {
+   "vraag": "Hoe koop je zelf een aandeel of ETF?",
+   "opties": [
+    "Via een broker, die je order naar de beurs stuurt",
+    "Rechtstreeks bij het bedrijf, via zijn website",
+    "Bij de beurs zelf, met een account op haar website"
+   ],
+   "juist": 0,
+   "uitleg": "Een broker is je toegangspoort tot de beurs. Er zijn er veel. Een broker rekent kosten aan."
+  },
+  "B3": {
+   "vraag": "Jij verkoopt een aandeel. Wie koopt het?",
+   "opties": [
+    "De beurs zelf, die alle aandelen overneemt",
+    "Niemand: je aandeel verdwijnt en de beurs betaalt je uit",
+    "Iemand anders die op dat moment wil kopen"
+   ],
+   "juist": 2,
+   "uitleg": "Bij elke verkoop hoort een koper. Jij vindt het een goede deal om te verkopen, maar de koper vindt het net een goede deal om te kopen. Jullie verwachten iets anders van de koers, of hebben een andere reden. Sta daar even bij stil voor je koopt of verkoopt: wie aan de andere kant staat, denkt er anders over."
+  },
+  "B4": {
+   "vraag": "Welke kosten betaal je in België als je een ETF koopt via een broker?",
+   "opties": [
+    "Enkel een jaarlijkse kost aan de broker",
+    "Een transactiekost aan de broker en beurstaks",
+    "Enkel beurstaks, want brokers zijn gratis"
+   ],
+   "juist": 1,
+   "uitleg": "Bij elke aankoop én verkoop betaal je die twee. Daarom loont veel handelen niet."
+  },
+  "B5": {
+   "vraag": "Een aandeel stijgt vandaag 4%, maar er is geen enkel nieuws over het bedrijf. Kan dat?",
+   "opties": [
+    "Nee, een koers verandert enkel als het bedrijf nieuwe cijfers geeft",
+    "Ja, de koers hangt af van wat kopers en verkopers er nu voor willen geven",
+    "Nee, dan heeft de beurs een fout gemaakt die later wordt rechtgezet"
+   ],
+   "juist": 1,
+   "uitleg": "De koers is de prijs waarvoor kopers en verkopers het eens worden. Die beweegt door verwachtingen en de stemming op de markt, ook zonder nieuws. Als aandeelhouder verdien je aan een hogere koers of aan een dividend, niet rechtstreeks aan de winst. Op lange termijn volgt de koers meestal wel hoe het bedrijf het doet."
+  },
+  "V1": {
+   "vraag": "Er willen veel meer mensen een aandeel kopen dan verkopen. Wat gebeurt er met de koers?",
+   "opties": [
+    "Die stijgt",
+    "Die daalt",
+    "Die blijft gelijk, de beurs zet de prijs vast"
+   ],
+   "juist": 0,
+   "uitleg": "De koers ontstaat uit vraag en aanbod. Meer kopers dan verkopers duwen de prijs omhoog."
+  },
+  "V2": {
+   "vraag": "Een aandeel daalt 3% op een dag zonder nieuws over het bedrijf. Wat is de meest logische verklaring?",
+   "opties": [
+    "Het bedrijf maakte die dag verlies",
+    "De broker verlaagde de prijs van het aandeel",
+    "Er wilden die dag meer mensen verkopen dan kopen"
+   ],
+   "juist": 2,
+   "uitleg": "Koersen bewegen ook door de stemming op de markt, niet alleen door nieuws over het bedrijf zelf."
+  },
+  "V3": {
+   "vraag": "Je plaatst een marktorder voor een ETF. Verkopers vragen nu €11,02, €11,03 en €11,05. Aan welke prijs koop je?",
+   "opties": [
+    "Aan €11,02, de laagste prijs van een verkoper",
+    "Aan €11,05, de hoogste prijs van een verkoper",
+    "Aan een prijs die jij zelf kiest"
+   ],
+   "juist": 0,
+   "uitleg": "Een marktorder gaat meteen door, aan de laagste prijs waarvoor een verkoper nu wil verkopen. Wil je zelf een maximum kiezen, dan gebruik je een limietorder."
+  },
+  "V4": {
+   "vraag": "Iemand verkoopt omdat hij denkt dat de koers deze maand zal dalen; jij koopt omdat je denkt dat hij deze maand zal stijgen. Wie heeft gelijk?",
+   "opties": [
+    "Dat weet niemand op voorhand",
+    "De verkoper, want verkopers zijn meestal profs",
+    "De koper, want op lange termijn stijgen koersen meestal"
+   ],
+   "juist": 0,
+   "uitleg": "Op korte termijn kan niemand dat betrouwbaar voorspellen. Op lange termijn telt vooral dat je belegd blijft."
+  }
+ },
+ "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

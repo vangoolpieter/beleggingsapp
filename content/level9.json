@@ -1,0 +1,426 @@
+{
+ "level": 9,
+ "titel": "Kan een expert de markt verslaan?",
+ "badge": "Marktvolger",
+ "badgeIcoon": "🌴",
+ "duur": {
+  "basis": 14,
+  "verdieping": 17
+ },
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🚴",
+   "titel": "Beheerder tegen index",
+   "tekst": "Wie wint de wedstrijd?",
+   "spiegel": true
+  },
+  "coach": [
+   {
+    "id": "l9-start-1",
+    "tekst": "Level 9. Je zag al dat een bankfonds vaak meer kost, omdat een beheerder zelf de aandelen kiest. Vandaag kijken we of dat extra werk zich terugbetaalt."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l9-terug-1",
+  "tekst": "Eerst een paar vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Kiezen of volgen",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🧑‍💼",
+       "titel": "Actief beheerd fonds",
+       "regels": [
+        "een beheerder kiest",
+        "meer werk, meer kosten",
+        "jaarlijks ± 1,5 à 2%"
+       ]
+      },
+      "rechts": {
+       "icoon": "📋",
+       "titel": "Indexfonds of ETF",
+       "regels": [
+        "passief: volgt een index",
+        "niemand kiest, lage kosten",
+        "jaarlijks ± 0,1 à 0,3%"
+       ],
+       "accent": true
+      },
+      "titel": "Actief of passief"
+     },
+     "coach": [
+      {
+       "id": "l9-b1-1",
+       "tekst": "Er zijn twee soorten fondsen. Een fonds is een mandje met aandelen of obligaties van veel bedrijven, dat iemand voor jou beheert. Bij een actief beheerd fonds kiest een beheerder welke aandelen hij koopt en verkoopt. Hij probeert zo meer op te brengen dan de markt. Dat werk kost geld: zulke fondsen zijn meestal duurder."
+      },
+      {
+       "id": "l9-b1-2",
+       "tekst": "Een indexfonds of ETF kiest niet. Hij volgt een index en koopt alle bedrijven die erin staan. Dat heet passief beheren. Omdat niemand moet kiezen en onderzoeken, zijn de kosten laag. Hij probeert de markt niet te verslaan, maar haalt het rendement van de markt, min een kleine kost."
+      },
+      {
+       "id": "l9-b1-3",
+       "tekst": "De vraag is dus: brengt het kiezen genoeg extra op om de hogere kost te betalen?"
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1"
+   ],
+   "extra": []
+  },
+  {
+   "titel": "Wat de cijfers zeggen",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "periodes",
+      "titel": "Hoeveel fondsen versloegen hun index?",
+      "stappen": [
+       {
+        "label": "1 jaar",
+        "wint": 21
+       },
+       {
+        "label": "5 jaar",
+        "wint": 11
+       },
+       {
+        "label": "15 jaar",
+        "wint": 10
+       },
+       {
+        "label": "20 jaar",
+        "wint": 7
+       }
+      ],
+      "voetnoot": "Bron: SPIVA, S&P Dow Jones Indices, Amerikaanse fondsen voor grote bedrijven, tot eind 2025."
+     },
+     "coach": [
+      {
+       "id": "l9-b2-1",
+       "tekst": "Een bureau houdt al meer dan twintig jaar bij hoeveel actieve fondsen hun index verslaan. Dat onderzoek heet SPIVA. Over 15 jaar deed ongeveer 9 op de 10 Amerikaanse aandelenfondsen het minder goed dan hun index. In Europa is het beeld gelijkaardig."
+      },
+      {
+       "id": "l9-b2-2",
+       "tekst": "In één jaar lukt het meer beheerders. Maar hoe langer de periode, hoe minder er overblijven."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "ranglijst",
+      "titel": "Tien beheerders: wie staat bovenaan?",
+      "deelnemers": {
+       "Vos": "🦊",
+       "Uil": "🦉",
+       "Beer": "🐻",
+       "Hert": "🦌",
+       "Kat": "🐱",
+       "Haas": "🐰",
+       "Egel": "🦔",
+       "Pinguïn": "🐧",
+       "Panda": "🐼",
+       "Wolf": "🐺"
+      },
+      "jaren": [
+       [
+        "Vos",
+        "Uil",
+        "Beer",
+        "Hert",
+        "Kat",
+        "Haas",
+        "Egel",
+        "Pinguïn",
+        "Panda",
+        "Wolf"
+       ],
+       [
+        "Panda",
+        "Haas",
+        "Wolf",
+        "Egel",
+        "Hert",
+        "Vos",
+        "Beer",
+        "Kat",
+        "Uil",
+        "Pinguïn"
+       ],
+       [
+        "Kat",
+        "Beer",
+        "Pinguïn",
+        "Vos",
+        "Uil",
+        "Wolf",
+        "Panda",
+        "Hert",
+        "Haas",
+        "Egel"
+       ],
+       [
+        "Hert",
+        "Egel",
+        "Uil",
+        "Haas",
+        "Pinguïn",
+        "Panda",
+        "Kat",
+        "Vos",
+        "Wolf",
+        "Beer"
+       ],
+       [
+        "Egel",
+        "Wolf",
+        "Panda",
+        "Kat",
+        "Vos",
+        "Hert",
+        "Beer",
+        "Uil",
+        "Haas",
+        "Pinguïn"
+       ]
+      ],
+      "markt": [
+       12,
+       -4,
+       18,
+       7,
+       9
+      ]
+     },
+     "coach": [
+      {
+       "id": "l9-b2-3",
+       "tekst": "En wie het een paar jaar goed doet, doet het daarna niet vanzelf weer goed. Kijk naar de ranglijst: de winnaars van dit jaar staan volgend jaar vaak ergens in het midden. Een paar goede jaren kunnen dus ook geluk zijn."
+      },
+      {
+       "id": "l9-b2-4",
+       "tekst": "Waarom lukt het zo weinig beheerders? Eerst het gemiddelde. Alle beleggers samen bezitten de hele markt. Samen halen ze dus precies het rendement van de markt, vóór kosten. Wie een index volgt, haalt ook dat marktrendement. Dan halen de actieve beleggers samen óók het marktrendement: wint de ene meer, dan wint een andere minder. Na hun hogere kosten komen ze samen onder de markt uit. En jaar na jaar boven de markt blijven, is nog moeilijker. Een beheerder moet elk jaar opnieuw meer winnen dan zijn kosten. Bij elke aankoop staat aan de andere kant vaak ook een expert, en nieuws zit snel in de koers. Op korte termijn speelt geluk een grote rol. En een klein aantal bedrijven zorgt voor het grootste deel van de beurswinst: wie die mist, blijft achter. Een index heeft ze altijd.",
+       "verdieping": true
+      },
+      {
+       "id": "l9-b2-5",
+       "tekst": "Let ook op cijfers die beter lijken dan ze zijn. Fondsen die minder goed presteren, worden vaak opgedoekt of samengevoegd. Kijk je alleen naar de fondsen die nog bestaan, dan lijken actieve fondsen beter dan ze waren. Dat heet overlevingsbias. Het SPIVA-onderzoek telt de opgedoekte fondsen wel mee.",
+       "verdieping": true
+      },
+      {
+       "id": "l9-b2-6",
+       "tekst": "Veel beleggers kopen het fonds dat de laatste jaren het best deed. Vaak komt dat geld binnen net na de beste periode. Dat heet achter het rendement aanlopen.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2",
+    "B3"
+   ],
+   "extra": [
+    "V1",
+    "V2",
+    "V3"
+   ]
+  },
+  {
+   "titel": "De hangmatbelegger",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🌍",
+        "titel": "Brede ETF’s"
+       },
+       {
+        "icoon": "📅",
+        "titel": "Regelmatig bijleggen"
+       },
+       {
+        "icoon": "🙉",
+        "titel": "Niet verkopen door nieuws"
+       },
+       {
+        "icoon": "⏳",
+        "titel": "Vele jaren laten groeien"
+       }
+      ],
+      "titel": "🌴 De hangmatbelegger",
+      "kolommen": 2,
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l9-b3-1",
+       "tekst": "Als de meeste experts de markt niet verslaan, wat doe je dan zelf? Veel beleggers kiezen voor de aanpak van de hangmatbelegger."
+      },
+      {
+       "id": "l9-b3-2",
+       "tekst": "Een hangmatbelegger belegt in brede ETF’s die de markt volgen. Hij legt regelmatig geld bij. Hij verkoopt niet omdat er iets in het nieuws komt of omdat de koers beweegt. De markt en de tijd doen het werk."
+      },
+      {
+       "id": "l9-b3-3",
+       "tekst": "Hij mikt niet op beter dan de markt. Hij zorgt ervoor dat hij er niet ver onder eindigt, aan een lage kost. Dat lukt de meeste actieve fondsen niet."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B4",
+    "B5"
+   ],
+   "extra": []
+  }
+ ],
+ "simulatie": {
+  "titel": "Tien beheerders tegen de index",
+  "type": "beheerders",
+  "coach": {
+   "start": {
+    "id": "l9-sim-0",
+    "tekst": "Tien beheerders en de index starten elk met 1.000 euro. Kijk hoe ze het jaar na jaar doen."
+   },
+   "pauze": {
+    "id": "l9-sim-1",
+    "tekst": "Drie jaar zijn voorbij. Aan welke beheerder geef je je geld? Kies er één."
+   },
+   "einde": {
+    "id": "l9-sim-2",
+    "tekst": "Kijk hoeveel beheerders na tien jaar boven de index eindigden. Meestal zijn het er maar een paar, en het zijn vaak niet dezelfde als na drie jaar. Speel het eens een paar keer en kijk hoe vaak jouw keuze bij die paar zat."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l9-einde-1",
+   "tekst": "Level 9 is klaar. De meeste experts verslaan de markt niet over lange tijd, wie wint is op voorhand niet te kiezen, en een hangmatbelegger volgt de markt aan een lage kost. Tijd voor het negende getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l9-kraak-1",
+   "tekst": "Over de helft! Het negende getal is"
+  },
+  "titel": "Negen schijven op een rij!",
+  "naKlik": {
+   "id": "l9-kraak-3",
+   "tekst": "Meer dan de helft van de code is van jou. Nog 7 te gaan."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Wat doet een actief beheerd fonds?",
+   "opties": [
+    "Het volgt automatisch alle bedrijven van een index",
+    "Een beheerder kiest welke aandelen hij koopt en verkoopt",
+    "Het belegt enkel in de bedrijven met de hoogste winst"
+   ],
+   "juist": 1,
+   "uitleg": "Een indexfonds of ETF volgt gewoon de markt. Een actief fonds probeert de markt te verslaan door te kiezen, en rekent daar meestal meer kosten voor aan."
+  },
+  "B2": {
+   "vraag": "Hoeveel Amerikaanse actieve aandelenfondsen deden het over 15 jaar beter dan hun index?",
+   "opties": [
+    "Ongeveer de helft",
+    "Ongeveer 1 op de 10",
+    "Ongeveer 1 op de 3"
+   ],
+   "juist": 1,
+   "uitleg": "Volgens het SPIVA-onderzoek, dat al meer dan twintig jaar fondsen met hun index vergelijkt, deed ongeveer 9 op de 10 het minder goed dan de markt. In Europa is het beeld gelijkaardig."
+  },
+  "B3": {
+   "vraag": "Een fonds verslaat de markt twee jaar na elkaar. Wat zegt dat?",
+   "opties": [
+    "Dat de beheerder bewezen heeft dat hij het kan",
+    "Weinig: het kan geluk zijn, en het herhaalt zich zelden",
+    "Dat het volgend jaar waarschijnlijk opnieuw lukt"
+   ],
+   "juist": 1,
+   "uitleg": "Onderzoek toont dat de winnaars van vandaag zelden de winnaars van morgen zijn."
+  },
+  "B4": {
+   "vraag": "Waarom kiezen veel beleggers dan voor een ETF die de markt volgt?",
+   "opties": [
+    "Omdat een ETF de markt meestal verslaat, dankzij slimme computerprogramma’s",
+    "Omdat een ETF niet kan dalen",
+    "Omdat je dan het marktrendement krijgt, aan lage kosten"
+   ],
+   "juist": 2,
+   "uitleg": "Je mikt niet op beter dan de markt, maar je vermijdt dat je er ver onder eindigt. Dat lukt de meeste actieve beheerders niet."
+  },
+  "B5": {
+   "vraag": "Wat doet een hangmatbelegger?",
+   "opties": [
+    "Hij koopt en verkoopt vaak, telkens als het nieuws verandert",
+    "Hij belegt in brede ETF’s, legt regelmatig bij en laat het staan",
+    "Hij wacht met beleggen tot de beurs eerst een keer daalt"
+   ],
+   "juist": 1,
+   "uitleg": "Een hangmatbelegger probeert de markt niet te verslaan, maar volgt ze met brede ETF’s. Hij legt regelmatig bij en verkoopt niet door nieuws of koersbewegingen. De markt en de tijd doen het werk."
+  },
+  "V1": {
+   "vraag": "Waarom doen de meeste actieve fondsen het minder goed dan de markt?",
+   "opties": [
+    "Samen halen ze vóór kosten het marktrendement, en ze rekenen hogere kosten",
+    "Ze zijn slecht opgeleid en volgen het nieuws niet op de voet",
+    "Ze mogen wettelijk enkel in de grootste bedrijven van één land beleggen"
+   ],
+   "juist": 0,
+   "uitleg": "Alle beleggers samen halen het marktrendement, en wie een index volgt ook. Dan halen de actieve beleggers samen vóór kosten ook het marktrendement. Na hun hogere kosten komen ze samen onder de markt uit."
+  },
+  "V2": {
+   "vraag": "Wat is het risico van één fonds dat de laatste 5 jaar de beste was?",
+   "opties": [
+    "Er is geen risico, want het bewees zich al 5 jaar",
+    "Je koopt vaak op het hoogtepunt, na een lange periode van stijgingen",
+    "Het risico is klein, zolang het fonds groot genoeg is"
+   ],
+   "juist": 1,
+   "uitleg": "Geld stroomt naar de fondsen die het goed deden, vaak net voor het tij keert. Dat heet achter het rendement aanlopen."
+  },
+  "V3": {
+   "vraag": "Een belegger verslaat de markt soms. Wat is het grootste probleem?",
+   "opties": [
+    "Dat zijn winst zwaar belast wordt",
+    "Dat hij dat enkel kan met veel geld",
+    "Dat je op voorhand niet weet wie het zal doen"
+   ],
+   "juist": 2,
+   "uitleg": "Achteraf zijn er altijd winnaars. De vraag is of je ze op voorhand kan aanwijzen, en dat lukt bijna niemand."
+  }
+ },
+ "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
+  "extraIntro": {
+   "id": "alg-extra-1",
+   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
+  },
+  "extraLaag": {
+   "id": "alg-extra-2",
+   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}
