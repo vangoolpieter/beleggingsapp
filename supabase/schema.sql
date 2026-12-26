@@ -57,13 +57,32 @@ create table if not exists public.code (
 -- ---------------------------------------------------------------------------
 -- Automatisch: profiel en code bij een nieuw account
 -- ---------------------------------------------------------------------------
+-- Een nieuwe code: 16 getallen van 10 tot 99, elk minstens 25 stappen op het wiel (rond, 0 tot 99)
+-- van het vorige getal (level 1: van 0), en geen getal twee keer.
+create or replace function public.maak_code(p_speler uuid)
+returns void language plpgsql security definer set search_path = public as $$
+declare
+  vorige int := 0; g int; d int; n int;
+begin
+  for n in 1..16 loop
+    loop
+      g := floor(random() * 90 + 10)::int;
+      d := abs(g - vorige) % 100;
+      exit when least(d, 100 - d) >= 25
+        and not exists (select 1 from public.code where speler = p_speler and getal = g);
+    end loop;
+    insert into public.code (speler, level, getal) values (p_speler, n, g) on conflict do nothing;
+    vorige := g;
+  end loop;
+end $$;
+
 create or replace function public.nieuw_account()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   insert into public.profielen (id) values (new.id) on conflict do nothing;
-  insert into public.code (speler, level, getal)
-    select new.id, n, floor(random() * 90 + 10)::int from generate_series(1, 16) as n
-    on conflict do nothing;
+  if not exists (select 1 from public.code where speler = new.id) then
+    perform public.maak_code(new.id);
+  end if;
   return new;
 end $$;
 
@@ -73,10 +92,8 @@ create trigger bij_nieuw_account after insert on auth.users
 
 -- Accounts die al bestonden voor dit script, krijgen ook een profiel en een code
 insert into public.profielen (id) select id from auth.users on conflict do nothing;
-insert into public.code (speler, level, getal)
-  select u.id, n, floor(random() * 90 + 10)::int
-  from auth.users u cross join generate_series(1, 16) as n
-  on conflict do nothing;
+select public.maak_code(u.id) from auth.users u
+  where not exists (select 1 from public.code c where c.speler = u.id);
 
 -- ---------------------------------------------------------------------------
 -- Rechten
