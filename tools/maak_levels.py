@@ -257,8 +257,8 @@ C[12] = dict(
 C[13] = dict(
     start=emoji('📱', '€ 300 wordt € 5.000!', 'Te mooi om waar te zijn?'), badge='🕵️',
     beelden={1: {0: kaarten([('🚨', 'Veel winst, geen risico'), ('⏰', 'Haast: beslis vandaag nog')], 'Twee alarmsignalen', kolommen=2, opeenvolgend=True)},
-             2: {0: vergelijk(('🚗', 'Wat je ziet', ['een dure auto', '‘dit aandeel gaat zeker verdubbelen’']), ('🙈', 'Wat je niet ziet', ['de verliezen die hij niet postte', 'een betaling van een bedrijf', 'duizend volgers die tegelijk kopen'], True),
-                              'Een finfluencer'),
+             2: {0: vergelijk(('✅', 'Goed teken', ['legt uit hoe iets werkt', 'vertelt ook over risico’s en kosten', 'toont ook verliezen', 'zegt wanneer hij betaald wordt']), ('🚩', 'Alarmsignaal', ['‘dit aandeel gaat zeker verdubbelen’', 'alleen winst en luxe', 'verzwijgt betalingen', '‘koop nu, samen met mij’']),
+                              'Finfluencers: waar let je op?'),
                  2: kaarten([('🗨️', '‘Ik won 40% met dat aandeel’'), ('🗨️', '‘Mijn crypto verdubbelde’'), ('🗨️', '‘Ik zat er net op tijd in’'),
                              {'icoon': '💭', 'titel': '‘Dat andere aandeel halveerde’', 'tekst': 'zegt niemand'}, {'icoon': '💭', 'titel': '‘Ik verkocht te laat’', 'tekst': 'zegt niemand'}],
                             'Op een feest', opeenvolgend=True) | {'rijen': True}}},

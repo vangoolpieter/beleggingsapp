@@ -72,33 +72,35 @@
      "visual": {
       "type": "vergelijk",
       "links": {
-       "icoon": "🚗",
-       "titel": "Wat je ziet",
+       "icoon": "✅",
+       "titel": "Goed teken",
        "regels": [
-        "een dure auto",
-        "‘dit aandeel gaat zeker verdubbelen’"
+        "legt uit hoe iets werkt",
+        "vertelt ook over risico’s en kosten",
+        "toont ook verliezen",
+        "zegt wanneer hij betaald wordt"
        ]
       },
       "rechts": {
-       "icoon": "🙈",
-       "titel": "Wat je niet ziet",
+       "icoon": "🚩",
+       "titel": "Alarmsignaal",
        "regels": [
-        "de verliezen die hij niet postte",
-        "een betaling van een bedrijf",
-        "duizend volgers die tegelijk kopen"
-       ],
-       "accent": true
+        "‘dit aandeel gaat zeker verdubbelen’",
+        "alleen winst en luxe",
+        "verzwijgt betalingen",
+        "‘koop nu, samen met mij’"
+       ]
       },
-      "titel": "Een finfluencer"
+      "titel": "Finfluencers: waar let je op?"
      },
      "coach": [
       {
        "id": "l13-b2-1",
-       "tekst": "Op sociale media zie je mensen die vertellen hoe zij rijk werden met beleggen. Sommigen noemen ze finfluencers. Wat ze zeggen, is geen advies."
+       "tekst": "Op sociale media vertellen veel mensen over beleggen. Sommigen noemen ze finfluencers, een samentrekking van financieel en influencer. Er zijn er die goed uitleggen, eerlijk zijn over risico’s en ook hun verliezen tonen. Maar wat ze zeggen, blijft algemene informatie en geen advies voor jouw situatie."
       },
       {
        "id": "l13-b2-2",
-       "tekst": "Waarom niet? Je ziet vaak alleen hun winsten, niet hun verliezen. Soms worden ze betaald om iets aan te prijzen. En soms kopen ze eerst zelf, laten hun volgers de prijs omhoog duwen en verkopen dan. Wie het laatst koopt, betaalt de prijs."
+       "tekst": "Let wel op. Bij sommigen zie je alleen de winsten, niet de verliezen. Soms worden ze betaald om iets aan te prijzen. En soms kopen ze eerst zelf, laten hun volgers de prijs omhoog duwen en verkopen dan. Wie het laatst koopt, betaalt de prijs. Een goede finfluencer zegt wanneer hij betaald wordt en belooft niets."
       }
      ]
     },
