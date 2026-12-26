@@ -159,17 +159,17 @@ C[7] = dict(
     beelden={1: {0: {'type': 'wereld', 'titel': 'Twee keer ‘wereld’', 'groepen': [
                          {'naam': '23 ontwikkelde landen: in IWDA én IMIE', 'kleur': 'accent', 'landen': ONTWIKKELD},
                          {'naam': '24 groeilanden: enkel in IMIE', 'kleur': 'navy', 'landen': GROEILANDEN}],
-                     'feiten': [{'titel': 'MSCI World (IWDA)', 'tekst': '23 landen · ± 1.300 bedrijven'},
+                     'feiten': [{'titel': 'MSCI World (IWDA)', 'tekst': '23 landen · ruim 1.200 bedrijven'},
                                 {'titel': 'MSCI ACWI IMI (IMIE)', 'tekst': '47 landen · ± 8.000 bedrijven, ook kleinere'}]}},
-             2: {0: staven('Waar gaat € 100 in de wereldaandelen-ETF naartoe?', [{'label': 'VS', 'waarde': 63, 'accent': True}, {'label': 'Europa', 'waarde': 15},
-                                                                                {'label': 'Japan', 'waarde': 6}, {'label': 'Canada', 'waarde': 3}, {'label': 'Taiwan', 'waarde': 3}, {'label': 'rest', 'waarde': 10}],
+             2: {0: staven('Waar gaat € 100 in de wereldaandelen-ETF naartoe?', [{'label': 'VS', 'waarde': 63, 'accent': True}, {'label': 'Europa', 'waarde': 14},
+                                                                                {'label': 'Japan', 'waarde': 6}, {'label': 'Canada', 'waarde': 3}, {'label': 'Taiwan', 'waarde': 3}, {'label': 'rest', 'waarde': 11}],
                            eenheid='€', voetnoot='Afgerond. Europa: de landen van de Europese Unie, samen met het Verenigd Koninkrijk, Zwitserland en Noorwegen.'),
                  3: {'type': 'lijnen', 'titel': 'De Japanse beurs, 1989–2024', 'duur': 3500, 'vanNul': True, 'series': [
                          {'naam': 'Japanse beurs', 'punten': NIKKEI},
                          {'naam': 'de top van 1989', 'punten': [NIKKEI[0]] * len(NIKKEI), 'kleur': 'grijs', 'stippel': True, 'dik': 1.4}],
                      'xLabels': ['1989', '2024'], 'markers': [
                          {'positie': 0, 'label': 'top 1989', 'tekst': 'Eind 1989 was Japan de grootste beurs ter wereld.'},
-                         {'positie': 13 / 35, 'label': '−78%', 'tekst': 'Eind 2002 stond de Japanse beurs bijna 80% lager dan op de top van 1989.'},
+                         {'positie': 13 / 35, 'label': '−78%', 'tekst': 'Eind 2002 stond de Japanse beurs 78% lager dan op de top van 1989.'},
                          {'positie': 1, 'label': '2024', 'tekst': 'Pas in 2024, 34 jaar later, stond ze weer even hoog als in 1989.'}],
                      'voetnoot': 'Nikkei 225 in yen, stand op het einde van elk jaar, zonder dividenden. Afgerond.'},
                  5: kaarten([('🇧🇪', 'België', 'zit erin, met een klein stukje'), ('🇪🇺', 'Een Europa-ETF erbij?', 'extra gewicht op Europa, geen extra spreiding')], 'Spreiden gaat over wat erin zit')},

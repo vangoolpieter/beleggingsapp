@@ -322,8 +322,8 @@ const GROEILANDEN = ['Brazil', 'Chile', 'China', 'Colombia', 'Czechia', 'Egypt',
 const KAARTNAAM = { VS: 'United States of America', VK: 'United Kingdom', Frankrijk: 'France', Duitsland: 'Germany', Zwitserland: 'Switzerland', Australië: 'Australia',
   België: 'Belgium', Italië: 'Italy', Spanje: 'Spain', Nederland: 'Netherlands' };
 const GEWICHTEN = {
-  'Wereldaandelen': { landen: [['VS', 63], ['Japan', 6], ['VK', 3], ['Canada', 3], ['Taiwan', 3], ['China', 3], ['Frankrijk', 2], ['India', 2], ['Duitsland', 2], ['Zwitserland', 2], ['Australië', 2], ['België', 0.2]],
-    rest: [...ONTWIKKELD, ...GROEILANDEN], restTekst: 'en 35 andere landen samen ± 9%' },
+  'Wereldaandelen': { landen: [['VS', 63], ['Japan', 6], ['VK', 3], ['Canada', 3], ['Taiwan', 3], ['China', 2], ['Frankrijk', 2], ['India', 2], ['Duitsland', 2], ['Zwitserland', 2], ['Australië', 2], ['België', 0.3]],
+    rest: [...ONTWIKKELD, ...GROEILANDEN], restTekst: 'en 35 andere landen samen ± 11%' },
   'Wereldobligaties': { landen: [['VS', 40], ['Japan', 10], ['China', 9], ['Frankrijk', 6], ['Duitsland', 5], ['VK', 4], ['Italië', 4], ['Canada', 3], ['Spanje', 2], ['België', 1]],
     rest: [...ONTWIKKELD, ...GROEILANDEN], restTekst: 'en veel andere landen samen ± 16%' },
   'Nasdaq-100': { landen: [['VS', 97], ['Nederland', 1.5], ['VK', 1.5]] },

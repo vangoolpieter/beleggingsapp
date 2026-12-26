@@ -97,7 +97,7 @@
       "feiten": [
        {
         "titel": "MSCI World (IWDA)",
-        "tekst": "23 landen · ± 1.300 bedrijven"
+        "tekst": "23 landen · ruim 1.200 bedrijven"
        },
        {
         "titel": "MSCI ACWI IMI (IMIE)",
@@ -149,7 +149,7 @@
        },
        {
         "label": "Europa",
-        "waarde": 15
+        "waarde": 14
        },
        {
         "label": "Japan",
@@ -165,7 +165,7 @@
        },
        {
         "label": "rest",
-        "waarde": 10
+        "waarde": 11
        }
       ],
       "eenheid": "€",
@@ -174,7 +174,7 @@
      "coach": [
       {
        "id": "l7-b2-1",
-       "tekst": "Stel dat je 100 euro in deze wereldaandelen-ETF steekt. Waar gaat dat geld naartoe? Ongeveer 63 euro gaat naar Amerikaanse bedrijven. Europa krijgt samen ongeveer 15 euro: de landen van de Europese Unie hangen economisch sterk samen, en ook het Verenigd Koninkrijk en Zwitserland horen erbij. Japan krijgt ongeveer 6 euro. Alle andere landen delen de rest."
+       "tekst": "Stel dat je 100 euro in deze wereldaandelen-ETF steekt. Waar gaat dat geld naartoe? Ongeveer 63 euro gaat naar Amerikaanse bedrijven. Europa krijgt samen ongeveer 14 euro: de landen van de Europese Unie hangen economisch sterk samen, en ook het Verenigd Koninkrijk en Zwitserland horen erbij. Japan krijgt ongeveer 6 euro. Alle andere landen delen de rest."
       },
       {
        "id": "l7-b2-2",
@@ -292,7 +292,7 @@
        {
         "positie": 0.37142857142857144,
         "label": "−78%",
-        "tekst": "Eind 2002 stond de Japanse beurs bijna 80% lager dan op de top van 1989."
+        "tekst": "Eind 2002 stond de Japanse beurs 78% lager dan op de top van 1989."
        },
        {
         "positie": 1,
@@ -310,7 +310,7 @@
       },
       {
        "id": "l7-b2-5",
-       "tekst": "Daarom verschilt het gewicht van de VS ook tussen ETF’s. In IWDA, met enkel ontwikkelde landen, is het ongeveer 70 procent. In IMIE is het iets minder, ongeveer 63 procent, omdat er ook groeilanden en kleinere bedrijven in zitten.",
+       "tekst": "Daarom verschilt het gewicht van de VS ook tussen ETF’s. In IWDA, met enkel ontwikkelde landen, is het ongeveer 72 procent. In IMIE is het iets minder, ongeveer 63 procent, omdat er ook groeilanden en kleinere bedrijven in zitten.",
        "verdieping": true
       }
      ]
@@ -496,7 +496,7 @@
     "Japan"
    ],
    "juist": 0,
-   "uitleg": "Eind 2025 was ongeveer 70% van de wereldaandelen-ETF IWDA Amerikaans. In IMIE, de bredere wereldaandelen-ETF, is dat iets minder, ongeveer 63%, omdat er ook groeilanden en kleinere bedrijven in zitten. Daar zitten de grootste bedrijven ter wereld. Historisch haalde de Amerikaanse beurs ook de beste rendementen, maar dat is geen garantie, en dat percentage verandert mee met de markt."
+   "uitleg": "Eind 2025 was ongeveer 72% van de wereldaandelen-ETF IWDA Amerikaans. In IMIE, de bredere wereldaandelen-ETF, is dat iets minder, ongeveer 63%, omdat er ook groeilanden en kleinere bedrijven in zitten. Daar zitten de grootste bedrijven ter wereld. Historisch haalde de Amerikaanse beurs ook de beste rendementen, maar dat is geen garantie, en dat percentage verandert mee met de markt."
   },
   "B3": {
    "vraag": "Lisa heeft een wereldaandelen-ETF en een Europa-ETF. Ze denkt dat ze daardoor extra gespreid is. Klopt dat?",
