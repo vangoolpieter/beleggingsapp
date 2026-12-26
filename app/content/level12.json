@@ -107,19 +107,19 @@
       "duur": 6000,
       "markers": [
        {
-        "positie": 0.3,
-        "label": "2018",
-        "tekst": "2018: meer dan 80% lager dan de top van eind 2017."
+        "positie": 0.2,
+        "label": "2017",
+        "tekst": "Begin 2015 tot eind 2017: ruim 60 keer hoger, in dollar. Een jaar later stond de prijs meer dan 80% lager dan die top."
        },
        {
-        "positie": 0.633,
-        "label": "2022",
-        "tekst": "2022: ongeveer driekwart lager dan de top van 2021."
+        "positie": 0.533,
+        "label": "2021",
+        "tekst": "Eind 2018 tot eind 2021: ruim 20 keer hoger, in dollar. Een jaar later stond de prijs ongeveer driekwart lager dan die top."
        },
        {
-        "positie": 1,
-        "label": "2026",
-        "tekst": "December 2026: meer dan 60% lager dan het record van oktober 2025."
+        "positie": 0.9,
+        "label": "2025",
+        "tekst": "Eind 2022 tot oktober 2025: ongeveer 8 keer hoger, tot een record rond 126.000 dollar. In december 2026 stond de prijs meer dan 60% lager dan dat record."
        }
       ],
       "voetnoot": "In euro, benadering per kwartaal. Kijk naar de bedragen links: die schuiven mee omhoog naarmate de prijs stijgt."
@@ -139,7 +139,7 @@
       },
       {
        "id": "l12-b2-4",
-       "tekst": "Iets kopen vooral omdat je hoopt dat de prijs stijgt, zonder winst van een bedrijf of rente erachter, noemen we speculeren. Dat is niet verboden, maar het vraagt dat je een groot verlies kan dragen. Daarom steek je er best maar een klein deel van je geld in, een deel dat je kan missen. Zo kan één sterke daling niet je hele bedrag wegvegen."
+       "tekst": "Iets kopen vooral omdat je hoopt dat de prijs stijgt, zonder winst van een bedrijf of rente erachter, noemen we speculeren. Dat kan veel opbrengen, maar je moet ook een groot verlies kunnen dragen. Daarom houden veel beleggers het bij een klein deel van hun geld, een deel dat ze kunnen missen. Zo blijft het effect van één sterke daling op het geheel beperkt."
       }
      ]
     }
@@ -206,7 +206,7 @@
  "afsluiting": {
   "coach": {
    "id": "l12-einde-1",
-   "tekst": "Level 12 is klaar. Bitcoin maakt geen winst, de prijs kan sterk stijgen en dalen, en wie speculeert, doet dat enkel met geld dat hij kan missen. Tijd voor het twaalfde getal."
+   "tekst": "Level 12 is klaar. Bitcoin maakt zelf geen winst en betaalt geen rente, de prijs kan sterk stijgen en sterk dalen, en wie speculeert, doet dat best met geld dat hij kan missen. Tijd voor het twaalfde getal."
   }
  },
  "kraken": {
@@ -235,11 +235,11 @@
    "vraag": "Waarom kopen mensen bitcoin?",
    "opties": [
     "Omdat bitcoin elk jaar rente uitbetaalt aan de eigenaars",
-    "Omdat er maximaal 21 miljoen kunnen bestaan en ze verwachten dat de vraag stijgt",
+    "Omdat er maximaal 21 miljoen kunnen bestaan en ze hopen dat de prijs stijgt als meer mensen het willen",
     "Omdat een overheid de waarde van bitcoin garandeert, net zoals bij spaargeld op de bank"
    ],
    "juist": 1,
-   "uitleg": "Kopers zien de vaste hoeveelheid als iets wat het schaars maakt, net als bij goud. Of de vraag blijft stijgen, weet niemand."
+   "uitleg": "Kopers zien de vaste hoeveelheid als iets wat bitcoin schaars maakt, net als goud. Willen meer mensen een vaste hoeveelheid hebben, dan stijgt de prijs. Of dat gebeurt, weet niemand."
   },
   "B3": {
    "vraag": "Wat hebben goud en bitcoin gemeen?",
@@ -279,7 +279,7 @@
     "Weinig, want wat zo sterk stijgt, blijft meestal nog een hele tijd verder stijgen"
    ],
    "juist": 1,
-   "uitleg": "Na sterke stijgingen kwamen bij bitcoin vaak diepe dalingen. Beleg er enkel een bedrag in dat je kan missen."
+   "uitleg": "Na sterke stijgingen kwamen bij bitcoin vaak diepe dalingen, en na dalingen ook weer sterke stijgingen. Eén goed jaar zegt dus weinig over het volgende."
   },
   "V3": {
    "vraag": "Wat is speculeren?",

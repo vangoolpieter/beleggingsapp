@@ -247,9 +247,9 @@ C[12] = dict(
     beelden={1: {0: kaarten([('🖥️', 'Duizenden computers', 'houden samen bij wie wat heeft'), ('🔢', 'Maximaal 21 miljoen', 'er kunnen er nooit meer bestaan'), ('🪙', 'Zoals goud', 'geen winst, geen rente')],
                             'Wat is bitcoin?', opeenvolgend=True)},
              2: {0: {'type': 'lijnen', 'titel': 'De bitcoinprijs sinds 2015', 'meeschalen': True, 'yAs': '€', 'yBreed': 52, 'series': [{'bron': 'bitcoin'}], 'xLabels': [{'tekst': '2015', 'positie': 0}, {'tekst': '2020', 'positie': 11 / 30}, {'tekst': '2026', 'positie': 1}], 'duur': 6000, 'markers': [
-                     {'positie': pos(9, 31), 'label': '2018', 'tekst': '2018: meer dan 80% lager dan de top van eind 2017.'},
-                     {'positie': pos(19, 31), 'label': '2022', 'tekst': '2022: ongeveer driekwart lager dan de top van 2021.'},
-                     {'positie': 1, 'label': '2026', 'tekst': 'December 2026: meer dan 60% lager dan het record van oktober 2025.'}],
+                     {'positie': pos(6, 31), 'label': '2017', 'tekst': 'Begin 2015 tot eind 2017: ruim 60 keer hoger, in dollar. Een jaar later stond de prijs meer dan 80% lager dan die top.'},
+                     {'positie': pos(16, 31), 'label': '2021', 'tekst': 'Eind 2018 tot eind 2021: ruim 20 keer hoger, in dollar. Een jaar later stond de prijs ongeveer driekwart lager dan die top.'},
+                     {'positie': pos(27, 31), 'label': '2025', 'tekst': 'Eind 2022 tot oktober 2025: ongeveer 8 keer hoger, tot een record rond 126.000 dollar. In december 2026 stond de prijs meer dan 60% lager dan dat record.'}],
                      'voetnoot': 'In euro, benadering per kwartaal. Kijk naar de bedragen links: die schuiven mee omhoog naarmate de prijs stijgt.'}},
              3: {0: kaarten([('₿', 'Bitcoin-ETP', 'volgt de bitcoinprijs · kleine jaarlijkse kost · risicoscore meestal 6 op 7')], 'Bitcoin via de beurs', kolommen=1)}},
     sim=dict(type='instap', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
