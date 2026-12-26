@@ -324,9 +324,9 @@ const KAARTNAAM = { VS: 'United States of America', VK: 'United Kingdom', Frankr
 const GEWICHTEN = {
   'Wereldaandelen': { landen: [['VS', 63], ['Japan', 6], ['VK', 3], ['Canada', 3], ['Taiwan', 3], ['China', 2], ['Frankrijk', 2], ['India', 2], ['Duitsland', 2], ['Zwitserland', 2], ['Australië', 2], ['België', 0.3]],
     rest: [...ONTWIKKELD, ...GROEILANDEN], restTekst: 'en 35 andere landen samen ± 11%' },
-  'Wereldobligaties': { landen: [['VS', 40], ['Japan', 10], ['China', 9], ['Frankrijk', 6], ['Duitsland', 5], ['VK', 4], ['Italië', 4], ['Canada', 3], ['Spanje', 2], ['België', 1]],
-    rest: [...ONTWIKKELD, ...GROEILANDEN], restTekst: 'en veel andere landen samen ± 16%' },
-  'Nasdaq-100': { landen: [['VS', 97], ['Nederland', 1.5], ['VK', 1.5]] },
+  'Wereldobligaties': { landen: [['VS', 41], ['China', 11], ['Japan', 8], ['Frankrijk', 5], ['Duitsland', 5], ['VK', 5], ['Canada', 4], ['Italië', 3]],
+    rest: [...ONTWIKKELD, ...GROEILANDEN], restTekst: 'en veel andere landen samen ± 19%' },
+  'Nasdaq-100': { landen: [['VS', 98], ['Canada', 0.9], ['Nederland', 0.7], ['VK', 0.6], ['China', 0.3]] },
   'Goud': { landen: [] }, 'Bitcoin': { landen: [] },
 };
 const OPDRACHTEN = [

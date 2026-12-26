@@ -41,8 +41,8 @@ def afr1(x):
 BENADERING = 'In euro, benadering op basis van jaarcijfers. Het verleden is geen belofte voor de toekomst.'
 
 # Reeksen die in de beelden nodig zijn
-WJ = {2015: 10.4, 2016: 10.7, 2017: 7.5, 2018: -4.1, 2019: 30.0, 2020: 6.3, 2021: 31.1, 2022: -12.8, 2023: 19.6, 2024: 26.6, 2025: 6.8}
-OJ = {2015: 1.0, 2016: 3.5, 2017: 1.5, 2018: -0.6, 2019: 5.6, 2020: 4.0, 2021: -1.4, 2022: -14.3, 2023: 5.9, 2024: 1.6, 2025: 2.5}
+WJ = {2016: 10.73, 2017: 7.51, 2018: -4.11, 2019: 30.02, 2020: 6.33, 2021: 31.07, 2022: -12.78, 2023: 19.60, 2024: 26.60, 2025: 6.77}  # MSCI World in euro, netto (factsheets MSCI)
+OJ = {2016: 2.45, 2017: 1.16, 2018: -1.14, 2019: 5.47, 2020: 4.92, 2021: -2.61, 2022: -14.95, 2023: 4.76, 2024: 0.92, 2025: 3.04}  # Bloomberg Global Aggregate Float Adjusted and Scaled, in euro afgedekt (factsheet Vanguard Global Bond Index Fund)
 def cum(jaar):
     v, out = 100, [100]
     for j in range(2016, 2026): v *= 1 + jaar[j] / 100; out.append(round(v, 1))
@@ -134,7 +134,7 @@ C[5] = dict(
                           icoon='📉', waarde='€ 1.000 → € 800', tekst='Wat doe je?')},
              2: {0: {'type': 'lijnen', 'titel': 'Twintig jaar wereldaandelen (start € 1.000)', 'yAs': '€', 'eindWaarde': True, 'series': [{'bron': 'wereldMaand', 'van': [2006, 1], 'tot': [2025, 12], 'start': 1000}],
                      'xLabels': ['2006', '2015', '2025'], 'duur': 3000, 'markers': [
-                         {'positie': pos(37, n240), 'label': '2008', 'tekst': '2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in juni 2007 tot februari 2009: ongeveer de helft lager. Pas in maart 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau.'},
+                         {'positie': pos(37, n240), 'label': '2008', 'tekst': '2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in 2007 tot begin 2009: ongeveer de helft lager. Pas rond 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau.'},
                          {'positie': pos(170, n240), 'label': '2020', 'tekst': '2020, corona: winkels en fabrieken gingen dicht en niemand wist hoe lang het zou duren. In een paar weken ongeveer een derde lager. Binnen het jaar was het oude niveau terug.'},
                          {'positie': pos(200, n240), 'label': '2022', 'tekst': '2022, inflatie: de prijzen stegen snel, onder meer door dure energie, en daarom ging de rente snel omhoog. Over het hele jaar ongeveer 13% lager. Halfweg 2023, anderhalf jaar na de top van eind 2021, stond de koers terug op het oude niveau.'}], 'voetnoot': BENADERING},
                  3: {'type': 'bereik', 'titel': 'Slechtste en beste rendement per jaar, naargelang je belegd bleef', 'eenheid': '%', 'items': [
@@ -142,7 +142,7 @@ C[5] = dict(
                      'voetnoot': 'S&P 500 met dividenden, in dollar, 1950–2021. Bron: J.P. Morgan Asset Management, Guide to the Markets. Het verleden is geen garantie.'},
                  5: vergelijk(('🐂', 'Stierenmarkt', ['minstens 20% boven het dieptepunt', 'de stier stoot zijn hoorns omhoog'], True), ('🐻', 'Berenmarkt', ['minstens 20% onder de top', 'de beer slaat zijn klauwen omlaag']), 'Een weetje')},
              3: {0: staven('Hoeveel schommelt het meestal per jaar?', [{'label': 'spaargeld', 'waarde': 0.5, 'tekst': '± 0%'}, {'label': 'obligaties', 'waarde': 5, 'tekst': '± 5%'},
-                                                                        {'label': 'aandelen', 'waarde': 15, 'tekst': '± 15%'}, {'label': 'bitcoin', 'waarde': 60, 'tekst': '± 60%', 'accent': True}],
+                                                                        {'label': 'aandelen', 'waarde': 13, 'tekst': '± 13%'}, {'label': 'bitcoin', 'waarde': 57, 'tekst': '± 57%', 'accent': True}],
                          voetnoot='Afgeronde voorbeelden van de normale schommeling per jaar.'),
                  1: emoji('💰', 'Geld dat je lang kan missen', 'Alleen dat geld beleg je.')}},
     sim=dict(type='blijven', start='Nu speel je twintig jaar af als een film. Je start met 1.000 euro. Bij elke grote daling pauzeert de film en kies jij: blijven of verkopen.',
@@ -299,13 +299,13 @@ C[16] = dict(
                      'voetnoot': 'Bron: het essentiële-informatiedocument (EID) van elke belegging.'}},
              2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (voorbeeld, 10 jaar)', 'kolommen': ['', 'Score', 'Per jaar', 'Schom\u00admeling', 'Slecht\u00adste jaar'],
                      'rijen': [[a, b, c.replace(' ', '\u00a0'), d.replace(' ', '\u00a0'), e.replace(' ', '\u00a0')] for a, b, c, d, e in [
-                         ['Spaar\u00adrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 1%', '± 5%', '−14%'], ['Aandelen', '4/7', '± 11%', '± 13%', '−13%'],
-                         ['Goud', '4/7', '± 14%', '± 15%', '−1%'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28%'], ['Bitcoin', '6/7', '± 69%', '± 60%', '−72%']]],
+                         ['Spaar\u00adrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 0%', '± 5%', '−15%'], ['Aandelen', '4/7', '± 11%', '± 13%', '−13%'],
+                         ['Goud', '4/7', '± 14%', '± 15%', '−1%'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28%'], ['Bitcoin', '6/7', '± 69%', '± 57%', '−72%']]],
                      'voetnoot': 'Voorbeeldcijfers in euro over 2016–2025. Het verleden is geen belofte voor de toekomst.'},
                  1: {'type': 'puntenwolk', 'titel': 'Meer schommeling, meer rendement', 'xLabel': 'schommeling', 'yLabel': 'rendement per jaar', 'xMax': 20, 'yMax': 20, 'punten': [
-                     {'icoon': '🏦', 'label': 'sparen', 'x': 0, 'y': 1, 'dx': 2, 'dy': -16}, {'icoon': '📄', 'label': 'obligaties', 'x': 5, 'y': 1}, {'icoon': '🌍', 'label': 'aandelen', 'x': 13, 'y': 11, 'dx': 14, 'dy': 10},
+                     {'icoon': '🏦', 'label': 'sparen', 'x': 0, 'y': 1, 'dx': 2, 'dy': -16}, {'icoon': '📄', 'label': 'obligaties', 'x': 5, 'y': 0}, {'icoon': '🌍', 'label': 'aandelen', 'x': 13, 'y': 11, 'dx': 14, 'dy': 10},
                      {'icoon': '🪙', 'label': 'goud', 'x': 15, 'y': 14, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 18, 'y': 19}],
-                     'buiten': {'icoon': '₿', 'tekst': 'bitcoin: ± 60% schommeling, ± 69% per jaar, ver buiten de grafiek'},
+                     'buiten': {'icoon': '₿', 'tekst': 'bitcoin: ± 57% schommeling, ± 69% per jaar, ver buiten de grafiek'},
                      'voetnoot': 'Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen belofte voor de toekomst.'}},
              3: {0: 'watPast'}},
     sim=None, fixes=[])

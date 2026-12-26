@@ -103,7 +103,7 @@
        {
         "positie": 0.155,
         "label": "2008",
-        "tekst": "2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in juni 2007 tot februari 2009: ongeveer de helft lager. Pas in maart 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau."
+        "tekst": "2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in 2007 tot begin 2009: ongeveer de helft lager. Pas rond 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau."
        },
        {
         "positie": 0.711,
@@ -237,13 +237,13 @@
        },
        {
         "label": "aandelen",
-        "waarde": 15,
-        "tekst": "± 15%"
+        "waarde": 13,
+        "tekst": "± 13%"
        },
        {
         "label": "bitcoin",
-        "waarde": 60,
-        "tekst": "± 60%",
+        "waarde": 57,
+        "tekst": "± 57%",
         "accent": true
        }
       ],
