@@ -28,7 +28,8 @@ TEKSTEN = {
     'geslaagdNa': 'van de 20 juist. De sleutel past. Tijd om de kluis te openen.',
     'nietVoor': 'Je had er',
     'nietNa': 'van de 20 juist, en je hebt er 16 nodig. Hieronder zie je wat er misliep, met de uitleg. Herhaal gerust een level en probeer daarna opnieuw.',
-    'kluisOpen': 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend met je kennis. Wat erin zit, en hoe je het verdeelt, zie je binnenkort.',
+    'sleutel': 'Je hebt de sleutel verdiend. Sleep hem van het boek naar het sleutelgat.',
+    'kluisOpen': 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend met je kennis. Wat je met dit bedrag kan doen, bekijk je binnenkort.',
 }
 
 def maak(md):

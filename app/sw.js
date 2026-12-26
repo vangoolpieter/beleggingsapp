@@ -28,6 +28,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return; // Supabase en lettertypes: gewoon het netwerk
+  if (url.pathname.endsWith('.mp4')) return; // video's: de browser vraagt ze in stukjes op (nodig om te spoelen, zeker op iPhone)
   // Eerst het netwerk voor de app zelf (zo komt een nieuwe versie meteen binnen), anders de bewaarde kopie.
   const isAudio = url.pathname.includes('/audio/');
   // Altijd bij de server navragen of het bestand veranderde (GitHub laat browsers anders 10 minuten een oude kopie gebruiken).

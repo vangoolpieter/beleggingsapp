@@ -6,6 +6,7 @@ import { h, toon, begeleiderBlok, stemKnop, svg, schud, toast } from './ui.js';
 import { speler, getalId, geluid } from './audio.js';
 import { pasIn } from './level.js';
 import * as data from './data.js';
+import { KLUIS_BEDRAG } from './config.js';
 
 export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naarLevel }) {
   const E = await fetch('content/eindtest.json').then((r) => r.json());
@@ -167,15 +168,76 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     P.blok.zeg(zin);
   }
 
+  // De kluis openen: de speler sleept de sleutel van het boek naar het sleutelgat. De video volgt de vinger
+  // (de video is zo gemaakt dat elk beeldje apart op te zoeken is). Loslaten te vroeg: de sleutel gaat terug.
+  // Bij het sleutelgat speelt de video verder, de kluis gaat open en het bedrag verschijnt.
   function kluisOpen() {
     const P = pagina({ stemming: 'blij' });
-    const schijf = h('div', { class: 'kluis-open' }, h('img', { src: 'img/kluis-open.webp', alt: 'De kluis gaat open' }));
-    P.zetSlot(h('h1', { class: 'feest', style: { textAlign: 'center' } }, 'De kluis is open!'), schijf);
-    geluid.vast();
-    if (navigator.vibrate) try { navigator.vibrate([40, 60, 160]); } catch { /* niet overal */ }
-    setTimeout(() => sprankelOver(schijf), 250);
-    P.zetKnoppen(knop('Naar het leerpad', naarHuis));
-    P.blok.zeg(T.kluisOpen);
+    const T0 = 0.5, T1 = 2.9;                    // sleutel bij het boek → sleutel in het slot (seconden)
+    const VAN = { x: 0.153, y: 0.458 }, NAAR = { x: 0.444, y: 0.452 }; // plaats in het beeld (0 tot 1)
+    const video = h('video', { src: 'img/kluis-open.mp4', poster: 'img/kluis-start.jpg', muted: true, playsinline: true, preload: 'auto', 'aria-hidden': 'true' });
+    video.muted = true;
+    const hint = h('i', { class: 'kluis-hint', 'aria-hidden': 'true' });
+    hint.style.left = `${VAN.x * 100}%`; hint.style.top = `${VAN.y * 100}%`;
+    const bedrag = h('div', { class: 'kluis-bedrag', 'aria-live': 'polite' });
+    const vak = h('div', { class: 'kluis-video' }, video, hint, bedrag);
+    const uitleg = h('p', { class: 'klein', style: { textAlign: 'center', margin: '6px 0 0' } }, 'Sleep de sleutel naar het sleutelgat.');
+    let p = 0, slepen = false, klaar = false, wacht = null;
+    const zoek = (t) => { if (typeof video.fastSeek === 'function') video.fastSeek(t); else video.currentTime = t; };
+    const zet = (nieuw) => {
+      p = Math.max(0, Math.min(1, nieuw));
+      if (wacht) return;
+      wacht = requestAnimationFrame(() => { wacht = null; hint.style.opacity = p > 0.02 ? 0 : 1; if (video.readyState >= 1) zoek(T0 + p * (T1 - T0)); });
+    };
+    // Zodra de video klaar is: naar het beeld waar de vinger nu is (bij de start: de sleutel bij het boek).
+    video.addEventListener('loadedmetadata', () => { video.currentTime = T0 + p * (T1 - T0); });
+    video.load();
+    const plek = (e) => { const r = vak.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+    // Hoe ver de vinger op de weg van boek naar sleutelgat is (0 tot 1).
+    const vordering = (q) => { const dx = NAAR.x - VAN.x, dy = NAAR.y - VAN.y; return ((q.x - VAN.x) * dx + (q.y - VAN.y) * dy) / (dx * dx + dy * dy); };
+    vak.addEventListener('pointerdown', (e) => {
+      if (klaar) return;
+      const q = plek(e);
+      if (Math.hypot(q.x - VAN.x, (q.y - VAN.y) * 1.1) > 0.14 && Math.abs(vordering(q) - p) > 0.15) return; // begin bij de sleutel
+      slepen = true; vak.setPointerCapture(e.pointerId); geluid.klaarzetten();
+      video.play().then(() => video.pause()).catch(() => {}); // iPhone: eerst één keer spelen, dan volgt het beeld de vinger
+      e.preventDefault();
+    });
+    vak.addEventListener('pointermove', (e) => { if (slepen && !klaar) zet(vordering(plek(e))); });
+    const los = () => {
+      if (!slepen || klaar) return;
+      slepen = false;
+      if (p >= 0.85) return open();
+      const start = p, t0 = performance.now(); // terug naar het boek
+      const terug = (nu) => { const f = Math.min(1, (nu - t0) / 400); zet(start * (1 - f)); if (f < 1 && !slepen) requestAnimationFrame(terug); };
+      requestAnimationFrame(terug);
+    };
+    vak.addEventListener('pointerup', los); vak.addEventListener('pointercancel', los);
+    function open() {
+      if (klaar) return;
+      klaar = true; hint.remove(); uitleg.remove(); noodknop.remove();
+      zoek(T1); geluid.vast();
+      if (navigator.vibrate) try { navigator.vibrate([40, 60, 160]); } catch { /* niet overal */ }
+      video.play().catch(() => toonBedrag());
+      video.addEventListener('ended', toonBedrag, { once: true });
+      setTimeout(toonBedrag, 6000); // voor het geval de video niet speelt
+    }
+    let getoond = false;
+    function toonBedrag() {
+      if (getoond) return; getoond = true;
+      bedrag.replaceChildren(h('b', {}, `€ ${KLUIS_BEDRAG.toLocaleString('nl-BE')}`), h('span', {}, 'zit in de kluis'));
+      bedrag.classList.add('zichtbaar');
+      geluid.vast();
+      sprankelOver(vak);
+      P.zetSlot(h('h1', { class: 'feest', style: { textAlign: 'center' } }, profiel.voornaam ? `Proficiat, ${profiel.voornaam}!` : 'De kluis is open!'), vak);
+      P.zetKnoppen(knop('Naar het leerpad', naarHuis));
+      P.blok.zeg(T.kluisOpen);
+    }
+    // Voor wie niet kan slepen (toetsenbord, schermlezer): één tik volstaat.
+    const noodknop = h('button', { class: 'knop tweede klein-knop', onclick: open }, 'Lukt slepen niet? Tik hier');
+    P.zetSlot(h('h1', { style: { textAlign: 'center' } }, 'Open de kluis'), vak, uitleg);
+    P.zetKnoppen(noodknop);
+    P.blok.zeg(T.sleutel);
   }
 
   function sprankelOver(houder) {

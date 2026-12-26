@@ -258,6 +258,18 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 .thema-bol i.juist { background: var(--juist); } .thema-bol i.fout { background: var(--fout); }
 .thema-bol small { font-size: 10px; line-height: 1.15; color: var(--zacht); font-weight: 600; }
 .fout-uitleg { display: flex; flex-direction: column; gap: 6px; }
+.kluis-video { position: relative; width: min(100%, 52vh); aspect-ratio: 720 / 800; margin: 0 auto; border-radius: 20px; overflow: hidden;
+  touch-action: none; user-select: none; -webkit-user-select: none; background: #0d1a33; }
+.kluis-video video { width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; }
+.kluis-hint { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 999px; border: 3px solid #FFF6D0;
+  box-shadow: 0 0 18px #FFD86B; animation: kluis-hint 1.4s ease-in-out infinite; pointer-events: none; transition: opacity .2s; }
+@keyframes kluis-hint { 0%, 100% { transform: scale(.85); opacity: .9 } 50% { transform: scale(1.1); opacity: .45 } }
+.kluis-bedrag { position: absolute; left: 0; right: 0; bottom: 6%; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  opacity: 0; transform: scale(.6); pointer-events: none; }
+.kluis-bedrag.zichtbaar { animation: kluis-bedrag .9s cubic-bezier(.2,.8,.2,1.3) forwards; }
+.kluis-bedrag b { font-size: clamp(40px, 12vw, 60px); line-height: 1; color: #FFE08A; text-shadow: 0 0 18px rgba(255, 210, 90, .9), 0 3px 0 #8a6312; }
+.kluis-bedrag span { color: #FFF6D0; font-weight: 700; text-shadow: 0 1px 4px #000; }
+@keyframes kluis-bedrag { 0% { opacity: 0; transform: scale(.6) } 100% { opacity: 1; transform: none } }
 .kluis-open { position: relative; display: flex; justify-content: center; }
 .kluis-open img { width: min(70vw, 260px); border-radius: 24px; animation: kluis-open 1.2s cubic-bezier(.2,.8,.2,1.2); }
 @keyframes kluis-open { 0% { transform: scale(.6) rotate(-8deg); opacity: 0 } 100% { transform: none; opacity: 1 } }
