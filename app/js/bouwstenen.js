@@ -90,6 +90,10 @@ function reeksUit(r) {
     const stuk = w.slice(van, tot + 1); const schaal = (r.start || stuk[0]) / stuk[0];
     return stuk.map((x) => x * schaal);
   }
+  if (r.bron === 'wereldCorona') { // dagstanden rond corona (per week, met de top en de laagste dag)
+    const w = KOERSEN.wereldCorona.waarden, schaal = (r.start || w[0]) / w[0];
+    return w.map((x) => x * schaal);
+  }
   if (r.bron === 'goud') return Object.entries(KOERSEN.goudJaar).filter(([j]) => (!r.vanJaar || j >= r.vanJaar)).map(([, v]) => v);
   if (r.bron === 'bitcoin') return KOERSEN.bitcoin.map(([, v]) => v);
   if (r.groei) { // { groei: 7, kost: 0.2, start: 10000, jaren: 30, instap: 2 }

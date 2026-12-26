@@ -39,6 +39,11 @@ def afr1(x):
 
 
 BENADERING = 'In euro, benadering op basis van jaarcijfers. Het verleden is geen belofte voor de toekomst.'
+import corona as _corona
+_cr, _ct, _cd = _corona.reeks()
+CORONA_DAL = _cd / (len(_cr) - 1)
+CORONA_JAN2020 = next(i for i, p in enumerate(_cr) if p['datum'] >= '20200101') / (len(_cr) - 1)
+CORONA_JAN2021 = next(i for i, p in enumerate(_cr) if p['datum'] >= '20210101') / (len(_cr) - 1)
 MAANDSTANDEN = 'MSCI World in euro, met dividenden, stand op het einde van elke maand. Het verleden is geen belofte voor de toekomst.'
 
 # Reeksen die in de beelden nodig zijn
@@ -266,8 +271,10 @@ C[13] = dict(
     fixes=[])
 C[14] = dict(
     start=emoji('🧠', 'Verkopen! Kopen!', 'Wat gebeurt er in je hoofd?'), badge='🧘',
-    beelden={1: {0: {'type': 'lijnen', 'titel': '📱 Beurs zakt 30%', 'yAs': '€', 'eindWaarde': True, 'series': [{'bron': 'wereldMaand', 'van': [2019, 6], 'tot': [2021, 6], 'start': 1000}], 'xLabels': ['2019', '2020', '2021'],
-                     'markers': [{'positie': pos(9, 25), 'label': 'corona', 'tekst': '2020: in een paar weken ongeveer een derde lager, en binnen het jaar terug. De grafiek toont de stand op het einde van elke maand, daarom lijkt de daling hier kleiner.'}], 'voetnoot': MAANDSTANDEN}},
+    beelden={1: {0: {'type': 'lijnen', 'titel': '📱 Beurs zakt 30%', 'yAs': '€', 'eindWaarde': True, 'series': [{'bron': 'wereldCorona', 'start': 1000}],
+                     'xLabels': [{'tekst': 'jan 2020', 'positie': CORONA_JAN2020}, {'tekst': 'jan 2021', 'positie': CORONA_JAN2021}],
+                     'markers': [{'positie': CORONA_DAL, 'label': 'corona', 'tekst': 'Van 19 februari tot 23 maart 2020: ongeveer een derde lager. Begin januari 2021 stond de koers terug op het niveau van februari 2020.'}],
+                     'voetnoot': 'MSCI World in euro, met dividenden, stand van elke week en van de laagste dag. Het verleden is geen belofte voor de toekomst.'}},
              2: {0: emoji('🐑🐑🐑', 'Stijgt al maanden!', 'Met de kudde meelopen voelt veilig.')},
              3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m} (koers {k})', 'waarde': afr1(50 / k), 'tekst': f"{f'{afr1(50 / k):.1f}'.replace('.', ',')} st."}
                                                                                for m, k in [('jan', 10), ('feb', 8), ('maa', 6), ('apr', 8), ('mei', 10), ('jun', 12)]],

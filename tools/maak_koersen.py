@@ -39,6 +39,9 @@ _basis = _echt[0]['stand']  # 29 december 2000
 wereld = [round(p['stand'] / _basis * 100, 2) for p in _echt if p['datum'] >= '20010101']  # tot de laatste maand die MSCI al publiceerde
 assert len(wereld) >= 300, len(wereld)
 WERELD_LAATST = _echt[-1]['datum']
+import sys; sys.path.insert(0, os.path.dirname(__file__))
+from corona import reeks as _corona_reeks
+_cor = _corona_reeks()[0]
 # Goud in dollar: LBMA-goudprijs (namiddag) op het einde van elk jaar, gedeeld door de top van januari 1980 ($ 850) x 100.
 # 2026: begin december ($ 3.640). Bronnen: LBMA/World Gold Council; zie tools/getallen.py.
 GOUD_USD = {1981: 397.5, 1982: 456.9, 1983: 382.4, 1984: 308.3, 1985: 327.0, 1986: 390.9, 1987: 486.5, 1988: 410.15, 1989: 401.0, 1990: 386.2, 1991: 353.15, 1992: 333.25, 1993: 391.75, 1994: 383.25, 1995: 387.0, 1996: 369.25, 1997: 290.2, 1998: 287.45, 1999: 290.25, 2000: 272.65, 2001: 276.5, 2002: 342.75, 2003: 417.25, 2004: 435.6, 2005: 513.0, 2006: 632.0, 2007: 833.75, 2008: 869.75, 2009: 1087.5, 2010: 1405.5, 2011: 1531.0, 2012: 1657.5, 2013: 1204.5, 2014: 1206.0, 2015: 1060.0, 2016: 1145.9, 2017: 1291.0, 2018: 1279.0, 2019: 1514.75, 2020: 1887.6, 2021: 1805.85, 2022: 1812.35, 2023: 2062.4, 2024: 2609.0, 2025: 4368.0, 2026: 3640.0}
@@ -64,6 +67,8 @@ GOUD_EUR = {1980: 31.0, 1981: -22.9, 1982: 23.1, 1983: -4.9, 1984: -9.0, 1985: -
             2020: 14.1, 2021: 3.7, 2022: 6.7, 2023: 10.6, 2024: 33.5, 2025: 48.0, 2026: -9.6}
 uit = {
     'opmerking': 'Wereldaandelen: echte maandstanden van MSCI World in euro (netto), januari 2001 tot de laatste gepubliceerde maand. Goud: slotprijzen per jaar. Bitcoin: benadering per kwartaal.',
+    'wereldCorona': {'bron': 'MSCI World Index, EUR, netto, dagstanden van eind mei 2019 tot eind juni 2021 (elke 5de beursdag, plus de top en de laagste dag)',
+                     'datums': [p['datum'] for p in _cor], 'waarden': [round(p['stand'] / _cor[0]['stand'] * 100, 2) for p in _cor]},
     'wereldMaand': {'start': '2001-01', 'bron': 'MSCI World Index, EUR, netto, eindstand van de maand (MSCI End of Day Index Data)', 'laatsteMaand': WERELD_LAATST[:4] + '-' + WERELD_LAATST[4:6], 'waarden': wereld},
     'wereldJaar': WERELD_JAAR,
     'goudJaar': GOUD,

@@ -38,31 +38,28 @@
       "eindWaarde": true,
       "series": [
        {
-        "bron": "wereldMaand",
-        "van": [
-         2019,
-         6
-        ],
-        "tot": [
-         2021,
-         6
-        ],
+        "bron": "wereldCorona",
         "start": 1000
        }
       ],
       "xLabels": [
-       "2019",
-       "2020",
-       "2021"
+       {
+        "tekst": "jan 2020",
+        "positie": 0.27927927927927926
+       },
+       {
+        "tekst": "jan 2021",
+        "positie": 0.7657657657657657
+       }
       ],
       "markers": [
        {
-        "positie": 0.375,
+        "positie": 0.3963963963963964,
         "label": "corona",
-        "tekst": "2020: in een paar weken ongeveer een derde lager, en binnen het jaar terug. De grafiek toont de stand op het einde van elke maand, daarom lijkt de daling hier kleiner."
+        "tekst": "Van 19 februari tot 23 maart 2020: ongeveer een derde lager. Begin januari 2021 stond de koers terug op het niveau van februari 2020."
        }
       ],
-      "voetnoot": "MSCI World in euro, met dividenden, stand op het einde van elke maand. Het verleden is geen belofte voor de toekomst."
+      "voetnoot": "MSCI World in euro, met dividenden, stand van elke week en van de laagste dag. Het verleden is geen belofte voor de toekomst."
      },
      "coach": [
       {
