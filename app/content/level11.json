@@ -89,7 +89,7 @@
        {
         "label": "2008",
         "waarden": [
-         -37,
+         -38,
          10
         ]
        },
@@ -108,12 +108,12 @@
         ]
        }
       ],
-      "voetnoot": "Rendement over het hele jaar, in euro, afgerond (benadering)."
+      "voetnoot": "Rendement over het hele jaar, in euro, met dividenden, afgerond."
      },
      "coach": [
       {
        "id": "l11-b2-1",
-       "tekst": "Goud wordt vaak een veilige haven genoemd. Kijk naar 2008. De wereldbeurs daalde in euro ongeveer 37 procent. Goud steeg dat jaar ongeveer 10 procent. Wie toen goud had, zag dat deel van zijn geld niet dalen."
+       "tekst": "Goud wordt vaak een veilige haven genoemd. Kijk naar 2008. De wereldbeurs daalde in euro ongeveer 38 procent. Goud steeg dat jaar ongeveer 10 procent. Wie toen goud had, zag dat deel van zijn geld niet dalen."
       },
       {
        "id": "l11-b2-2",

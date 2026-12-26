@@ -103,12 +103,12 @@
        {
         "positie": 0.155,
         "label": "2008",
-        "tekst": "2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in 2007 tot begin 2009: ongeveer de helft lager. Pas rond 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau."
+        "tekst": "2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in mei 2007 tot februari 2009: ongeveer de helft lager. Pas in februari 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau."
        },
        {
         "positie": 0.711,
         "label": "2020",
-        "tekst": "2020, corona: winkels en fabrieken gingen dicht en niemand wist hoe lang het zou duren. In een paar weken ongeveer een derde lager. Binnen het jaar was het oude niveau terug."
+        "tekst": "2020, corona: winkels en fabrieken gingen dicht en niemand wist hoe lang het zou duren. In een paar weken ongeveer een derde lager. De grafiek toont de stand op het einde van elke maand, daarom zie je hier een kleinere daling. Binnen het jaar was het oude niveau terug."
        },
        {
         "positie": 0.837,
@@ -116,7 +116,7 @@
         "tekst": "2022, inflatie: de prijzen stegen snel, onder meer door dure energie, en daarom ging de rente snel omhoog. Over het hele jaar ongeveer 13% lager. Halfweg 2023, anderhalf jaar na de top van eind 2021, stond de koers terug op het oude niveau."
        }
       ],
-      "voetnoot": "In euro, benadering op basis van jaarcijfers. Het verleden is geen belofte voor de toekomst."
+      "voetnoot": "MSCI World in euro, met dividenden, stand op het einde van elke maand. Het verleden is geen belofte voor de toekomst."
      },
      "coach": [
       {
@@ -125,7 +125,7 @@
       },
       {
        "id": "l5-b2-2",
-       "tekst": "In 2008, tijdens de bankencrisis, daalde de wereldbeurs in één jaar met ongeveer 37 procent, in euro. Pas in 2013, bijna zes jaar na de top van 2007, stond de koers in euro terug op het oude niveau. In 2020, bij corona, ging het in een paar weken ongeveer een derde omlaag. Toen was het oude niveau binnen het jaar terug. In 2022, toen de prijzen en de rente snel stegen, daalde de koers ongeveer 13 procent."
+       "tekst": "In 2008, tijdens de bankencrisis, daalde de wereldbeurs in één jaar met ongeveer 38 procent, in euro. Pas in 2013, bijna zes jaar na de top van 2007, stond de koers in euro terug op het oude niveau. In 2020, bij corona, ging het in een paar weken ongeveer een derde omlaag. Toen was het oude niveau binnen het jaar terug. In 2022, toen de prijzen en de rente snel stegen, daalde de koers ongeveer 13 procent."
       },
       {
        "id": "l5-b2-3",

@@ -32,7 +32,12 @@ def maandreeks():
             uit.append(round(waarde, 2))
     return uit  # eind januari 2005 ... eind december 2025
 
-wereld = maandreeks()
+# Echte maandstanden: MSCI World in euro, netto (met dividenden), eindstand van elke maand, opgehaald door de koersjob
+# (tools/haal_koersen.py). Herschaald naar 100 op eind 2000; januari 2001 tot en met december 2025.
+_echt = json.load(open(os.path.join(os.path.dirname(__file__), 'data', 'msci_world_eur_netr_maand.json'), encoding='utf-8'))['reeks']
+_basis = _echt[0]['stand']  # 29 december 2000
+wereld = [round(p['stand'] / _basis * 100, 2) for p in _echt if '20010101' <= p['datum'] <= '20251231']
+assert len(wereld) == 300, len(wereld)
 # Goud in dollar: LBMA-goudprijs (namiddag) op het einde van elk jaar, gedeeld door de top van januari 1980 ($ 850) x 100.
 # 2026: begin december ($ 3.640). Bronnen: LBMA/World Gold Council; zie tools/getallen.py.
 GOUD_USD = {1981: 397.5, 1982: 456.9, 1983: 382.4, 1984: 308.3, 1985: 327.0, 1986: 390.9, 1987: 486.5, 1988: 410.15, 1989: 401.0, 1990: 386.2, 1991: 353.15, 1992: 333.25, 1993: 391.75, 1994: 383.25, 1995: 387.0, 1996: 369.25, 1997: 290.2, 1998: 287.45, 1999: 290.25, 2000: 272.65, 2001: 276.5, 2002: 342.75, 2003: 417.25, 2004: 435.6, 2005: 513.0, 2006: 632.0, 2007: 833.75, 2008: 869.75, 2009: 1087.5, 2010: 1405.5, 2011: 1531.0, 2012: 1657.5, 2013: 1204.5, 2014: 1206.0, 2015: 1060.0, 2016: 1145.9, 2017: 1291.0, 2018: 1279.0, 2019: 1514.75, 2020: 1887.6, 2021: 1805.85, 2022: 1812.35, 2023: 2062.4, 2024: 2609.0, 2025: 4368.0, 2026: 3640.0}
@@ -57,8 +62,8 @@ GOUD_EUR = {1980: 31.0, 1981: -22.9, 1982: 23.1, 1983: -4.9, 1984: -9.0, 1985: -
             2010: 39.3, 2011: 12.5, 2012: 6.2, 2013: -30.5, 2014: 13.7, 2015: -2.0, 2016: 11.7, 2017: -1.0, 2018: 3.8, 2019: 20.7,
             2020: 14.1, 2021: 3.7, 2022: 6.7, 2023: 10.6, 2024: 33.5, 2025: 48.0, 2026: -9.6}
 uit = {
-    'opmerking': 'Benaderingen op basis van jaarcijfers, geen echte maandkoersen. Worden later vervangen door de koershistoriek.',
-    'wereldMaand': {'start': '2005-01', 'waarden': wereld},
+    'opmerking': 'Wereldaandelen: echte maandstanden van MSCI World in euro (netto), januari 2001 tot december 2025. Goud: slotprijzen per jaar. Bitcoin: benadering per kwartaal.',
+    'wereldMaand': {'start': '2001-01', 'bron': 'MSCI World Index, EUR, netto, eindstand van de maand (MSCI End of Day Index Data)', 'waarden': wereld},
     'wereldJaar': WERELD_JAAR,
     'goudJaar': GOUD,
     'jaarEUR': {'bron': 'Icaria Capital: MSCI World (bruto, met dividenden) en LBMA-goudprijs, in euro (vóór 1999 Duitse mark); 2026 tot eind november', 'wereld': WERELD_EUR, 'goud': GOUD_EUR},
@@ -71,8 +76,8 @@ with open(pad, 'w', encoding='utf-8') as f:
 # Controle
 def dd(reeks, a, b):
     top = max(reeks[:a + 1]); laag = min(reeks[a:b]); return round((laag / top - 1) * 100, 1)
-i = lambda j, m: (j - 2005) * 12 + m - 1
+i = lambda j, m: (j - 2001) * 12 + m - 1
 print('2008-crisis daling', dd(wereld, i(2008, 1), i(2009, 6)), '% ; corona', dd(wereld, i(2020, 1), i(2020, 6)), '% ; 2022', dd(wereld, i(2022, 1), i(2022, 12)))
 herstel = next(k for k in range(i(2009, 3), len(wereld)) if wereld[k] >= max(wereld[:i(2008, 1)]))
-print('herstel na 2008 in', 2005 + herstel // 12, herstel % 12 + 1)
+print('herstel na 2008 in', 2001 + herstel // 12, herstel % 12 + 1)
 print('eind 2025', wereld[-1])

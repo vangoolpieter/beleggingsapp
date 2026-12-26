@@ -82,18 +82,29 @@
      "visual": {
       "type": "lijnen",
       "titel": "De bitcoinprijs sinds 2015",
-      "log": true,
+      "meeschalen": true,
+      "yAs": "€",
+      "yBreed": 52,
       "series": [
        {
         "bron": "bitcoin"
        }
       ],
       "xLabels": [
-       "2015",
-       "2020",
-       "2026"
+       {
+        "tekst": "2015",
+        "positie": 0
+       },
+       {
+        "tekst": "2020",
+        "positie": 0.36666666666666664
+       },
+       {
+        "tekst": "2026",
+        "positie": 1
+       }
       ],
-      "duur": 3000,
+      "duur": 6000,
       "markers": [
        {
         "positie": 0.3,
@@ -111,7 +122,7 @@
         "tekst": "December 2026: meer dan 60% lager dan het record van oktober 2025."
        }
       ],
-      "voetnoot": "In euro, benadering. Logaritmische schaal: elke stap omhoog is een vermenigvuldiging."
+      "voetnoot": "In euro, benadering per kwartaal. Kijk naar de bedragen links: die schuiven mee omhoog naarmate de prijs stijgt."
      },
      "coach": [
       {

@@ -147,6 +147,8 @@ BRONNEN = {
                                'url': 'https://global.morningstar.com/nl/markten/wat-is-het-verschil-tussen-een-bear-market-en-een-correctie'},
     'ubs-yearbook-2026': {'naam': 'UBS Global Investment Returns Yearbook 2026, publieke samenvatting: de goudprijs in dollar steeg 1900–2025 na inflatie 5,2 keer, 1,3% per jaar (tegenover aandelen wereldwijd ongeveer 5% per jaar na inflatie)',
                           'url': 'https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf'},
+    'msci-maandstanden': {'naam': 'MSCI World Index (EUR, netto), officiële eindstanden per maand, december 2000 – november 2026, opgehaald bij MSCI End of Day Index Data door de koersjob van de app (tools/data/msci_world_eur_netr_maand.json); de jaarrendementen komen exact overeen met de factsheets (bv. 2008 −37,64%, 2022 −12,78%)',
+                          'url': 'https://www.msci.com/end-of-day-data-search'},
     'rekenvoorbeeld': {'naam': 'Rekenvoorbeeld in de app zelf (geen externe bron nodig)', 'url': ''},
 }
 
@@ -182,6 +184,62 @@ def _sam(keer=10):
             broker += 1
             overheid += taks
     return v, broker, overheid
+
+
+
+def _msci():
+    """Echte maandstanden MSCI World in euro (netto), zoals de koersjob ze ophaalde: lijst van (datum, stand)."""
+    import json, os
+    pad = os.path.join(os.path.dirname(__file__), 'data', 'msci_world_eur_netr_maand.json')
+    return [(p['datum'], p['stand']) for p in json.load(open(pad, encoding='utf-8'))['reeks']]
+
+
+def msci_jaar(jaar):
+    """Jaarrendement in % van MSCI World in euro (netto), uit de maandstanden."""
+    eind = {d[:4]: v for d, v in _msci()}
+    return (eind[str(jaar)] / eind[str(jaar - 1)] - 1) * 100
+
+
+def msci_crisis(van, tot, na):
+    """Top tussen van en tot, laagste punt daarna tot 'na', en de maand waarin de top weer gehaald werd."""
+    r = _msci()
+    top = max((x for x in r if van <= x[0] <= tot), key=lambda x: x[1])
+    dal = min((x for x in r if top[0] <= x[0] <= na), key=lambda x: x[1])
+    herstel = next(x for x in r if x[0] > dal[0] and x[1] >= top[1])
+    return top, dal, herstel
+
+
+def _wereldsim():
+    """De maandreeks zoals de app ze gebruikt (koersen.js), voor de simulaties van level 5 en 14."""
+    import json, os
+    t = open(os.path.join(os.path.dirname(__file__), '..', 'app', 'js', 'koersen.js'), encoding='utf-8').read()
+    return json.loads(t[t.index('{'):t.rindex('}') + 1])['wereldMaand']['waarden']
+
+
+def strategie_beste_maandelijks():
+    """Level 14: in hoeveel van de 4 periodes eindigt 'elke maand beleggen' het hoogst?"""
+    W = _wereldsim(); mi = lambda j, m: (j - 2001) * 12 + (m - 1); n = 0
+    for j0 in (2006, 2010, 2015, 2021):
+        a, b = mi(j0, 1), mi(j0 + 4, 12); s1 = s2 = c2 = s3 = c3 = 0; top = W[a]
+        for i in range(a, b + 1):
+            s1 += 50 / W[i]; c2 += 50; c3 += 50
+            if (i - a) % 12 == 11: s2 += c2 / W[i]; c2 = 0
+            top = max(top, W[i])
+            if W[i] <= top * 0.8 and c3: s3 += c3 / W[i]; c3 = 0
+        e = W[b]
+        if s1 * e >= max(s2 * e + c2, s3 * e + c3): n += 1
+    return n
+
+
+def blijven_wint():
+    """Level 5: in hoeveel van de 9 keuzes (3 dalingen x terug na 3, 12 of 24 maanden) haalt blijven meer op?"""
+    W = _wereldsim(); mi = lambda j, m: (j - 2001) * 12 + (m - 1)
+    van, tot = mi(2006, 1), mi(2025, 12); blijf = W[tot] / W[van]; n = 0
+    for p in (mi(2009, 2), mi(2020, 3), mi(2022, 9)):
+        for k in (3, 12, 24):
+            t = min(tot, p + k)
+            if blijf > W[p] / W[van] / W[t] * W[tot]: n += 1
+    return n
 
 GETALLEN = [
     # ---------------- Level 1 ----------------
@@ -311,14 +369,25 @@ GETALLEN = [
     # ---------------- Level 5 ----------------
     dict(level=5, tekst='Het verlies van € 200 staat vast', soort='berekening', bron='rekenvoorbeeld',
          berekening='1.000 − 800 = 200 euro verlies, pas definitief als je verkoopt', reken=lambda: 1000 - 800, verwacht=200, afronding=1, status='ok'),
-    dict(level=5, tekst='daalde de wereldbeurs in één jaar met ongeveer 37 procent, in euro', soort='bron', bron='msci-world-eur',
-         berekening='MSCI World in euro 2008: −37,24% (stond eerst als ‘ongeveer 40 procent’, dat is het cijfer in dollar; verbeterd op 26 december 2026)', status='ok'),
-    dict(level=5, tekst='Van de top in 2007 tot begin 2009: ongeveer de helft lager', soort='berekening', bron=['msci-world-eur', 'icaria-eur', 'investingintheweb-msci'], status='ok',
-         berekening='Wereldaandelen in euro: 2008 −37%, januari en februari 2009 samen nog ongeveer −10% (in dollar −18%, maar de dollar steeg toen), en de top midden 2007 lag ongeveer 8% hoger dan eind 2007: 0,63 × 0,90 / 1,08 = 0,53 → ongeveer 47% lager, ongeveer de helft (in dollar −57,8% van oktober 2007 tot maart 2009). De exacte maanden zijn weggelaten omdat ze in euro niet met één bron te bevestigen waren (stond eerst als ‘juni 2007 tot februari 2009’, aangepast op 26 december 2026).',
-         reken=lambda: (1 - 0.63 * 0.90 / 1.08) * 100, verwacht=48, afronding=2),
-    dict(level=5, tekst='Pas rond 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau', soort='berekening', bron='icaria-eur', status='ok',
-         berekening='Jaarcijfers in euro na 2008: 1,264 × 1,211 × 0,981 × 1,143 = 1,72; vertrekkend van ongeveer 0,57 tot 0,60 van de top eind 2008 geeft dat eind 2012 ongeveer 0,98 tot 1,03 → terug op het oude niveau rond de jaarwisseling 2012–2013 (stond eerst als ‘maart 2013’, aangepast op 26 december 2026).',
-         reken=lambda: 1.264 * 1.211 * 0.981 * 1.143, verwacht=1.72, afronding=0.02),
+    dict(level=5, tekst='daalde de wereldbeurs in één jaar met ongeveer 38 procent, in euro', soort='berekening', bron=['msci-maandstanden', 'msci-world-eur'], status='ok',
+         berekening='MSCI World in euro, met dividenden (netto), 2008: −37,64% → ongeveer 38 procent. Met bruto dividenden is het −37,24%; de app gebruikt overal de netto cijfers (stond eerst als ‘ongeveer 40 procent’, het cijfer in dollar; verbeterd op 26 december 2026).',
+         reken=lambda: -msci_jaar(2008), verwacht=38, afronding=1),
+    dict(level=5, tekst='Van de top in mei 2007 tot februari 2009: ongeveer de helft lager', soort='berekening', bron='msci-maandstanden', status='ok',
+         berekening='Hoogste maandstand: eind mei 2007 (139,29); laagste: eind februari 2009 (71,02): 71,02 / 139,29 − 1 = −49% → ongeveer de helft (met de echte maandstanden bevestigd op 26 december 2026).',
+         reken=lambda: (lambda t, d, h: (1 - d[1] / t[1]) * 100 if (t[0][:6], d[0][:6]) == ('200705', '200902') else 0)(*msci_crisis('20060101', '20081231', '20101231')), verwacht=49, afronding=1),
+    dict(level=5, tekst='Pas in februari 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau', soort='berekening', bron='msci-maandstanden', status='ok',
+         berekening='Eerste maandstand boven die van mei 2007: eind februari 2013 (140,96). Van mei 2007 tot februari 2013 = 5 jaar en 9 maanden → bijna 6 jaar.',
+         reken=lambda: (lambda t, d, h: 2013 if h[0][:6] == '201302' else 0)(*msci_crisis('20060101', '20081231', '20101231')), verwacht=2013, afronding=1),
+    dict(level=5, tekst='Pas in 2013, bijna zes jaar na de top van 2007', soort='bron', bron='msci-maandstanden', status='ok', berekening='Top eind mei 2007, terug op dat niveau eind februari 2013.'),
+    dict(level=5, tekst='Halfweg 2023, anderhalf jaar na de top van eind 2021, stond de koers terug op het oude niveau', soort='berekening', bron='msci-maandstanden', status='ok',
+         berekening='Top eind december 2021 (439,25); eerste maandstand daarboven: eind juli 2023 → 19 maanden, ongeveer anderhalf jaar.',
+         reken=lambda: (lambda t, d, h: 19 if (t[0][:6], h[0][:6]) == ('202112', '202307') else 0)(*msci_crisis('20211101', '20220131', '20221231')), verwacht=19, afronding=1),
+    dict(level=5, tekst='De grafiek toont de stand op het einde van elke maand, daarom zie je hier een kleinere daling', soort='berekening', bron=['msci-maandstanden', 'msci-acwi-dd-2020'], status='ok',
+         berekening='Op dagbasis −33% (19 februari tot 23 maart 2020); in de maandstanden van eind januari tot eind maart 2020: −19,8%. Terug boven de top eind november 2020 → binnen het jaar.',
+         reken=lambda: (lambda t, d, h: (1 - d[1] / t[1]) * 100)(*msci_crisis('20190101', '20200229', '20201231')), verwacht=20, afronding=1),
+    dict(level=5, tekst='Bij deze twintig jaar haalde blijven meestal meer op dan verkopen en later terugkopen', soort='berekening', bron='msci-maandstanden', status='ok',
+         berekening='Simulatie met de echte maandstanden 2006–2025: wie altijd bleef, had € 5.073. Bij elk van de 9 keuzes (verkopen in februari 2009, maart 2020 of september 2022 en terugkopen na 3, 12 of 24 maanden) eindigde je lager, tussen € 2.939 en € 5.035.',
+         reken=lambda: blijven_wint(), verwacht=9, afronding=1),
     dict(level=5, tekst='In 2020, bij corona, ging het in een paar weken ongeveer een derde omlaag', soort='bron', bron='msci-acwi-dd-2020', status='ok',
          berekening='Wereldaandelen in euro van 19 februari tot 23 maart 2020: −33,43% → ongeveer een derde.'),
     dict(level=5, tekst='In 2022, toen de prijzen en de rente snel stegen, daalde de koers ongeveer 13 procent', soort='bron', bron='msci-world-eur',
@@ -491,13 +560,13 @@ GETALLEN = [
          berekening='Simulatie: houden = 5 × 20 + 1.000 = 1.100 euro. Waarde vandaag bij een marktrente r: de som van 20 / (1 + r)ᵗ voor t = 1 tot 5, plus 1.000 / (1 + r)⁵. Bij 4% is dat 911 euro.',
          reken=lambda: sum(20 / 1.04 ** t for t in range(1, 6)) + 1000 / 1.04 ** 5, verwacht=911, afronding=1),
     # ---------- Level 11 ----------
-    dict(level=11, tekst='De wereldbeurs daalde in euro ongeveer 37 procent', soort='bron', bron='msci-world-eur', status='ok',
-         berekening='MSCI World in euro 2008: −37,24% → ongeveer 37 procent (stond eerst als ‘ongeveer 40 procent’, verbeterd op 26 december 2026).'),
+    dict(level=11, tekst='De wereldbeurs daalde in euro ongeveer 38 procent', soort='berekening', bron='msci-maandstanden', status='ok',
+         berekening='MSCI World in euro, netto, 2008: −37,64% → ongeveer 38 procent (stond eerst als ‘ongeveer 40 procent’, verbeterd op 26 december 2026).', reken=lambda: -msci_jaar(2008), verwacht=38, afronding=1),
     dict(level=11, tekst='Goud steeg dat jaar ongeveer 10 procent', soort='bron', bron='icaria-eur', status='ok',
          berekening='Goud in euro 2008: +10,3% → ongeveer 10 procent (stond eerst als ‘licht’).'),
     dict(level=11, tekst='goud daalde in euro met bijna een derde', soort='bron', bron='icaria-eur', status='ok', berekening='Goud in euro 2013: −30,5% → bijna een derde (33%).'),
-    dict(level=11, tekst='{"label": "2008", "waarden": [-37, 10]}', toon='Grafiek wereldaandelen en goud: 2008 −37 en +10, 2013 +21 en −31, 2022 −13 en +7 (in euro)', soort='bron', bron=['msci-world-eur', 'msci-world-net-eur-jaren', 'icaria-eur'], status='ok',
-         berekening='Wereldaandelen: 2008 −37,24%, 2013 +21,20%, 2022 −12,78%. Goud: 2008 +10,3%, 2013 −30,5%, 2022 +6,7% (stond eerst als −38, +11 en +6, verbeterd op 26 december 2026).'),
+    dict(level=11, tekst='{"label": "2008", "waarden": [-38, 10]}', toon='Grafiek wereldaandelen en goud: 2008 −38 en +10, 2013 +21 en −31, 2022 −13 en +7 (in euro)', soort='bron', bron=['msci-world-eur', 'msci-world-net-eur-jaren', 'icaria-eur'], status='ok',
+         berekening='Wereldaandelen (netto): 2008 −37,64%, 2013 +21,20%, 2022 −12,78%. Goud: 2008 +10,3%, 2013 −30,5%, 2022 +6,7% (goud stond eerst als +11 en +6, verbeterd op 26 december 2026).'),
     dict(level=11, tekst='"tekst": "± € 32"', toon='Grafiek € 100 in goud, gekocht op de top van 1980: eind 2000 ± € 32', soort='berekening', bron='lbma-goud-jaarslot', status='ok',
          berekening='272,65 / 850 × 100 = 32,1 euro → ± € 32.', reken=lambda: 272.65 / 850 * 100, verwacht=32, afronding=1),
     dict(level=11, tekst='"tekst": "± € 510"', toon='Grafiek € 100 in goud: eind 2025 ± € 510', soort='berekening', bron=['lbma-goud-jaarslot', 'wgc-2025-12'], status='ok',
@@ -560,8 +629,11 @@ GETALLEN = [
     dict(level=13, tekst='‘Ik won 40% met dat aandeel’', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Voorbeeld van wat mensen op een feest vertellen (verhalen over winst, nooit over verlies).'),
     dict(level=13, tekst='€ 300 wordt € 5', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Simulatie fraude: verzonnen voorbeeld van geld dat bij oplichters bijna helemaal verdwijnt.'),
     # ---------- Level 14 ----------
-    dict(level=14, tekst='2020: in een paar weken ongeveer een derde lager, en binnen het jaar terug', soort='bron', bron=['msci-acwi-dd-2020', 'msci-world-net-eur-jaren'], status='ok',
-         berekening='Daling 33,43% (19 februari tot 23 maart 2020); over heel 2020 stonden wereldaandelen in euro toch 6,33% hoger.'),
+    dict(level=14, tekst='2020: in een paar weken ongeveer een derde lager, en binnen het jaar terug', soort='bron', bron=['msci-acwi-dd-2020', 'msci-maandstanden'], status='ok',
+         berekening='Op dagbasis −33,43% (19 februari tot 23 maart 2020); in de maandstanden van de grafiek −19,8%; terug boven de top eind november 2020.'),
+    dict(level=14, tekst='In de meeste periodes eindigde wie elke maand meteen belegde het hoogst', soort='berekening', bron='msci-maandstanden', status='ok',
+         berekening='Met de echte maandstanden, 5 jaar € 50 per maand: 2006–2010 € 3.329 / € 3.337 / € 3.566 (elke maand / eerst sparen / wachten op een daling); 2010–2014 € 4.412 / € 4.144 / € 3.000; 2015–2019 € 3.940 / € 3.823 / € 3.000; 2021–2025 € 4.101 / € 3.867 / € 3.000 → in 3 van de 4 periodes eindigde elke maand beleggen het hoogst.',
+         reken=lambda: strategie_beste_maandelijks(), verwacht=3, afronding=1),
     dict(level=14, tekst='"label": "feb (koers 8)", "waarde": 6.3', toon='Staafgrafiek elke maand € 50: 5,0 · 6,3 · 8,3 · 6,3 · 5,0 · 4,2 stukjes bij koers 10 · 8 · 6 · 8 · 10 · 12', soort='berekening', bron='rekenvoorbeeld', status='ok',
          berekening='50 / 10 = 5,0; 50 / 8 = 6,25 → 6,3; 50 / 6 = 8,33 → 8,3; 50 / 12 = 4,17 → 4,2 (stond eerst als 6,2 door een afrondingsfout, verbeterd op 26 december 2026). Samen 35 stukjes voor € 300: gemiddeld € 8,57 per stukje, terwijl de gemiddelde koers € 9 was.',
          reken=lambda: 50 / 10 + 50 / 8 + 50 / 6 + 50 / 8 + 50 / 10 + 50 / 12, verwacht=35, afronding=0.1),

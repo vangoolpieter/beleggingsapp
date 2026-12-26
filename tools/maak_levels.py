@@ -39,6 +39,7 @@ def afr1(x):
 
 
 BENADERING = 'In euro, benadering op basis van jaarcijfers. Het verleden is geen belofte voor de toekomst.'
+MAANDSTANDEN = 'MSCI World in euro, met dividenden, stand op het einde van elke maand. Het verleden is geen belofte voor de toekomst.'
 
 # Reeksen die in de beelden nodig zijn
 WJ = {2016: 10.73, 2017: 7.51, 2018: -4.11, 2019: 30.02, 2020: 6.33, 2021: 31.07, 2022: -12.78, 2023: 19.60, 2024: 26.60, 2025: 6.77}  # MSCI World in euro, netto (factsheets MSCI)
@@ -134,9 +135,9 @@ C[5] = dict(
                           icoon='📉', waarde='€ 1.000 → € 800', tekst='Wat doe je?')},
              2: {0: {'type': 'lijnen', 'titel': 'Twintig jaar wereldaandelen (start € 1.000)', 'yAs': '€', 'eindWaarde': True, 'series': [{'bron': 'wereldMaand', 'van': [2006, 1], 'tot': [2025, 12], 'start': 1000}],
                      'xLabels': ['2006', '2015', '2025'], 'duur': 3000, 'markers': [
-                         {'positie': pos(37, n240), 'label': '2008', 'tekst': '2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in 2007 tot begin 2009: ongeveer de helft lager. Pas rond 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau.'},
-                         {'positie': pos(170, n240), 'label': '2020', 'tekst': '2020, corona: winkels en fabrieken gingen dicht en niemand wist hoe lang het zou duren. In een paar weken ongeveer een derde lager. Binnen het jaar was het oude niveau terug.'},
-                         {'positie': pos(200, n240), 'label': '2022', 'tekst': '2022, inflatie: de prijzen stegen snel, onder meer door dure energie, en daarom ging de rente snel omhoog. Over het hele jaar ongeveer 13% lager. Halfweg 2023, anderhalf jaar na de top van eind 2021, stond de koers terug op het oude niveau.'}], 'voetnoot': BENADERING},
+                         {'positie': pos(37, n240), 'label': '2008', 'tekst': '2008, bankencrisis: veel Amerikanen konden hun huislening niet meer betalen. Banken kwamen in de problemen en Lehman Brothers ging failliet. Van de top in mei 2007 tot februari 2009: ongeveer de helft lager. Pas in februari 2013, bijna 6 jaar na de top, stond de koers terug op het oude niveau.'},
+                         {'positie': pos(170, n240), 'label': '2020', 'tekst': '2020, corona: winkels en fabrieken gingen dicht en niemand wist hoe lang het zou duren. In een paar weken ongeveer een derde lager. De grafiek toont de stand op het einde van elke maand, daarom zie je hier een kleinere daling. Binnen het jaar was het oude niveau terug.'},
+                         {'positie': pos(200, n240), 'label': '2022', 'tekst': '2022, inflatie: de prijzen stegen snel, onder meer door dure energie, en daarom ging de rente snel omhoog. Over het hele jaar ongeveer 13% lager. Halfweg 2023, anderhalf jaar na de top van eind 2021, stond de koers terug op het oude niveau.'}], 'voetnoot': MAANDSTANDEN},
                  3: {'type': 'bereik', 'titel': 'Slechtste en beste rendement per jaar, naargelang je belegd bleef', 'eenheid': '%', 'items': [
                      {'label': '1 jaar', 'min': -39, 'max': 47}, {'label': '5 jaar', 'min': -3, 'max': 28}, {'label': '10 jaar', 'min': -1, 'max': 19}, {'label': '20 jaar', 'min': 6, 'max': 17}],
                      'voetnoot': 'S&P 500 met dividenden, in dollar, 1950–2021. Bron: J.P. Morgan Asset Management, Guide to the Markets. Het verleden is geen garantie.'},
@@ -222,7 +223,7 @@ C[10] = dict(
              2: {0: kaarten([('🏛️', 'Sterk land', 'veilig · lage rente'), ('🏢', 'Stabiel bedrijf', 'iets meer risico · iets hogere rente'), ('🏚️', 'Bedrijf met veel schulden', 'meer risico · hogere rente')], 'Aan wie leen je?',
                             opeenvolgend=True, voetnoot='Meer kans dat je je geld niet terugkrijgt → meer rente.')},
              3: {0: {'type': 'lijnen', 'titel': '€ 100 over 10 jaar', 'yAs': '€', 'eindWaarde': True, 'series': [{'naam': 'wereldaandelen', 'punten': cum(WJ)}, {'naam': 'wereldobligaties', 'punten': cum(OJ), 'kleur': 'navy'}],
-                     'xLabels': ['2015', '2020', '2025'], 'voetnoot': BENADERING}},
+                     'xLabels': ['2015', '2020', '2025'], 'voetnoot': 'In euro, met dividenden, op basis van de jaarcijfers van de indexen. Het verleden is geen belofte voor de toekomst.'}},
              4: {0: kaarten([('⬆️', 'De rente stijgt', 'bestaande obligaties dalen in waarde'), ('⬇️', 'De rente daalt', 'bestaande obligaties stijgen in waarde')], '⚖️ De rentewip')}},
     sim=dict(type='rentewip', sleutels={'Coach bij de start': 'start', 'Coach na het schuiven': 'naSchuiven', 'Coach op het einde': 'einde'}),
     fixes=[])
@@ -231,8 +232,8 @@ C[11] = dict(
     beelden={1: {0: vergelijk(('🏭', 'Een bedrijf', ['maakt producten', 'maakt winst, betaalt soms dividend']), ('🪙', 'Goud', ['ligt stil in een kluis', 'geen winst, geen rente']), 'Werkt het?')},
              2: {0: {'type': 'plusmin', 'titel': 'Wereldaandelen en goud in drie jaren', 'eenheid': '%',
                      'reeksen': [{'naam': 'wereldaandelen', 'kleur': 'navy'}, {'naam': 'goud', 'kleur': 'accent'}],
-                     'groepen': [{'label': '2008', 'waarden': [-37, 10]}, {'label': '2013', 'waarden': [21, -31]}, {'label': '2022', 'waarden': [-13, 7]}],
-                     'voetnoot': 'Rendement over het hele jaar, in euro, afgerond (benadering).'}},
+                     'groepen': [{'label': '2008', 'waarden': [-38, 10]}, {'label': '2013', 'waarden': [21, -31]}, {'label': '2022', 'waarden': [-13, 7]}],
+                     'voetnoot': 'Rendement over het hele jaar, in euro, met dividenden, afgerond.'}},
              3: {0: {'type': 'lijnen', 'titel': '€ 100 in goud, gekocht op de top van 1980', 'yAs': '€', 'series': [{'bron': 'goud'}], 'xLabels': ['1980', {'tekst': '2000', 'positie': 20 / 46}, '2026'], 'duur': 3000,
                      'waarden': [{'positie': 0, 'tekst': '€ 100'}, {'positie': 20 / 46, 'tekst': '± € 32', 'onder': False}, {'positie': 45 / 46, 'tekst': '± € 510'}], 'markers': [
                      {'positie': pos(10, 47), 'label': '1980–2000', 'tekst': '1980–2000: twintig jaar na de top was goud nog ongeveer een derde waard. Wie op de top kocht, wachtte meer dan 25 jaar.'},
@@ -245,11 +246,11 @@ C[12] = dict(
     start=emoji('img/bitcoin.svg', 'Bitcoin', 'Een munt die op en neer stuitert'), badge='img/bitcoin.svg',
     beelden={1: {0: kaarten([('🖥️', 'Duizenden computers', 'houden samen bij wie wat heeft'), ('🔢', 'Maximaal 21 miljoen', 'er kunnen er nooit meer bestaan'), ('🪙', 'Zoals goud', 'geen winst, geen rente')],
                             'Wat is bitcoin?', opeenvolgend=True)},
-             2: {0: {'type': 'lijnen', 'titel': 'De bitcoinprijs sinds 2015', 'log': True, 'series': [{'bron': 'bitcoin'}], 'xLabels': ['2015', '2020', '2026'], 'duur': 3000, 'markers': [
+             2: {0: {'type': 'lijnen', 'titel': 'De bitcoinprijs sinds 2015', 'meeschalen': True, 'yAs': '€', 'yBreed': 52, 'series': [{'bron': 'bitcoin'}], 'xLabels': [{'tekst': '2015', 'positie': 0}, {'tekst': '2020', 'positie': 11 / 30}, {'tekst': '2026', 'positie': 1}], 'duur': 6000, 'markers': [
                      {'positie': pos(9, 31), 'label': '2018', 'tekst': '2018: meer dan 80% lager dan de top van eind 2017.'},
                      {'positie': pos(19, 31), 'label': '2022', 'tekst': '2022: ongeveer driekwart lager dan de top van 2021.'},
                      {'positie': 1, 'label': '2026', 'tekst': 'December 2026: meer dan 60% lager dan het record van oktober 2025.'}],
-                     'voetnoot': 'In euro, benadering. Logaritmische schaal: elke stap omhoog is een vermenigvuldiging.'}},
+                     'voetnoot': 'In euro, benadering per kwartaal. Kijk naar de bedragen links: die schuiven mee omhoog naarmate de prijs stijgt.'}},
              3: {0: kaarten([('₿', 'Bitcoin-ETP', 'volgt de bitcoinprijs · kleine jaarlijkse kost · risicoscore meestal 6 op 7')], 'Bitcoin via de beurs', kolommen=1)}},
     sim=dict(type='instap', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])
@@ -266,7 +267,7 @@ C[13] = dict(
 C[14] = dict(
     start=emoji('🧠', 'Verkopen! Kopen!', 'Wat gebeurt er in je hoofd?'), badge='🧘',
     beelden={1: {0: {'type': 'lijnen', 'titel': '📱 Beurs zakt 30%', 'yAs': '€', 'eindWaarde': True, 'series': [{'bron': 'wereldMaand', 'van': [2019, 6], 'tot': [2021, 6], 'start': 1000}], 'xLabels': ['2019', '2020', '2021'],
-                     'markers': [{'positie': pos(9, 25), 'label': 'corona', 'tekst': '2020: in een paar weken ongeveer een derde lager, en binnen het jaar terug.'}], 'voetnoot': BENADERING}},
+                     'markers': [{'positie': pos(9, 25), 'label': 'corona', 'tekst': '2020: in een paar weken ongeveer een derde lager, en binnen het jaar terug. De grafiek toont de stand op het einde van elke maand, daarom lijkt de daling hier kleiner.'}], 'voetnoot': MAANDSTANDEN}},
              2: {0: emoji('🐑🐑🐑', 'Stijgt al maanden!', 'Met de kudde meelopen voelt veilig.')},
              3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m} (koers {k})', 'waarde': afr1(50 / k), 'tekst': f"{f'{afr1(50 / k):.1f}'.replace('.', ',')} st."}
                                                                                for m, k in [('jan', 10), ('feb', 8), ('maa', 6), ('apr', 8), ('mei', 10), ('jun', 12)]],

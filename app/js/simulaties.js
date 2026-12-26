@@ -179,7 +179,7 @@ function broker(sim, ctx) {
   return el;
 }
 
-// Hulp: wereldaandelen per maand (benadering), met index van een datum.
+// Hulp: wereldaandelen per maand (echte eindstanden MSCI World in euro, netto), met index van een datum.
 const W = KOERSEN.wereldMaand.waarden;
 const [J0, M0] = KOERSEN.wereldMaand.start.split('-').map(Number);
 const mi = (j, m) => (j - J0) * 12 + (m - M0);
@@ -248,7 +248,7 @@ function blijven(sim, ctx) {
       h('button', { class: 'linkknop', onclick: start }, '↻ Speel opnieuw'));
     ctx.zeg('einde', true);
   };
-  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Wereldaandelen 2006–2025 in euro (benadering) · start € 1.000'),
+  const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Wereldaandelen 2006–2025 in euro, met dividenden · start € 1.000'),
     graf, h('div', { class: 'vakje', style: { textAlign: 'center' } }, h('span', { class: 'klein' }, 'Jij'), jij, verschil), daling, keuzes,
     h('p', { class: 'klein', style: { margin: 0 } }, 'Grijze lijn: wie altijd bleef. Het verleden is geen belofte voor de toekomst.'));
   setTimeout(start, 300);
@@ -523,7 +523,7 @@ const MOMENTEN = [['Begin 2017', 2017.0, [2016, 12]], ['Eind 2017', 2018.0, [201
 const btcOp = (t) => { const B = KOERSEN.bitcoin; for (let i = 1; i < B.length; i++) if (B[i][0] >= t) { const [t0, v0] = B[i - 1], [t1, v1] = B[i]; return v0 + (v1 - v0) * (t - t0) / (t1 - t0); } return null; };
 function instap(sim, ctx) {
   const uit = h('div', { class: 'rij verborgen' }); let beurten = 0;
-  const laatst = 2026.0; // laatste volledige jaar in de benadering: eind 2025
+  const laatst = 2026.0; // laatste volledige jaar: eind 2025
   const knoppen = MOMENTEN.map(([naam, t, [j, m]]) => h('button', { class: 'chip', onclick: (e) => {
     knoppen.forEach((b) => b.classList.toggle('gekozen', b === e.currentTarget));
     const b0 = btcOp(t), b1 = t + 1 <= laatst ? btcOp(t + 1) : null, bN = btcOp(laatst);
@@ -534,7 +534,7 @@ function instap(sim, ctx) {
     uit.classList.remove('verborgen');
     if (++beurten >= 3) ctx.zeg('naPaarKeer');
   } }, naam));
-  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '€ 300 in bitcoin en € 300 in de wereldaandelen-ETF · koersen in euro (benadering) · het verleden is geen belofte'),
+  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '€ 300 in bitcoin en € 300 in de wereldaandelen-ETF · koersen in euro (bitcoin benaderd) · het verleden is geen belofte'),
     h('div', { class: 'chips' }, knoppen), uit);
 }
 
@@ -589,7 +589,7 @@ function strategieen(spec) {
   const knoppen = PERIODES.map(([t, j]) => h('button', { class: 'chip', onclick: (e) => { knoppen.forEach((k) => k.classList.toggle('gekozen', k === e.currentTarget)); reken(j); } }, t));
   knoppen[3].classList.add('gekozen'); reken(2021);
   return h('div', { class: 'kaart visual' }, h('h3', {}, '5 jaar lang € 50 per maand (samen € 3.000)'), h('div', { class: 'chips' }, knoppen), uit,
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Wereldaandelen in euro (benadering) · het verleden is geen belofte voor de toekomst.'));
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Wereldaandelen in euro, met dividenden · het verleden is geen belofte voor de toekomst.'));
 }
 
 // ---------- Level 15: Snelle Sam en Hangmat-Hanne ----------

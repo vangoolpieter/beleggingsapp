@@ -109,7 +109,7 @@ function mooieStap(bereik, aantal = 4) {
 const euroKort = (v) => `€ ${Math.round(v).toLocaleString('nl-BE')}`;
 
 function lijnen(spec) {
-  const W = 300, H = 170, ml = spec.yAs ? 44 : 6, mr = 6, mt = 12, mb = 22;
+  const W = 300, H = 170, ml = spec.yAs ? (spec.yBreed || 44) : 6, mr = 6, mt = 12, mb = 22;
   const reeksen = spec.series.map((r) => ({ ...r, p: reeksUit(r) }));
   const alle = reeksen.flatMap((r) => r.p);
   const log = !!spec.log;
@@ -117,20 +117,27 @@ function lijnen(spec) {
   let lo = Math.min(...alle.map(tf)), hi = Math.max(...alle.map(tf));
   if (!log && spec.vanNul !== false) lo = Math.min(lo, 0);
   const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+  const loEind = lo, hiEind = hi;
+  // Meeschalen: de y-as groeit mee met de hoogste waarde die al getekend is (geen logaritmische schaal nodig).
+  const zetSchaal = (top) => { lo = 0; hi = top; const p = (hi - lo) * 0.06; lo -= p; hi += p; };
   const n = Math.max(...reeksen.map((r) => r.p.length));
   const x = (i, len) => ml + (i / Math.max(1, (len || n) - 1)) * (W - ml - mr);
   const y = (v) => mt + (1 - (tf(v) - lo) / (hi - lo)) * (H - mt - mb);
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', role: 'img', 'aria-label': spec.titel || 'Grafiek' });
   svg.append(s('line', { x1: ml, x2: W - mr, y1: H - mb, y2: H - mb, stroke: 'var(--rand)', 'stroke-width': 1 }));
-  if (spec.yAs && !log) { // lichte hulplijnen met bedragen, zodat je kan aflezen hoeveel het waard is
+  const raster = s('g', {}); svg.append(raster);
+  const tekenRaster = () => { // lichte hulplijnen met bedragen, zodat je kan aflezen hoeveel het waard is
+    raster.replaceChildren();
+    if (!spec.yAs || log) return;
     const stap = mooieStap(hi - Math.max(lo, 0));
     for (let v = Math.ceil(Math.max(lo, 0) / stap) * stap; v <= hi; v += stap) {
       if (v === 0 && lo <= 0) continue;
-      svg.append(s('line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: 'var(--rand)', 'stroke-width': 1, 'stroke-dasharray': '2 3' }));
+      raster.append(s('line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: 'var(--rand)', 'stroke-width': 1, 'stroke-dasharray': '2 3' }));
       const t = s('text', { x: ml - 4, y: y(v) + 3.5, 'font-size': 9.5, fill: 'var(--zacht)', 'text-anchor': 'end' });
-      t.textContent = spec.yAs === '€' ? euroKort(v) : `${Math.round(v).toLocaleString('nl-BE')}`; svg.append(t);
+      t.textContent = spec.yAs === '€' ? euroKort(v) : `${Math.round(v).toLocaleString('nl-BE')}`; raster.append(t);
     }
-  }
+  };
+  tekenRaster();
   const paden = reeksen.map((r) => {
     const d = r.p.map((v, i) => `${i ? 'L' : 'M'}${x(i, r.p.length).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
     const pd = s('path', { d, fill: 'none', stroke: kleurVan(r.kleur), 'stroke-width': r.dik || 2.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': r.stippel ? '5 4' : undefined });
@@ -194,6 +201,36 @@ function lijnen(spec) {
     [...markeringen, ...eindLabels, ...waardeLabels].forEach((m) => { m.style.opacity = 0; setTimeout(() => { m.style.transition = 'opacity .4s'; m.style.opacity = 1; }, spec.duur || 2200); });
   };
   if (spec.statisch) return el;
+  if (spec.meeschalen) { // de lijn groeit punt per punt en de y-as schuift mee omhoog
+    let beeld = 0;
+    const toonLabels = (aan) => [...markeringen, ...eindLabels, ...waardeLabels].forEach((m) => { m.style.transition = aan ? 'opacity .4s' : 'none'; m.style.opacity = aan ? 1 : 0; });
+    const speelMee = () => {
+      const mijn = ++beeld, t0 = performance.now(), D = spec.duur || 2200;
+      toonLabels(false);
+      const stap = (nu) => {
+        if (mijn !== beeld) return;
+        const f = Math.min(1, (nu - t0) / D), e = f < 0.5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
+        const stukken = reeksen.map((r) => {
+          const m = e * (r.p.length - 1), i = Math.floor(m), rest = m - i;
+          const zicht = r.p.slice(0, i + 1);
+          if (i < r.p.length - 1) zicht.push(r.p[i] + (r.p[i + 1] - r.p[i]) * rest);
+          return { r, zicht, m };
+        });
+        zetSchaal(Math.max(...stukken.flatMap((st) => st.zicht)));
+        if (f >= 1) { lo = loEind; hi = hiEind; }
+        tekenRaster();
+        stukken.forEach(({ r, zicht, m }, k) => {
+          const d = zicht.map((v, j) => `${j ? 'L' : 'M'}${x(Math.min(j, m), r.p.length).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+          paden[k].setAttribute('d', d); paden[k].style.opacity = '1';
+        });
+        if (f < 1) requestAnimationFrame(stap); else toonLabels(true);
+      };
+      requestAnimationFrame(stap);
+    };
+    paden.forEach((pd) => { pd.style.opacity = '0'; });
+    toonLabels(false);
+    return bewegend(el, speelMee);
+  }
   // Vóór de start: enkel de assen; de lijnen en labels verschijnen pas als de animatie loopt.
   paden.forEach((pd) => { pd.style.opacity = '0'; });
   [...markeringen, ...eindLabels, ...waardeLabels].forEach((m) => { m.style.opacity = 0; });
