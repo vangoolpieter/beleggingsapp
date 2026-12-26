@@ -523,18 +523,28 @@ const MOMENTEN = [['Begin 2017', 2017.0, [2016, 12]], ['Eind 2017', 2018.0, [201
 const btcOp = (t) => { const B = KOERSEN.bitcoin; for (let i = 1; i < B.length; i++) if (B[i][0] >= t) { const [t0, v0] = B[i - 1], [t1, v1] = B[i]; return v0 + (v1 - v0) * (t - t0) / (t1 - t0); } return null; };
 function instap(sim, ctx) {
   const uit = h('div', { class: 'rij verborgen' }); let beurten = 0;
-  const laatst = 2026.0; // laatste volledige jaar: eind 2025
+  const B = KOERSEN.bitcoin, laatst = B[B.length - 1][0]; // de laatste koers die we hebben (december 2026)
+  const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+  const [, lm] = KOERSEN.wereldMaand.laatsteMaand.split('-').map(Number);
+  // Wat er van € 300 werd, met meteen de winst of het verlies tegenover die € 300.
+  const regel = (wat, waarde) => {
+    const v = Math.round(300 * waarde), d = v - 300;
+    return h('span', {}, `${wat}: ${e0(v)} `, h('span', { style: { color: d >= 0 ? 'var(--juist)' : 'var(--fout)', fontWeight: 800, whiteSpace: 'nowrap' } },
+      d >= 0 ? `(+ ${e0(d)})` : `(− ${e0(-d)})`));
+  };
   const knoppen = MOMENTEN.map(([naam, t, [j, m]]) => h('button', { class: 'chip', onclick: (e) => {
     knoppen.forEach((b) => b.classList.toggle('gekozen', b === e.currentTarget));
     const b0 = btcOp(t), b1 = t + 1 <= laatst ? btcOp(t + 1) : null, bN = btcOp(laatst);
     const w0 = W[mi(j, m)], w1 = mi(j, m) + 12 < W.length ? W[mi(j, m) + 12] : null, wN = W[W.length - 1];
     const kol = (titel, s0, s1, sN) => h('div', { class: 'vakje' }, h('b', {}, titel),
-      h('span', {}, `Na 1 jaar: ${s1 ? e0(300 * s1 / s0) : 'nog geen jaar later'}`), h('span', {}, `Eind 2025: ${e0(300 * sN / s0)}`));
+      h('span', {}, 'Ingelegd: € 300'),
+      s1 ? regel('Na 1 jaar', s1 / s0) : h('span', {}, 'Na 1 jaar: nog geen jaar later'), regel('Nu', sN / s0));
     uit.replaceChildren(kol('₿ Bitcoin', b0, b1, bN), kol('🌍 Wereldaandelen', w0, w1, wN));
     uit.classList.remove('verborgen');
     if (++beurten >= 3) ctx.zeg('naPaarKeer');
   } }, naam));
-  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, '€ 300 in bitcoin en € 300 in de wereldaandelen-ETF · koersen in euro (bitcoin benaderd) · het verleden is geen belofte'),
+  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } },
+    `€ 300 in bitcoin en € 300 in de wereldaandelen-ETF · in euro (bitcoin benaderd) · ‘nu’ = december 2026 (wereldaandelen: eind ${MAANDEN[lm - 1]}) · het verleden is geen belofte`),
     h('div', { class: 'chips' }, knoppen), uit);
 }
 
