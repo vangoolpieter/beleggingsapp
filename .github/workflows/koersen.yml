@@ -1,0 +1,20 @@
+name: Koersen ophalen
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  koersen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Officiële maandstanden ophalen bij MSCI
+        run: python tools/haal_koersen.py
+      - name: Bewaren in de branch
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add tools/data
+          if ! git diff --cached --quiet; then git commit -m "Koershistoriek bijgewerkt (MSCI)" && git pull --rebase -q && git push; fi
