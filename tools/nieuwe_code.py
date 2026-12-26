@@ -3,7 +3,7 @@
 # (voor level 1: van 0, want daar staat het wiel bij de start), en geen getal komt twee keer voor.
 # Al gekraakte getallen blijven zoals ze zijn. Wie al aan de regel voldoet, krijgt niets nieuws.
 # Getallen en sleutels worden nooit getoond.
-import json, os, random, urllib.request
+import json, os, random, urllib.error, urllib.request
 
 AFSTAND = 25
 URL = os.environ['SUPABASE_URL'].rstrip('/') + '/rest/v1/code'
@@ -13,9 +13,12 @@ KOP = {'apikey': SLEUTEL, 'Content-Type': 'application/json', 'User-Agent': 'kra
 
 def vraag(methode, url, data=None):
     req = urllib.request.Request(url, method=methode, headers=KOP, data=json.dumps(data).encode() if data is not None else None)
-    with urllib.request.urlopen(req) as r:
-        tekst = r.read().decode()
-        return json.loads(tekst) if tekst else None
+    try:
+        with urllib.request.urlopen(req) as r:
+            tekst = r.read().decode()
+            return json.loads(tekst) if tekst else None
+    except urllib.error.HTTPError as e:  # de foutmelding van de server bevat geen sleutels of getallen
+        raise SystemExit(f'{methode} mislukt: {e.code} {e.read().decode()[:300]}')
 
 
 def afstand(a, b):
