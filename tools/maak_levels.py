@@ -260,7 +260,7 @@ C[13] = dict(
              2: {0: vergelijk(('✅', 'Goed teken', ['legt uit hoe iets werkt', 'vertelt ook over risico’s en kosten', 'toont ook verliezen', 'zegt wanneer hij betaald wordt']), ('🚩', 'Alarmsignaal', ['‘dit aandeel gaat zeker verdubbelen’', 'alleen winst en luxe', 'verzwijgt betalingen', '‘koop nu, samen met mij’']),
                               'Finfluencers: waar let je op?'),
                  2: kaarten([('🗨️', '‘Ik won 40% met dat aandeel’'), ('🗨️', '‘Mijn crypto verdubbelde’'), ('🗨️', '‘Ik zat er net op tijd in’'),
-                             {'icoon': '💭', 'titel': '‘Dat andere aandeel halveerde’', 'tekst': 'zegt niemand'}, {'icoon': '💭', 'titel': '‘Ik verkocht te laat’', 'tekst': 'zegt niemand'}],
+                             {'icoon': '💭', 'titel': '‘Op dat andere aandeel verloor ik 500 euro’', 'tekst': 'zegt niemand'}, {'icoon': '💭', 'titel': '‘Ik verkocht te laat’', 'tekst': 'zegt niemand'}],
                             'Op een feest', opeenvolgend=True) | {'rijen': True}}},
     sim=dict(type='fraude', sleutels={'Coach bij de start': 'start', 'Coach na bericht 1': 'na1', 'Coach na bericht 2': 'na2', 'Coach na bericht 3': 'na3'}),
     fixes=[])

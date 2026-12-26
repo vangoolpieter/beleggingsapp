@@ -635,6 +635,7 @@ GETALLEN = [
          berekening='Fraudevoorbeeld: 1,02⁵² − 1 = 180% per jaar, gegarandeerd. Dat bestaat niet.', reken=lambda: (1.02 ** 52 - 1) * 100, verwacht=180, afronding=1),
     dict(level=13, tekst='Iemand belooft je 20% winst per maand, zonder risico', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Verzonnen fraudebelofte in een vraag.'),
     dict(level=13, tekst='‘Ik won 40% met dat aandeel’', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Voorbeeld van wat mensen op een feest vertellen (verhalen over winst, nooit over verlies).'),
+    dict(level=13, tekst='‘Op dat andere aandeel verloor ik 500 euro’', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Voorbeeld van een verlies dat mensen op een feest niet vertellen (geen echt cijfer).'),
     dict(level=13, tekst='€ 300 wordt € 5', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Simulatie fraude: verzonnen voorbeeld van geld dat bij oplichters bijna helemaal verdwijnt.'),
     # ---------- Level 14 ----------
     dict(level=14, tekst='2020: in een paar weken ongeveer een derde lager, en binnen het jaar terug', soort='bron', bron=['msci-acwi-dd-2020', 'msci-maandstanden'], status='ok',
