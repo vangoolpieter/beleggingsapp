@@ -225,13 +225,13 @@ C[11] = dict(
     beelden={1: {0: vergelijk(('🏭', 'Een bedrijf', ['maakt producten', 'maakt winst, betaalt soms dividend']), ('🪙', 'Goud', ['ligt stil in een kluis', 'geen winst, geen rente']), 'Werkt het?')},
              2: {0: {'type': 'plusmin', 'titel': 'Wereldaandelen en goud in drie jaren', 'eenheid': '%',
                      'reeksen': [{'naam': 'wereldaandelen', 'kleur': 'navy'}, {'naam': 'goud', 'kleur': 'accent'}],
-                     'groepen': [{'label': '2008', 'waarden': [-38, 11]}, {'label': '2013', 'waarden': [21, -31]}, {'label': '2022', 'waarden': [-13, 6]}],
+                     'groepen': [{'label': '2008', 'waarden': [-37, 10]}, {'label': '2013', 'waarden': [21, -31]}, {'label': '2022', 'waarden': [-13, 7]}],
                      'voetnoot': 'Rendement over het hele jaar, in euro, afgerond (benadering).'}},
              3: {0: {'type': 'lijnen', 'titel': '€ 100 in goud, gekocht op de top van 1980', 'yAs': '€', 'series': [{'bron': 'goud'}], 'xLabels': ['1980', {'tekst': '2000', 'positie': 20 / 46}, '2026'], 'duur': 3000,
-                     'waarden': [{'positie': 0, 'tekst': '€ 100'}, {'positie': 20 / 46, 'tekst': '± € 32', 'onder': False}, {'positie': 45 / 46, 'tekst': '± € 470'}], 'markers': [
+                     'waarden': [{'positie': 0, 'tekst': '€ 100'}, {'positie': 20 / 46, 'tekst': '± € 32', 'onder': False}, {'positie': 45 / 46, 'tekst': '± € 510'}], 'markers': [
                      {'positie': pos(10, 47), 'label': '1980–2000', 'tekst': '1980–2000: twintig jaar na de top was goud nog ongeveer een derde waard. Wie op de top kocht, wachtte meer dan 25 jaar.'},
-                     {'positie': pos(45, 47), 'label': '2024–2026', 'tekst': '2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager.'}],
-                     'voetnoot': 'Eind 2026: ± € 340. Goudprijs, benadering op basis van jaarcijfers (in dollar, omgerekend naar € 100 aan de start).'}},
+                     {'positie': pos(45, 47), 'label': '2024–2026', 'tekst': '2024 en 2025: ± +34% en ± +48% in euro, tot een record eind januari 2026. In december 2026 in dollar ongeveer een derde lager dan dat record.'}],
+                     'voetnoot': 'December 2026: ± € 430. Goudprijs in dollar op het einde van elk jaar (LBMA), omgerekend naar € 100 aan de start.'}},
              4: {0: kaarten([('🪙', 'Goud-ETC', 'volgt de goudprijs · kleine jaarlijkse kost · schommelt ongeveer even sterk als aandelen'), ('🏦', 'Bij een bewaarder', 'echte goudstaven in een kluis')], 'Goud zonder goudstaaf')}},
     sim=dict(type='goudcrisis', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])

@@ -89,8 +89,8 @@
        {
         "label": "2008",
         "waarden": [
-         -38,
-         11
+         -37,
+         10
         ]
        },
        {
@@ -104,7 +104,7 @@
         "label": "2022",
         "waarden": [
          -13,
-         6
+         7
         ]
        }
       ],
@@ -113,7 +113,7 @@
      "coach": [
       {
        "id": "l11-b2-1",
-       "tekst": "Goud wordt vaak een veilige haven genoemd. Kijk naar 2008. De wereldbeurs daalde ongeveer 40 procent. Goud steeg dat jaar licht. Wie toen goud had, zag dat deel van zijn geld niet dalen."
+       "tekst": "Goud wordt vaak een veilige haven genoemd. Kijk naar 2008. De wereldbeurs daalde in euro ongeveer 37 procent. Goud steeg dat jaar ongeveer 10 procent. Wie toen goud had, zag dat deel van zijn geld niet dalen."
       },
       {
        "id": "l11-b2-2",
@@ -165,7 +165,7 @@
        },
        {
         "positie": 0.9782608695652174,
-        "tekst": "± € 470"
+        "tekst": "± € 510"
        }
       ],
       "markers": [
@@ -177,10 +177,10 @@
        {
         "positie": 0.978,
         "label": "2024–2026",
-        "tekst": "2024 en 2025: ± +35% en ruim +40% in euro, tot een record begin 2026. Daarna tegen het einde van 2026 meer dan een kwart lager."
+        "tekst": "2024 en 2025: ± +34% en ± +48% in euro, tot een record eind januari 2026. In december 2026 in dollar ongeveer een derde lager dan dat record."
        }
       ],
-      "voetnoot": "Eind 2026: ± € 340. Goudprijs, benadering op basis van jaarcijfers (in dollar, omgerekend naar € 100 aan de start)."
+      "voetnoot": "December 2026: ± € 430. Goudprijs in dollar op het einde van elk jaar (LBMA), omgerekend naar € 100 aan de start."
      },
      "coach": [
       {
@@ -189,7 +189,7 @@
       },
       {
        "id": "l11-b3-2",
-       "tekst": "Kijk nu naar de laatste jaren. In 2024 steeg goud in euro met ongeveer 35 procent, in 2025 met ruim 40 procent. Begin 2026 stond de prijs op een record. Daarna daalde hij weer, tegen het einde van 2026 met meer dan een kwart."
+       "tekst": "Kijk nu naar de laatste jaren. In 2024 steeg goud in euro met ongeveer 34 procent, in 2025 met ongeveer 48 procent. Eind januari 2026 stond de prijs op een record. Daarna daalde hij weer: in december 2026 stond hij in dollar ongeveer een derde lager dan dat record."
       },
       {
        "id": "l11-b3-3",

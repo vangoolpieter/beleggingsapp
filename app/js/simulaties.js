@@ -384,7 +384,7 @@ function kostenschuif(sim, ctx) {
     eind.textContent = e0(met[20]); zonder.textContent = e0(nul[20]);
     const v = nul[20] - met[20];
     tussen.textContent = v < 0.5 ? '€ 0' : `−${e0(v)}`;
-    // Met stappen van 0,1% kom je niet precies op € 500: tussen 0,7% (± € 473) en 0,8% (± € 534) is goed.
+    // Met stappen van 0,1% kom je niet precies op € 500: tussen 0,7% (± € 473) en 0,8% (± € 537) is goed.
     if (!gelukt && v >= 450 && v <= 560) {
       gelukt = true; opdracht.className = 'melding goed';
       opdracht.textContent = `Gelukt: ${e0(v)} minder, bij ${pct(kost)} kost per jaar. Precies € 500 ligt tussen 0,7% en 0,8%.`; ctx.zeg('na');
