@@ -1250,7 +1250,7 @@
   },
   {
    "nr": 9,
-   "naam": "Fraude en sociale media",
+   "naam": "Verdachte beloftes en sociale media",
    "kern": "Te mooi om waar te zijn is meestal oplichting; tips op sociale media zijn geen advies.",
    "levels": [
     13
@@ -1287,7 +1287,7 @@
       "Het betekent dat de prijs morgen stijgt"
      ],
      "juist": 0,
-     "uitleg": "Druk en haast horen bij oplichting. Een goede belegging is morgen nog goed."
+     "uitleg": "Druk en haast wijzen vaak op oplichting. Een goede belegging is morgen nog goed."
     },
     {
      "code": "T9-B4",
@@ -1362,7 +1362,7 @@
      "vraag": "Je ziet een advertentie waarin een bekende Belg een beleggingsplatform aanprijst. Wat is het meest waarschijnlijk?",
      "opties": [
       "Een betrouwbaar aanbod, want hij is bekend",
-      "Een nepadvertentie van oplichters",
+      "Waarschijnlijk een nepadvertentie van oplichters",
       "Een echte samenwerking, want hij mag zijn naam gebruiken"
      ],
      "juist": 1,
