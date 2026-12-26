@@ -14,7 +14,7 @@ Afrondingsregel voor tieners (hoogstens zo grof afronden, preciezer mag altijd):
 (kleine verschillen zoals 0,5% mogen met één cijfer na de komma); altijd 'ongeveer' of '±' als er afgerond is.
 """
 
-GERAADPLEEGD = '25 december 2026'
+GERAADPLEEGD = '25 en 26 december 2026'
 
 BRONNEN = {
     'ecb-strategie': {'naam': 'Europese Centrale Bank: strategie van het monetair beleid (doel van 2% inflatie op middellange termijn)',

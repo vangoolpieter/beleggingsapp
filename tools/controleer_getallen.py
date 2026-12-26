@@ -67,6 +67,9 @@ def markdown():
     levels = []
     for g in GETALLEN:
         if g['level'] not in levels: levels.append(g['level'])
+    levels.sort(key=lambda lv: 99 if lv == 'eindtest' else lv)
+    open_ = [g for g in GETALLEN if g.get('status') != 'ok']
+    uit[uit.index('## Bronnenlijst'):uit.index('## Bronnenlijst')] = [f'**Stand:** {len(GETALLEN)} getallen nagekeken, waarvan {len(open_)} nog met een bron te bevestigen (gemarkeerd als ‘Na te kijken’).', '']
     for lv in levels:
         uit += ['', f'## Getallen in level {lv}' if lv != 'eindtest' else '## Getallen in de eindtest', '',
                 '| In de app | Bron of berekening | Status |', '| --- | --- | --- |']
@@ -76,7 +79,7 @@ def markdown():
             bron = ('bron ' + ' en '.join(map(str, echte))) if echte else 'rekenvoorbeeld'
             uitleg = f'{uitleg} ({bron})' if uitleg else bron.capitalize()
             status = '✓' if g.get('status') == 'ok' else f"Na te kijken: {g.get('opmerking', '')}"
-            if g.get('bestand'): uitleg = f"Simulatie: {uitleg}"
+            if g.get('bestand') == 'js/simulaties.js' and not uitleg.startswith('Simulatie'): uitleg = f"Simulatie: {uitleg}"
             uit.append(f"| {g.get('toon', g['tekst'])} | {uitleg} | {status} |")
     return '\n'.join(uit)
 
