@@ -1,0 +1,386 @@
+{
+  "level": 1,
+  "titel": "Wat doet je geld op de spaarrekening?",
+  "badge": "Prijzenspeurder",
+  "badgeIcoon": "mandje",
+  "duur": 14,
+  "start": {
+    "visual": "titel-mandje",
+    "coach": [
+      {
+        "id": "l1-start-1",
+        "tekst": "Welkom bij level 1. In de kluis ligt jouw startkapitaal. Om het vrij te spelen, begin je bij iets wat je elke dag ziet: prijzen. Klaar?"
+      }
+    ]
+  },
+  "opwarmer": {
+    "coachVoor": {
+      "id": "l1-opw-1",
+      "tekst": "Eerst een vraag. Ze telt niet mee voor je score: raad gerust, ik wil weten wat jij nu denkt."
+    },
+    "vraag": "Je legt vandaag €100 in een spaarpot op je kamer. Over 10 jaar haal je het eruit. Wat kan je er dan mee kopen?",
+    "keuzes": [
+      "Meer dan nu",
+      "Evenveel als nu",
+      "Minder dan nu"
+    ],
+    "coachNa": {
+      "id": "l1-opw-2",
+      "tekst": "Hou je antwoord even vast. Over een paar minuten weet je of je gelijk had."
+    }
+  },
+  "blokjes": [
+    {
+      "titel": "Alles wordt duurder",
+      "kaarten": [
+        {
+          "visual": "mandje-teller",
+          "coach": [
+            {
+              "id": "l1-b1-1",
+              "tekst": "Stel: dit mandje met producten kost 30 euro. Kijk wat er gebeurt als de jaren voorbijgaan. Het brood is hetzelfde brood, de film duurt even lang. Toch kost het mandje elk jaar een beetje meer."
+            },
+            {
+              "id": "l1-b1-2",
+              "tekst": "Dat heet inflatie: de prijzen stijgen gemiddeld. Niet alles even snel, en soms daalt iets ook. Maar gemiddeld wordt het leven elk jaar wat duurder."
+            },
+            {
+              "id": "l1-b1-d1",
+              "tekst": "Het omgekeerde bestaat ook: deflatie. Dan dalen de prijzen gemiddeld. Dat klinkt fijn, maar het komt zelden voor, en meestal gaat het dan slecht met de economie."
+            },
+            {
+              "id": "l1-b1-dv1",
+              "verdieping": true,
+              "tekst": "Waarom zijn dalende prijzen geen goed nieuws? Als alles goedkoper wordt, stellen mensen hun aankopen uit. Bedrijven verkopen dan minder en nemen minder mensen aan. Daarom mikt de Europese Centrale Bank op ongeveer 2 procent inflatie per jaar: niet te veel, maar ook niet te weinig."
+            }
+          ]
+        },
+        {
+          "visual": "inflatie-staven",
+          "coach": [
+            {
+              "id": "l1-b1-3",
+              "tekst": "Kijk naar de laatste vijf jaar in België. In 2022 stegen de prijzen met bijna 10 procent, het hoogste sinds de jaren zeventig. Daarna ging het trager, maar het bleef stijgen. Alles samen werd het leven in vijf jaar bijna een kwart duurder: wat begin 2021 30 euro kostte, kostte eind 2025 ongeveer 37 euro."
+            },
+            {
+              "id": "l1-b1-4",
+              "tekst": "Wat je met je geld kan kopen, noemen we je koopkracht. Als het leven duurder wordt, kan je met hetzelfde bedrag minder kopen. Door inflatie verlies je dus koopkracht."
+            }
+          ]
+        }
+      ],
+      "vragen": [
+        "B2",
+        "V4"
+      ]
+    },
+    {
+      "titel": "Rente tegen inflatie",
+      "kaarten": [
+        {
+          "visual": "rente-vs-inflatie",
+          "coach": [
+            {
+              "id": "l1-b2-1",
+              "tekst": "Op een spaarrekening bij de bank krijg je rente. Je geld groeit dus ook. De vraag is: wat groeit sneller, je geld op de spaarrekening of de prijzen?"
+            },
+            {
+              "id": "l1-b2-2",
+              "tekst": "Is de rente hoger dan de inflatie, dan kan je volgend jaar iets meer kopen. Is ze lager, dan heb je wel meer euro’s, maar kan je er minder mee kopen. Je verliest dan ongemerkt koopkracht."
+            },
+            {
+              "id": "l1-b2-r1",
+              "tekst": "Het verschil tussen de rente en de inflatie heet de reële rente. Dat is wat je geld echt bijwint. Stel: je krijgt 1 procent rente en de inflatie is 3 procent. Dan is je reële rente ongeveer min 2 procent."
+            },
+            {
+              "id": "l1-b2-3",
+              "tekst": "Hoe ging dat vroeger? Sinds 1900 groeide spaargeld in België net iets trager dan de prijzen. Aandelen groeiden in die tijd veel sneller, maar die gingen ook vaak op en neer. Dat leggen we je later nog uit.",
+              "wachtVoor": true
+            }
+          ]
+        },
+        {
+          "visual": "spaarpot-terug",
+          "coach": [
+            {
+              "id": "l1-b2-5",
+              "tekst": "En je spaarpot op je kamer van daarnet? Daar krijg je zelfs geen rente. Stel: de inflatie blijft 3 procent per jaar. Dan kan je na 10 jaar met die 100 euro nog ongeveer voor 74 euro kopen."
+            }
+          ]
+        }
+      ],
+      "vragen": [
+        "B1",
+        "B3",
+        "B4",
+        "V1",
+        "V3"
+      ]
+    },
+    {
+      "titel": "Een spaardoel met een plan",
+      "kaarten": [
+        {
+          "visual": "buffer",
+          "coach": [
+            {
+              "id": "l1-b3-1",
+              "tekst": "Spaargeld heeft een duidelijke rol: het is je buffer. Geld dat je binnenkort nodig hebt, hoort op een spaarrekening, want daar daalt het bedrag niet."
+            },
+            {
+              "id": "l1-b3-4",
+              "tekst": "Naast de spaarrekening bestaan er nog spaarvormen, zoals een termijnrekening of een spaarverzekering (tak 21). Je krijgt je inleg terug, met een afgesproken rente. Met pensioensparen leg je geld opzij voor later: als spaarvorm, of via een fonds."
+            }
+          ]
+        },
+        {
+          "visual": {
+            "type": "vergelijk",
+            "titel": "Waar ligt de grens?",
+            "links": {
+              "icoon": "🏦",
+              "titel": "Sparen",
+              "regels": [
+                "een afgesproken rente",
+                "je krijgt je inleg terug"
+              ]
+            },
+            "rechts": {
+              "icoon": "📈",
+              "titel": "Beleggen",
+              "regels": [
+                "niemand belooft hoeveel",
+                "kans op meer, maar ook op verlies"
+              ]
+            }
+          },
+          "coach": [
+            {
+              "id": "l1-b3-5",
+              "tekst": "Beleggen is anders. Je steekt je geld in bedrijven, in leningen of in fondsen, en niemand kan je beloven wat dat later waard is. Je hebt kans op een hogere opbrengst, maar ook kans op verlies. Daar ligt de grens: sparen geeft zekerheid, beleggen niet."
+            },
+            {
+              "id": "l1-b3-v1",
+              "tekst": "Stel: je wil over zes maanden een laptop kopen. Een belegging kan net dan lager staan. Dat geld hoort dus op een spaarrekening."
+            }
+          ]
+        },
+        {
+          "visual": "spaardoel",
+          "coach": [
+            {
+              "id": "l1-b3-2",
+              "tekst": "Voor geld dat je binnenkort nodig hebt, helpt een spaardoel. Een goed doel heeft drie dingen: een bedrag, een datum en een plan. ‘Ik wil 300 euro voor een fiets in juni, dus ik leg elke maand 50 euro opzij.’ Zo zie je meteen of je op schema zit."
+            }
+          ]
+        },
+        {
+          "visual": {
+            "type": "kaarten",
+            "titel": "Je krijgt € 100. Waar gaat het naartoe?",
+            "kolommen": 2,
+            "opeenvolgend": true,
+            "items": [
+              {
+                "icoon": "🍟",
+                "titel": "Uitgeven",
+                "tekst": "iets leuks, nu"
+              },
+              {
+                "icoon": "🚲",
+                "titel": "Spaardoel",
+                "tekst": "iets wat je binnenkort wil kopen"
+              },
+              {
+                "icoon": "🛟",
+                "titel": "Buffer",
+                "tekst": "voor onverwachte kosten"
+              },
+              {
+                "icoon": "🌱",
+                "titel": "Lang missen",
+                "tekst": "enkel dit deel kan je beleggen",
+                "accent": true
+              }
+            ]
+          },
+          "coach": [
+            {
+              "id": "l1-b3-6",
+              "tekst": "Nu kan je alles samenleggen. Stel: je krijgt 100 euro, van je zakgeld, je verjaardag of een studentenjob. Een deel geef je misschien uit. Een deel gaat naar een spaardoel, zoals die fiets. En een deel hou je als buffer, voor onverwachte kosten."
+            },
+            {
+              "id": "l1-b3-7",
+              "tekst": "Blijft er dan nog geld over dat je vele jaren kan missen? Enkel dat deel komt in aanmerking om te beleggen. Hoeveel dat is, verschilt voor iedereen. Het kan ook nul zijn."
+            }
+          ]
+        }
+      ],
+      "vragen": [
+        "V5",
+        "B5",
+        "V2"
+      ]
+    }
+  ],
+  "simulatie": {
+    "titel": "De nieuwe gsm",
+    "visual": "simulatie-gsm",
+    "coach": {
+      "start": {
+        "id": "l1-sim-1",
+        "tekst": "Nu mag jij spelen. Stel: een nieuwe gsm kost vandaag 750 euro, en je hebt precies 750 euro op je spaarrekening. Vandaag kan je hem dus kopen. Maar wat als je wacht? Je spaargeld groeit door de rente. De gsm wordt duurder door de inflatie. Zet de spaarrente en de inflatie zoals je wil. Kan je de gsm volgend jaar nog kopen? En als je langer wacht? Schuif dan met de jaren."
+      },
+      "uitleg": {
+        "id": "l1-sim-8",
+        "tekst": "Kijk bovenaan wat er gebeurt. Is de spaarrente lager dan de inflatie, dan kom je tekort: je spaargeld groeit, maar de prijs groeit sneller. Zijn ze even hoog, dan kan je de gsm net nog kopen. Alleen als de rente hoger is dan de inflatie, hou je geld over."
+      },
+      "uitleg2": {
+        "id": "l1-sim-9",
+        "tekst": "Zet de inflatie ook eens op 10 procent: in 2022 stegen de prijzen in België bijna zo snel."
+      },
+      "afronden": {
+        "id": "l1-sim-5",
+        "tekst": "Onthoud vooral dit: er kunnen meer euro’s op je spaarrekening staan, en toch kan je er minder mee kopen. Dat gebeurt als de inflatie hoger is dan je spaarrente. De prijzen stijgen dan sneller dan je spaargeld groeit."
+      }
+    },
+    "type": "gsm"
+  },
+  "afsluiting": {
+    "coach": {
+      "id": "l1-einde-1",
+      "tekst": "Level 1 is klaar. Je weet nu waarom geld niet gewoon kan blijven liggen. Tijd voor het eerste getal van de code."
+    }
+  },
+  "kraken": {
+    "voorGetal": {
+      "id": "l1-kraak-1",
+      "tekst": "Level 1 is binnen. Het eerste getal van de code is"
+    },
+    "naGetal": {
+      "id": "l1-kraak-2",
+      "tekst": "Draai het in op het wiel. In het slot van de kluis zitten 16 schijven, zoals bij een echte kluis. Elk juist getal zet er één op zijn plaats, en op de deur gaat dan een lampje branden. Staan ze allemaal goed, dan kan de kluis met de sleutel open."
+    },
+    "titel": "Getal ontcijferd! De eerste schijf zit op zijn plaats.",
+    "naKlik": {
+      "id": "l1-kraak-3",
+      "tekst": "Nog 15 schijven, dan kan de sleutel erin. Ga je verder, of neem je eerst een pauze?"
+    }
+  },
+  "vragen": {
+    "B1": {
+      "vraag": "Je hebt €100 op een spaarrekening met 1% rente. De prijzen stijgen dit jaar met 3%. Wat kan je na een jaar kopen?",
+      "opties": [
+        "Minder dan vandaag",
+        "Meer dan vandaag, want je kreeg rente",
+        "Evenveel, want de rente vangt het op"
+      ],
+      "juist": 0,
+      "uitleg": "Je hebt nu €101, maar wat vorig jaar €100 kostte, kost nu €103."
+    },
+    "B2": {
+      "vraag": "Wat betekent inflatie?",
+      "opties": [
+        "Dat de spaarrente gemiddeld stijgt",
+        "Dat de prijs van één product sterk stijgt",
+        "Dat de prijzen gemiddeld stijgen"
+      ],
+      "juist": 2,
+      "uitleg": "Inflatie meet hoeveel duurder dingen gemiddeld worden. Daardoor kan je met hetzelfde bedrag minder kopen."
+    },
+    "B3": {
+      "vraag": "Je spaarrente is 3% en de prijzen stijgen 2%. Wat gebeurt er met wat je kan kopen?",
+      "opties": [
+        "Je kan iets minder kopen, want er is inflatie",
+        "Je kan iets meer kopen dan vandaag",
+        "Je kan precies evenveel kopen als vandaag"
+      ],
+      "juist": 1,
+      "uitleg": "Als de rente hoger is dan de inflatie, groeit je koopkracht. Spaargeld verliest dus niet altijd waarde, maar het groeit wel traag."
+    },
+    "B4": {
+      "vraag": "Wat gebeurt er meestal met geld dat je heel lang als cash laat staan?",
+      "opties": [
+        "Je kan er meer mee kopen, door de rente",
+        "Je kan er minder mee kopen, door de inflatie",
+        "Je kan er evenveel mee kopen, want het bedrag blijft gelijk"
+      ],
+      "juist": 1,
+      "uitleg": "Spaargeld groeit traag. In België bleef het sinds 1900 gemiddeld net onder de inflatie, terwijl aandelen veel sneller groeiden."
+    },
+    "B5": {
+      "vraag": "Welk is het beste spaardoel?",
+      "opties": [
+        "‘Zoveel mogelijk sparen, zo snel mogelijk’",
+        "‘Elke maand sparen wat er overblijft’",
+        "‘€750 voor een nieuwe gsm over 10 maanden: €75 per maand’"
+      ],
+      "juist": 2,
+      "uitleg": "Een goed doel heeft een bedrag, een datum en een plan. 10 maanden lang €75 opzij leggen, geeft precies €750. Zo weet je of je op schema zit."
+    },
+    "V1": {
+      "vraag": "Je spaarrente is 2,5%, de inflatie 3%. Wat is je reële rente ongeveer?",
+      "opties": [
+        "Ongeveer +0,5%",
+        "Ongeveer −0,5%",
+        "Ongeveer +2,5%"
+      ],
+      "juist": 1,
+      "uitleg": "Reële rente is ongeveer rente min inflatie. Je geld groeit, maar je kan er minder mee kopen."
+    },
+    "V2": {
+      "vraag": "Je wil over 6 maanden €400 hebben voor een laptop. Waar zet je dat geld het best?",
+      "opties": [
+        "In aandelen, want die brengen op lange termijn meer op",
+        "In aandelen, want die stijgen op 6 maanden altijd",
+        "Op een spaarrekening, want je hebt het snel nodig"
+      ],
+      "juist": 2,
+      "uitleg": "Geld dat je binnen korte tijd nodig hebt, beleg je niet. Op lange termijn brachten aandelen meer op, maar op 6 maanden kunnen ze 20% of meer dalen."
+    },
+    "V3": {
+      "vraag": "Hoe snel groeide spaargeld gemiddeld sinds 1900, met de rente erbij?",
+      "opties": [
+        "Sneller dan aandelen, en met minder schommelingen",
+        "Ongeveer even snel als de prijzen, maar veel trager dan aandelen",
+        "Ongeveer even snel als aandelen, maar met minder schommelingen"
+      ],
+      "juist": 1,
+      "uitleg": "Spaargeld groeit door de rente. In België was dat sinds 1900 gemiddeld iets minder dan de inflatie, wereldwijd iets meer. Aandelen groeiden veel sneller, maar gingen ook vaak op en neer."
+    },
+    "V4": {
+      "vraag": "Wat betekent deflatie?",
+      "opties": [
+        "Dat de prijzen nog stijgen, maar trager dan vorig jaar",
+        "Dat de prijzen gemiddeld dalen",
+        "Dat het geld op je rekening minder wordt"
+      ],
+      "juist": 1,
+      "uitleg": "Bij deflatie dalen de prijzen gemiddeld. Stijgen ze gewoon trager dan vorig jaar, dan is er nog altijd inflatie, alleen minder."
+    },
+    "V5": {
+      "vraag": "Wat is het grote verschil tussen sparen en beleggen?",
+      "opties": [
+        "Met beleggen verdien je altijd meer dan met sparen",
+        "Bij beleggen weet je niet hoeveel je terugkrijgt",
+        "Sparen is voor kinderen, beleggen voor volwassenen"
+      ],
+      "juist": 1,
+      "uitleg": "Bij een spaarvorm krijg je je inleg terug, met de afgesproken rente. Bij beleggen kan je meer verdienen, maar ook geld verliezen."
+    }
+  },
+  "algemeen": {
+    "vragenIntro": {
+      "id": "alg-vragen-1",
+      "tekst": "Eens kijken of je alles goed onthouden hebt."
+    },
+    "herhaling": {
+      "id": "alg-herh-1",
+      "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+    },
+    "herkansing": {
+      "id": "alg-herk-1",
+      "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+    }
+  }
+}

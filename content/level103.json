@@ -1,0 +1,343 @@
+{
+ "level": 103,
+ "bonus": true,
+ "sleutel": "beleggers",
+ "titel": "Bekende beleggers",
+ "badge": "Beleggerskenner",
+ "badgeIcoon": "📚",
+ "duur": 16,
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "📚",
+   "titel": "Bekende beleggers",
+   "tekst": "Graham · Buffett · Bogle · Lynch · Burry"
+  },
+  "coach": [
+   {
+    "id": "l103-start-1",
+    "tekst": "Dit is een bonuslevel. In het nieuws en op sociale media vallen vaak dezelfde namen van bekende beleggers. Vandaag maak je kennis met vijf van hen, en met wat je van elk kan leren."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l103-terug-1",
+  "tekst": "Eerst een paar vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Benjamin Graham en Mister Market",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "emoji",
+      "icoon": "📘",
+      "titel": "Benjamin Graham",
+      "tekst": "De intelligente belegger, 1949"
+     },
+     "coach": [
+      {
+       "id": "l103-b1-1",
+       "tekst": "Benjamin Graham was een Amerikaanse belegger en leraar. In 1949 schreef hij een boek dat nog altijd gelezen wordt: De intelligente belegger. Hij gaf de beurs een gezicht: Mister Market."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "😄",
+       "titel": "Mister Market is vrolijk",
+       "regels": [
+        "hij roept een hoge prijs"
+       ]
+      },
+      "rechts": {
+       "icoon": "😟",
+       "titel": "Mister Market is bang",
+       "regels": [
+        "hij roept een lage prijs"
+       ]
+      },
+      "titel": "Mister Market belt aan",
+      "voetnoot": "Jij kiest zelf: kopen, verkopen of niets doen."
+     },
+     "coach": [
+      {
+       "id": "l103-b1-2",
+       "tekst": "Stel je een buurman voor die elke dag aanbelt en een prijs roept voor jouw aandeel. Op goede dagen is hij uitgelaten en roept hij te veel. Op slechte dagen is hij bang en roept hij te weinig. Jij hoeft niet te doen wat hij zegt. Je mag zijn humeur negeren."
+      },
+      {
+       "id": "l103-b1-3",
+       "tekst": "Dat leerde je al: laat je niet meeslepen door de stemming van de beurs. Graham staat ook bekend als de vader van het waardebeleggen: aandelen zoeken die volgens jou te goedkoop zijn."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1"
+   ]
+  },
+  {
+   "titel": "Warren Buffett en de weddenschap",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "emoji",
+      "icoon": "🏢",
+      "titel": "Warren Buffett",
+      "tekst": "leerling van Graham, houdt bedrijven heel lang"
+     },
+     "coach": [
+      {
+       "id": "l103-b2-1",
+       "tekst": "Warren Buffett was een leerling van Graham, en werd een van de bekendste beleggers ter wereld. Hij koopt al tientallen jaren hele bedrijven en grote stukken van bedrijven, en houdt ze meestal heel lang."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "📊",
+       "titel": "Een goedkoop indexfonds",
+       "regels": [
+        "volgt de S&P 500",
+        "± 7% per jaar"
+       ],
+       "accent": true
+      },
+      "rechts": {
+       "icoon": "🎩",
+       "titel": "Vijf dure fondsen van fondsen",
+       "regels": [
+        "gekozen door een prof",
+        "± 2% per jaar"
+       ]
+      },
+      "titel": "De weddenschap, 2008 tot 2017",
+      "voetnoot": "Na alle kosten. Het verleden is geen garantie voor de toekomst."
+     },
+     "coach": [
+      {
+       "id": "l103-b2-2",
+       "tekst": "Toch sloot hij eind 2007 een opvallende weddenschap. Hij wedde dat een gewoon, goedkoop indexfonds op de S&P 500 het over 10 jaar beter zou doen dan een selectie van dure fondsen, gekozen door een professionele belegger."
+      },
+      {
+       "id": "l103-b2-3",
+       "tekst": "Na 10 jaar won hij ruim. Het indexfonds groeide ongeveer 7 procent per jaar, de dure fondsen ongeveer 2 procent. Het verschil kwam vooral van de kosten. Dat herken je: kleine kosten worden over de jaren groot."
+      },
+      {
+       "id": "l103-b2-4",
+       "tekst": "Buffett zelf koos wel losse bedrijven, en deed dat jarenlang beter dan de markt. Maar voor de meeste mensen raadde hij een goedkoop indexfonds aan. Hij is dus een uitzondering die zelf zegt dat de meeste mensen beter geen uitzondering proberen te zijn.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2"
+   ]
+  },
+  {
+   "titel": "John Bogle en het indexfonds",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "📅",
+        "titel": "1976",
+        "tekst": "het eerste indexfonds voor gewone beleggers"
+       },
+       {
+        "icoon": "🎯",
+        "titel": "Het doel",
+        "tekst": "150 miljoen dollar"
+       },
+       {
+        "icoon": "💧",
+        "titel": "Opgehaald",
+        "tekst": "11 miljoen dollar"
+       },
+       {
+        "icoon": "😂",
+        "titel": "De bijnaam",
+        "tekst": "Bogle’s Folly"
+       }
+      ],
+      "titel": "John Bogle",
+      "kolommen": 2,
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l103-b3-1",
+       "tekst": "John Bogle richtte het bedrijf Vanguard op. In 1976 startte hij het eerste indexfonds dat gewone mensen konden kopen. Het volgde gewoon de S&P 500, zonder aandelen te kiezen."
+      },
+      {
+       "id": "l103-b3-2",
+       "tekst": "Veel mensen lachten ermee. Ze noemden het Bogle’s Folly, de dwaasheid van Bogle. Hij hoopte op 150 miljoen dollar en haalde maar 11 miljoen op. Vandaag beleggen miljoenen mensen in indexfondsen en ETF’s. Ook een wereldaandelen-ETF bouwt voort op zijn idee: de hele markt kopen, aan lage kosten."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B3"
+   ]
+  },
+  {
+   "titel": "Peter Lynch en Michael Burry",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "emoji",
+      "icoon": "🛒",
+      "titel": "Peter Lynch",
+      "tekst": "1977 tot 1990: gemiddeld ± 29% per jaar"
+     },
+     "coach": [
+      {
+       "id": "l103-b4-1",
+       "tekst": "Peter Lynch beheerde van 1977 tot 1990 een groot Amerikaans beleggingsfonds. Zijn fonds groeide gemiddeld ongeveer 29 procent per jaar, ongeveer dubbel zo snel als de S&P 500. Zijn bekendste raad: beleg in wat je kent, en begrijp het bedrijf achter het aandeel."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "emoji",
+      "icoon": "🏠",
+      "titel": "Michael Burry",
+      "tekst": "zag de crisis van 2008 vroeg aankomen"
+     },
+     "coach": [
+      {
+       "id": "l103-b4-2",
+       "tekst": "Michael Burry zag al rond 2005 dat de Amerikaanse huizenmarkt op leningen draaide die veel mensen niet konden terugbetalen. Hij wedde erop dat het zou mislopen. Jarenlang leek hij ongelijk te hebben, en zijn beleggers werden boos. Pas in 2007 en 2008 kreeg hij gelijk, in de grote financiële crisis. Er werd later een film over gemaakt: The Big Short."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🔍",
+        "titel": "Lynch",
+        "tekst": "begrijp waarin je belegt"
+       },
+       {
+        "icoon": "⏳",
+        "titel": "Burry",
+        "tekst": "gelijk hebben vraagt geduld"
+       }
+      ],
+      "titel": "Wat leren ze ons?"
+     },
+     "coach": [
+      {
+       "id": "l103-b4-3",
+       "tekst": "Wat leren ze ons? Lynch: begrijp waarin je belegt. Burry: gelijk hebben is niet genoeg, je moet het ook kunnen volhouden. En bij allebei: zulke resultaten zijn zeldzaam. Daarom kent iedereen hun namen."
+      },
+      {
+       "id": "l103-b4-4",
+       "tekst": "Een latere berekening toonde dat de gemiddelde belegger in het fonds van Lynch van 1981 tot 1990 ongeveer 13 procent per jaar haalde, terwijl het fonds zelf ongeveer 22 procent haalde. Ze stapten in na goede jaren en verkochten na slechte. Een goed fonds helpt dus weinig als je zelf op het verkeerde moment in- en uitstapt."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B4",
+    "V1"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "Wie zei het?",
+  "type": "wieZeiHet",
+  "coach": {
+   "start": {
+    "id": "l103-sim-1",
+    "tekst": "Nu jij. Welke les hoort bij wie?"
+   },
+   "na": {
+    "id": "l103-sim-2",
+    "tekst": "Zie je het? Ze zijn het niet altijd eens. Lynch en Buffett kozen zelf bedrijven, Bogle koos de hele markt. Toch komen een paar ideeën telkens terug: lage kosten, geduld, en je niet laten meeslepen."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l103-einde-1",
+   "tekst": "Het bonuslevel is klaar. Je kent nu vijf bekende beleggers. Hoor je hun naam in het nieuws, dan weet je waarvoor ze bekend zijn, en wat je van hen kan leren."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Benjamin Graham vergeleek de beurs met Mister Market, een buurman met wisselend humeur. Wat bedoelde hij?",
+   "opties": [
+    "Dat je altijd moet verkopen als Mister Market een hoge prijs roept",
+    "Dat je niet moet meegaan met de stemming van de beurs",
+    "Dat je de beurs elke dag moet volgen om niets te missen"
+   ],
+   "juist": 1,
+   "uitleg": "De prijs op de beurs hangt soms af van het humeur van beleggers. Je mag dat humeur negeren en bij je eigen plan blijven."
+  },
+  "B2": {
+   "vraag": "Warren Buffett wedde in 2007 dat een goedkoop indexfonds het 10 jaar lang beter zou doen dan dure fondsen gekozen door een prof. Wat gebeurde er?",
+   "opties": [
+    "De dure fondsen wonnen, want profs kiezen beter",
+    "Ze deden het ongeveer even goed",
+    "Het indexfonds won ruim, vooral door de lagere kosten"
+   ],
+   "juist": 2,
+   "uitleg": "Het indexfonds groeide ongeveer 7% per jaar, de dure fondsen ongeveer 2%."
+  },
+  "B3": {
+   "vraag": "Waarvoor is John Bogle bekend?",
+   "opties": [
+    "Hij startte in 1976 het eerste indexfonds voor gewone beleggers",
+    "Hij voorspelde de financiële crisis van 2008",
+    "Hij was de bekendste aandelenkiezer van de jaren 80"
+   ],
+   "juist": 0,
+   "uitleg": "In het begin lachten veel mensen ermee. Vandaag beleggen miljoenen mensen in indexfondsen en ETF’s."
+  },
+  "B4": {
+   "vraag": "Michael Burry zag de financiële crisis van 2008 al jaren vooraf aankomen. Wat leert zijn verhaal?",
+   "opties": [
+    "Dat je een crisis altijd op tijd kan zien als je goed oplet",
+    "Dat gelijk hebben niet genoeg is: je moet het ook kunnen volhouden",
+    "Dat je best elk jaar een grote crisis verwacht"
+   ],
+   "juist": 1,
+   "uitleg": "Jarenlang leek hij ongelijk te hebben, en zijn beleggers werden boos. Wie te vroeg is, moet dat kunnen uitzitten."
+  },
+  "V1": {
+   "vraag": "Een fonds groeit gemiddeld sterk. Toch verdienen veel beleggers in dat fonds veel minder. Hoe kan dat?",
+   "opties": [
+    "Omdat het fonds hen minder rente uitbetaalt dan het zelf krijgt",
+    "Omdat ze instapten na goede jaren en verkochten na slechte",
+    "Omdat het fonds hun geld pas na 10 jaar belegt"
+   ],
+   "juist": 1,
+   "uitleg": "Wie op het verkeerde moment in- en uitstapt, mist een deel van de groei, ook in een goed fonds."
+  }
+ },
+ "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

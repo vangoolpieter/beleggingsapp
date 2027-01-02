@@ -1,0 +1,477 @@
+{
+ "level": 102,
+ "bonus": true,
+ "sleutel": "aandelen",
+ "titel": "Zelf aandelen kiezen?",
+ "badge": "Aandelenspeurder",
+ "badgeIcoon": "🔍",
+ "duur": 17,
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🔍",
+   "titel": "Zelf aandelen kiezen?",
+   "tekst": "twintig bedrijfjes, jij kiest er vijf"
+  },
+  "coach": [
+   {
+    "id": "l102-start-1",
+    "tekst": "Dit is een bonuslevel. Je kent nu de basis van beleggen, met één ETF die de hele markt volgt. Maar veel mensen kiezen liever zelf aandelen. Dat heet stockpicking. Vandaag zie je hoe dat werkt, en waarom het moeilijker is dan het lijkt."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l102-terug-1",
+  "tekst": "Eerst een paar vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "De cijfers van een bedrijf",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "⚖️",
+       "titel": "De balans",
+       "regels": [
+        "wat het bedrijf bezit",
+        "betaald met eigen geld of schulden"
+       ]
+      },
+      "rechts": {
+       "icoon": "🧾",
+       "titel": "De resultatenrekening",
+       "regels": [
+        "omzet min kosten",
+        "is de winst"
+       ]
+      },
+      "titel": "Het jaarverslag"
+     },
+     "coach": [
+      {
+       "id": "l102-b1-1",
+       "tekst": "Wie zelf aandelen kiest, kijkt naar het jaarverslag van een bedrijf. De balans toont wat het bedrijf bezit, en of dat betaald is met eigen geld of met schulden. De resultatenrekening toont hoe het jaar liep: wat het verkocht, wat het kostte, en wat er overbleef als winst."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "lijst",
+      "titel": "Koers-winstverhouding (K/W)",
+      "regels": [
+       {
+        "label": "Koers van één aandeel",
+        "waarde": "€ 20"
+       },
+       {
+        "label": "Winst per aandeel",
+        "waarde": "€ 1"
+       }
+      ],
+      "totaal": {
+       "label": "K/W: 20 ÷ 1",
+       "waarde": "20"
+      },
+      "voetnoot": "De hele wereldbeurs: rond 20 (eind 2026)."
+     },
+     "coach": [
+      {
+       "id": "l102-b1-2",
+       "tekst": "Om bedrijven te vergelijken, gebruiken beleggers kengetallen. De bekendste is de koers-winstverhouding, kort K/W: de koers gedeeld door de winst per aandeel. Kost een aandeel van De Gouden Friet 20 euro en maakt het 1 euro winst per aandeel, dan is de K/W 20. Je betaalt dus 20 keer de winst van één jaar. Voor de hele wereldbeurs lag die eind 2026 rond 20."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "lijst",
+      "titel": "Dividendrendement",
+      "regels": [
+       {
+        "label": "Dividend per jaar",
+        "waarde": "€ 0,60"
+       },
+       {
+        "label": "Koers van één aandeel",
+        "waarde": "€ 20"
+       }
+      ],
+      "totaal": {
+       "label": "0,60 ÷ 20",
+       "waarde": "3%"
+      }
+     },
+     "coach": [
+      {
+       "id": "l102-b1-3",
+       "tekst": "Een tweede is het dividendrendement: het dividend gedeeld door de koers. 60 cent dividend op een aandeel van 20 euro is 3 procent."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "V1"
+   ]
+  },
+  {
+   "titel": "Wat is een aandeel waard?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "stroom",
+      "titel": "Wat is een aandeel waard?",
+      "stappen": [
+       {
+        "icoon": "🪙",
+        "titel": "Winst volgend jaar",
+        "tekst": "telt het meest"
+       },
+       {
+        "icoon": "🪙",
+        "titel": "Over 10 jaar",
+        "tekst": "telt minder"
+       },
+       {
+        "icoon": "🌫️",
+        "titel": "Over 30 jaar",
+        "tekst": "onzeker"
+       },
+       {
+        "icoon": "🏺",
+        "titel": "Alles samen",
+        "tekst": "wat het aandeel waard is",
+        "accent": true
+       }
+      ]
+     },
+     "coach": [
+      {
+       "id": "l102-b2-1",
+       "tekst": "Met een aandeel koop je een stukje van alle winst die het bedrijf in de toekomst zal maken. Een aandeel is dus waard wat die toekomstige winsten samen waard zijn. Hoe verder weg, hoe minder ze tellen, want ze zijn onzekerder."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🅰️",
+       "titel": "Bedrijf A",
+       "regels": [
+        "30 keer de winst"
+       ]
+      },
+      "rechts": {
+       "icoon": "🅱️",
+       "titel": "Bedrijf B",
+       "regels": [
+        "15 keer de winst"
+       ]
+      },
+      "titel": "Vergelijken",
+      "voetnoot": "Groeit A sneller? Heeft het minder schulden?"
+     },
+     "coach": [
+      {
+       "id": "l102-b2-2",
+       "tekst": "Omdat niemand de toekomst kent, vergelijken beleggers vaak. Kost een bedrijf 30 keer zijn winst en een gelijkaardig bedrijf 15 keer, dan vragen ze zich af waarom. Groeit het sneller? Heeft het minder schulden?"
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "emoji",
+      "icoon": "⚖️",
+      "titel": "Jouw schatting tegenover de koers",
+      "tekst": "De koers is de schatting van alle kopers en verkopers samen."
+     },
+     "coach": [
+      {
+       "id": "l102-b2-3",
+       "tekst": "Een goed bedrijf is dus niet altijd een goed aandeel: ook een prima bedrijf kan te duur zijn. En de koers is zelf een schatting, die van alle kopers en verkopers samen."
+      },
+      {
+       "id": "l102-b2-4",
+       "tekst": "Analisten maken soms een kasstroommodel: ze schatten het geld dat een bedrijf de komende jaren oplevert, en rekenen dat terug naar vandaag. Een klein verschil in de geschatte groei geeft al een heel andere uitkomst. Daarom komen twee analisten vaak op heel andere bedragen uit.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2",
+    "V2"
+   ],
+   "verdieping": [
+    "V2"
+   ]
+  },
+  {
+   "titel": "Groei, waarde of dividend?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🌱",
+        "titel": "Groei",
+        "tekst": "snel groeiende bedrijven, hoge K/W"
+       },
+       {
+        "icoon": "🔍",
+        "titel": "Waarde",
+        "tekst": "te goedkoop volgens de belegger, lage K/W"
+       },
+       {
+        "icoon": "🚰",
+        "titel": "Dividend",
+        "tekst": "stabiele bedrijven, elk jaar dividend"
+       }
+      ],
+      "titel": "Drie stijlen",
+      "opeenvolgend": true,
+      "voetnoot": "Geen enkele stijl wint altijd."
+     },
+     "coach": [
+      {
+       "id": "l102-b3-1",
+       "tekst": "Aandelenkiezers volgen vaak een stijl. Groeibeleggers zoeken bedrijven die snel groeien, en betalen daar een hoge K/W voor. Waardebeleggers zoeken bedrijven die volgens hen te goedkoop zijn. Dividendbeleggers kiezen stabiele bedrijven die elk jaar dividend uitkeren."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "📈",
+       "titel": "Voor het dividend",
+       "regels": [
+        "aandeel € 20",
+        "op je rekening € 0"
+       ]
+      },
+      "rechts": {
+       "icoon": "💶",
+       "titel": "Na het dividend",
+       "regels": [
+        "aandeel ± € 19,40",
+        "op je rekening € 0,60, min 30% roerende voorheffing"
+       ]
+      },
+      "titel": "Een dividend is geen extra geld",
+      "voetnoot": "Rekenvoorbeeld."
+     },
+     "coach": [
+      {
+       "id": "l102-b3-2",
+       "tekst": "Een dividend is geen extra geld: op de dag van de uitbetaling zakt de koers meestal ongeveer met dat bedrag. En in België gaat er 30 procent roerende voorheffing af, dat zag je al. Welke stijl het best werkt, wisselt. Een wereldaandelen-ETF heeft ze allemaal."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B3"
+   ]
+  },
+  {
+   "titel": "Waarom is het moeilijk?",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "📰",
+        "titel": "Wat iedereen weet",
+        "tekst": "zit al in de koers"
+       },
+       {
+        "icoon": "⭐",
+        "titel": "Weinig steraandelen",
+        "tekst": "± 4 op 100 maakten alle meerwinst"
+       },
+       {
+        "icoon": "🧑‍💼",
+        "titel": "Ook profs",
+        "tekst": "± 9 op 10 deden het minder goed dan hun index"
+       }
+      ],
+      "titel": "Waarom is het moeilijk?",
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l102-b4-1",
+       "tekst": "Wat jij over een bedrijf weet, weten duizenden anderen ook. Dat zit al in de koers. Je moet dus iets zien wat de rest niet ziet."
+      },
+      {
+       "id": "l102-b4-2",
+       "tekst": "Je zag al dat ongeveer 4 op de 100 Amerikaanse aandelen samen zorgden voor alles wat de beurs méér opbracht dan spaargeld. En dat ongeveer 9 op de 10 professionele fondsen het over 15 jaar minder goed deden dan hun index."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "lijst",
+      "titel": "Beurstaks op een aankoop van € 300",
+      "regels": [
+       {
+        "label": "Los aandeel (0,35%)",
+        "waarde": "€ 1,05"
+       },
+       {
+        "label": "De meeste ETF’s (0,12%)",
+        "waarde": "€ 0,36"
+       }
+      ]
+     },
+     "coach": [
+      {
+       "id": "l102-b4-3",
+       "tekst": "Daarbij betaal je in België 0,35 procent beurstaks op losse aandelen, meer dan bij de meeste ETF’s. En met een paar aandelen ben je weinig gespreid: één tegenvaller voel je meteen."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B4"
+   ]
+  },
+  {
+   "titel": "Meme stocks",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "emoji",
+      "icoon": "🚀",
+      "titel": "GameStop, januari 2021",
+      "tekst": "op een bepaald moment ± 1.600% hoger, begin februari weer diep gezakt"
+     },
+     "coach": [
+      {
+       "id": "l102-b5-1",
+       "tekst": "Soms gaat een aandeel viraal op sociale media: een meme stock. In januari 2021 spraken duizenden mensen op een forum af om aandelen van GameStop te kopen, een Amerikaanse winkelketen in videogames. De koers steeg op een bepaald moment met ongeveer 1.600 procent, en zakte begin februari weer diep. Wie op de top kocht, verloor het grootste deel van zijn geld."
+      },
+      {
+       "id": "l102-b5-2",
+       "tekst": "Bij een meme stock beweegt de prijs niet door hoe het bedrijf het doet, maar door hoeveel mensen tegelijk kopen. Dat ken je: FOMO. En op sociale media zie je vooral wie won, zelden wie verloor."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B5"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "Kies je eigen vijf",
+  "type": "kiesVijf",
+  "coach": {
+   "start": {
+    "id": "l102-sim-1",
+    "tekst": "Nu jij. Kies vijf bedrijfjes waarvan jij denkt dat ze het goed zullen doen."
+   },
+   "naPaarKeer": {
+    "id": "l102-sim-2",
+    "tekst": "Soms won jij, vaak won “alle twintig samen”. Wie alles heeft, heeft zeker ook de paar steraandelen. Wie vijf kiest, moet ze juist raden."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l102-einde-1",
+   "tekst": "Het bonuslevel is klaar. Je weet nu waar aandelenkiezers naar kijken, hoe ze schatten wat een aandeel waard is, en waarom het zo moeilijk is om zo de markt te verslaan."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Een aandeel kost €30. Het bedrijf maakt €2 winst per aandeel. Wat is de koers-winstverhouding (K/W)?",
+   "opties": [
+    "60",
+    "15",
+    "2"
+   ],
+   "juist": 1,
+   "uitleg": "Je deelt de koers door de winst per aandeel: 30 ÷ 2 = 15. Je betaalt dus 15 keer de winst van één jaar."
+  },
+  "B2": {
+   "vraag": "Wat bepaalt vooral wat een aandeel waard is?",
+   "opties": [
+    "Hoeveel het bedrijf vorig jaar verkocht",
+    "Hoeveel mensen het bedrijf kennen",
+    "Hoeveel winst het bedrijf in de toekomst zal maken"
+   ],
+   "juist": 2,
+   "uitleg": "Met een aandeel koop je een stukje van alle toekomstige winst. Omdat niemand de toekomst kent, schat iedereen dat anders. De koers is de schatting van alle kopers en verkopers samen."
+  },
+  "B3": {
+   "vraag": "Wat zoekt een dividendbelegger vooral?",
+   "opties": [
+    "Jonge bedrijven die snel groeien en hun winst opnieuw investeren",
+    "Stabiele bedrijven die elk jaar een deel van hun winst uitkeren",
+    "Aandelen die viraal gaan op sociale media"
+   ],
+   "juist": 1,
+   "uitleg": "Snelgroeiende bedrijven zoeken past bij een groeibelegger. Waardebeleggers zoeken bedrijven die volgens hen te goedkoop zijn. Geen enkele stijl wint altijd."
+  },
+  "B4": {
+   "vraag": "Waarom is het moeilijk om met zelfgekozen aandelen de markt te verslaan?",
+   "opties": [
+    "Omdat losse aandelen alleen door profs gekocht mogen worden",
+    "Omdat wat jij weet al in de koers zit, en weinig aandelen de hele winst maken",
+    "Omdat losse aandelen nooit dividend uitkeren"
+   ],
+   "juist": 1,
+   "uitleg": "Duizenden beleggers kijken naar dezelfde cijfers. En ongeveer 4 op de 100 aandelen zorgden voor alles wat de beurs méér opbracht dan spaargeld: wie maar een paar kiest, mist die vaak."
+  },
+  "B5": {
+   "vraag": "Wat is een meme stock?",
+   "opties": [
+    "Een aandeel van een bedrijf dat memes maakt",
+    "Een aandeel dat al 100 jaar op de beurs staat",
+    "Een aandeel dat stijgt omdat het viraal gaat op sociale media"
+   ],
+   "juist": 2,
+   "uitleg": "De prijs stijgt dan door hoeveel mensen tegelijk kopen, niet door hoe het bedrijf het doet. GameStop steeg zo in januari 2021 en zakte begin februari weer diep."
+  },
+  "V1": {
+   "vraag": "Wat zie je op de balans van een bedrijf?",
+   "opties": [
+    "Hoeveel het bedrijf dit jaar verkocht en verdiende",
+    "Wat het bedrijf bezit, en of dat betaald is met eigen geld of met schulden",
+    "Hoeveel de koers dit jaar steeg of daalde"
+   ],
+   "juist": 1,
+   "uitleg": "De balans is een foto op één dag. Omzet en winst van het hele jaar staan in de resultatenrekening."
+  },
+  "V2": {
+   "vraag": "Twee analisten schatten de waarde van hetzelfde aandeel. De ene komt op €40, de andere op €70. Hoe kan dat?",
+   "opties": [
+    "Eén van hen heeft zich zeker verrekend",
+    "Ze schatten de groei van de toekomstige winst anders in, en een klein verschil geeft een grote uitkomst",
+    "De ene keek naar de koers van vandaag, de andere naar die van vorig jaar"
+   ],
+   "juist": 1,
+   "uitleg": "Wie de waarde schat, moet de toekomst voorspellen. Daarom bestaat er geen exacte waarde, alleen schattingen."
+  }
+ },
+ "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

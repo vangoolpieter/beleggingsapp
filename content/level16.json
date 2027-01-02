@@ -1,0 +1,456 @@
+{
+ "level": 16,
+ "titel": "De risicoladder",
+ "badge": "Afweger",
+ "badgeIcoon": "⚖️",
+ "duur": 19,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🪜",
+   "titel": "De risicoladder",
+   "tekst": "Van weinig naar veel risico"
+  },
+  "coach": [
+   {
+    "id": "l16-start-1",
+    "tekst": "Level 16, het laatste level. Je hebt de voorbije levels veel soorten beleggingen leren kennen. Vandaag zetten we ze allemaal naast elkaar. Daarna volgen het laatste getal en de eindtest."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l16-terug-1",
+  "tekst": "Eerst een paar vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "De risicoladder",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "ladder",
+      "titel": "De risicoladder",
+      "treden": [
+       {
+        "icoon": "🏦",
+        "naam": "Spaarrekening",
+        "score": 0
+       },
+       {
+        "icoon": "📄",
+        "naam": "Wereldobligaties",
+        "score": 2
+       },
+       {
+        "icoon": "🌍",
+        "naam": "Wereldaandelen",
+        "score": 4
+       },
+       {
+        "icoon": "🪙",
+        "naam": "Goud",
+        "score": 4
+       },
+       {
+        "icoon": "💻",
+        "naam": "Nasdaq-100",
+        "score": 5
+       },
+       {
+        "icoon": "₿",
+        "naam": "Bitcoin",
+        "score": 6
+       },
+       {
+        "icoon": "⚡",
+        "naam": "Turbo’s en opties",
+        "score": 7
+       }
+      ],
+      "voetnoot": "Bron: het essentiële-informatiedocument (EID) van elke belegging."
+     },
+     "coach": [
+      {
+       "id": "l16-b1-1",
+       "tekst": "De scores op deze ladder bedenken we niet zelf. Het is de officiële risicoscore van 1 tot 7. Voor fondsen, ETF’s, ETC’s en andere ETP’s moet elke bank en elke broker ze je tonen voor je koopt, in het essentiële-informatiedocument, kort EID. In het Engels heet het KID. Hoe hoger de score, hoe groter het risico dat je geld verliest."
+      },
+      {
+       "id": "l16-b1-2",
+       "tekst": "Onderaan staat sparen. Een spaarrekening krijgt geen score, want het is geen belegging. Je geld schommelt niet en is tot €100.000 beschermd, maar als de inflatie hoger is dan de rente, verliest het koopkracht. Daarboven wereldobligaties met 2 op 7: je leent geld uit voor rente, en de waarde schommelt een beetje."
+      },
+      {
+       "id": "l16-b1-3",
+       "tekst": "Wereldaandelen krijgen 4 op 7: duizenden bedrijven in één mandje. Goud krijgt ook 4 op 7: het schommelde ongeveer even veel, maar maakt zelf geen winst. De Nasdaq-100 krijgt 5 op 7: honderd grote bedrijven, bijna allemaal uit de VS en vooral technologie. Dat is minder gespreid, en daardoor schommelt het meer."
+      },
+      {
+       "id": "l16-b1-4",
+       "tekst": "Eén los aandeel heeft meer risico dan wereldaandelen. Een officiële score krijgt het niet, dus het staat niet op de ladder."
+      },
+      {
+       "id": "l16-b1-4-2",
+       "tekst": "Onderzoek bij 6.000 Amerikaanse aandelen toont wel het verschil: het middelste aandeel schommelde ongeveer drie keer zo veel als een index met 3.000 bedrijven. Gaat het slecht met dat ene bedrijf, dan is er geen ander bedrijf om dat op te vangen. Je kan zelfs alles verliezen.",
+       "wachtVoor": true
+      },
+      {
+       "id": "l16-b1-4-3",
+       "tekst": "Bitcoin krijgt 6 op 7. Helemaal bovenaan, met 7 op 7, staan turbo’s en opties. Dat zijn producten met een hefboom: die vergroot elke winst en elk verlies. Je kan er snel al je geld mee verliezen. Een voorbeeld zie je zo meteen.",
+       "wachtVoor": true
+      },
+      {
+       "id": "l16-b1-5",
+       "tekst": "De score kijkt vooral naar hoe sterk de prijs de voorbije jaren schommelde, en of de uitgever je kan terugbetalen. Ze kan veranderen als een belegging rustiger of wilder wordt. Een lage score betekent niet zonder risico: ook bij 1 op 7 kan je verliezen. En de score zegt niets over hoeveel je zal verdienen.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "💶",
+       "titel": "Zonder hefboom",
+       "regels": [
+        "je legt € 100 in",
+        "bij +20%: € 120",
+        "bij −20%: € 80"
+       ]
+      },
+      "rechts": {
+       "icoon": "⚡",
+       "titel": "Hefboom van 5",
+       "regels": [
+        "je legt € 100 in",
+        "bij +20%: € 200",
+        "bij −20%: € 0"
+       ]
+      },
+      "titel": "Dezelfde koers, een ander resultaat",
+      "voetnoot": "Rekenvoorbeeld, zonder kosten. In een Nederlands onderzoek verloren ongeveer 68 op de 100 beleggers in turbo’s geld (AFM, 35.000 beleggers, 2017–2018)."
+     },
+     "coach": [
+      {
+       "id": "l16-b1-6",
+       "tekst": "Hoe werkt zo’n hefboom? Stel: met een hefboom van 5 beweegt jouw 100 euro mee als 500 euro. Stijgt de koers 20 procent, dan verdubbelt je geld. Daalt de koers 20 procent, dan ben je alles kwijt.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2",
+    "B5",
+    "B3",
+    "V1",
+    "V5"
+   ],
+   "verdieping": [
+    "V5"
+   ]
+  },
+  {
+   "titel": "Wat het verleden toont",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "tabel",
+      "titel": "Wat het verleden toont (20 jaar)",
+      "kolommen": [
+       "",
+       "Score",
+       "Opbrengst per jaar",
+       "Slecht­ste jaar",
+       "Beste jaar"
+      ],
+      "rijen": [
+       [
+        "Spaar­rekening",
+        "geen",
+        "± 1%",
+        "+0%",
+        "+2%"
+       ],
+       [
+        "Obligaties",
+        "2/7",
+        "± 2%",
+        "−15%",
+        "+8%"
+       ],
+       [
+        "Aandelen",
+        "4/7",
+        "± 9%",
+        "−38%",
+        "+31%"
+       ],
+       [
+        "Goud",
+        "4/7",
+        "± 11%",
+        "−31%",
+        "+48%"
+       ],
+       [
+        "Nasdaq-100",
+        "5/7",
+        "± 16%",
+        "−38%",
+        "+50%"
+       ],
+       [
+        "Bitcoin*",
+        "6/7",
+        "± 69%",
+        "−72%",
+        "+1.102%"
+       ]
+      ],
+      "voetnoot": "In euro, 2006–2025, met dividenden en rente, zonder kosten. *Bitcoin bestaat niet zo lang: 2016–2025. Het verleden is geen garantie voor de toekomst."
+     },
+     "coach": [
+      {
+       "id": "l16-b2-1",
+       "tekst": "Vergelijk de opbrengst met het slechtste en het beste jaar. Wat meer opbracht, ging meestal ook harder op en neer. Meer rendement zonder meer risico bestaat niet. Dat zag je al eerder."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "puntenwolk",
+      "titel": "Wie meer opbracht, schommelde ook meer",
+      "xLabel": "verschil tussen beste en slechtste jaar",
+      "yLabel": "opbrengst per jaar",
+      "xMax": 100,
+      "yMax": 20,
+      "xStap": 25,
+      "yStap": 5,
+      "punten": [
+       {
+        "icoon": "🏦",
+        "label": "sparen",
+        "x": 2,
+        "y": 1,
+        "dx": 4,
+        "dy": -34
+       },
+       {
+        "icoon": "📄",
+        "label": "obligaties",
+        "x": 23,
+        "y": 2
+       },
+       {
+        "icoon": "🌍",
+        "label": "aandelen",
+        "x": 69,
+        "y": 9,
+        "dx": -6,
+        "dy": 14
+       },
+       {
+        "icoon": "🪙",
+        "label": "goud",
+        "x": 79,
+        "y": 11,
+        "dx": -14,
+        "dy": -8
+       },
+       {
+        "icoon": "💻",
+        "label": "Nasdaq-100",
+        "x": 88,
+        "y": 16,
+        "dx": -18
+       }
+      ],
+      "buiten": {
+       "icoon": "₿",
+       "tekst": "bitcoin (2016–2025): ± 69% per jaar, beste jaar +1.102%, ver buiten de grafiek"
+      },
+      "voetnoot": "Lees zo: bij aandelen was het slechtste jaar −38% en het beste +31%, samen 69% uit elkaar. Zelfde cijfers als in de tabel. Het verleden is geen garantie voor de toekomst."
+     },
+     "coach": [
+      {
+       "id": "l16-b2-2",
+       "tekst": "Zet je de beleggingen op een grafiek, dan zie je het meteen. Hoe meer een belegging schommelde, hoe meer ze gemiddeld opbracht. Rendement krijg je niet gratis: je betaalt ervoor met schommeling. Omgekeerd klopt het niet altijd: meer schommeling geeft niet vanzelf meer opbrengst. Eén los aandeel kan hard schommelen en toch verlies geven.",
+       "wachtVoor": true
+      },
+      {
+       "id": "l16-b2-3",
+       "tekst": "Let op met deze cijfers. Twintig jaar lijkt lang, maar een volgende periode kan er helemaal anders uitzien. Je zag al hoe snel goud en bitcoin na een sterke stijging ook weer kunnen dalen. Bij bitcoin verschilden de jaren sterk: van meer dan 70 procent verlies tot jaren waarin de prijs verdubbelde."
+      },
+      {
+       "id": "l16-b2-4",
+       "tekst": "Over één jaar kan alles gebeuren, van een grote daling tot een grote stijging. Pas over veel jaren komt het gemiddelde meestal dichterbij. Daarom zeggen deze gemiddelden weinig over volgend jaar."
+      },
+      {
+       "id": "l16-b2-4-2",
+       "tekst": "Heb je het geld op een vaste datum nodig, bijvoorbeeld over vijf jaar voor een studie of een huis? Dan schuif je het in de jaren ervoor geleidelijk naar veiliger plaatsen, zoals obligaties of een spaarrekening. Zo kan een daling vlak voor die datum je plan niet meer in de war sturen.",
+       "wachtVoor": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "V3"
+   ]
+  },
+  {
+   "titel": "Wat past bij jou?",
+   "kaarten": [
+    {
+     "visual": null,
+     "coach": [
+      {
+       "id": "l16-b3-1",
+       "tekst": "Er is geen belegging die voor iedereen de beste is. Wat bij jou past, hangt vooral af van twee dingen: hoe lang je het geld niet nodig hebt, en hoe je reageert als het daalt."
+      },
+      {
+       "id": "l16-b3-2",
+       "tekst": "Hoe je reageert als het daalt, weet je pas echt als je het meemaakt. Daarom beginnen veel mensen met een klein bedrag: zo leer je jezelf kennen, zonder dat er veel op het spel staat. En hoe vroeger je begint, hoe langer je rentesneeuwbal kan rollen."
+      },
+      {
+       "id": "l16-b3-3",
+       "tekst": "En onthoud wat je leerde: breed spreiden, enkel kopen wat je begrijpt, en het laten staan. Dan kan je volhouden, ook als het een jaar tegenzit."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B4",
+    "V4"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "Als het daalt",
+  "type": "daling",
+  "coach": {
+   "start": {
+    "id": "l16-sim-1",
+    "tekst": "Kies een belegging en kijk wat 1.000 euro tussen 2016 en 2025 werd. Kijk vooral naar het slechtste jaar. Zou jij dan rustig blijven?"
+   },
+   "naPaarKeer": {
+    "id": "l16-sim-2",
+    "tekst": "Wat meer opbracht, schommelde in deze periode ook meer. Bitcoin werd veel meer waard, maar in 2018 verloor het bijna drie kwart. Wie toen verkocht, miste de stijging van de jaren erna. Hoe je reageert op zo’n daling, telt dus net zo zwaar als het rendement."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l16-einde-1",
+   "tekst": "Level 16 is klaar. Je kent nu de hele risicoladder, en je weet dat kans op meer rendement samengaat met meer risico. Tijd voor het laatste getal. Daarna wacht de sleutel: de eindtest."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l16-kraak-1",
+   "tekst": "Dit is het laatste getal van de code:"
+  },
+  "titel": "Getal ontcijferd! Alle 16 schijven staan goed, alle lampjes branden!",
+  "naKlik": {
+   "id": "l16-kraak-3",
+   "tekst": "Nu kan de kluis met je startkapitaal open. De sleutel verdien je met de eindtest: de sleutel van de kennis. Begin wanneer jij er klaar voor bent."
+  },
+  "naGetal": {
+   "id": "l16-kraak-2",
+   "tekst": "Draai het wiel. Langzaam."
+  }
+ },
+ "vragen": {
+  "B2": {
+   "vraag": "Zet deze beleggingen van weinig naar veel schommeling, zoals het meestal is.",
+   "opties": [
+    "Wereldaandelen, obligaties, bitcoin",
+    "Bitcoin, obligaties, wereldaandelen",
+    "Obligaties, wereldaandelen, bitcoin"
+   ],
+   "juist": 2,
+   "uitleg": "Deze volgorde zie je ook op de risicoladder. Gemiddeld schommelden obligaties ongeveer 5% per jaar, wereldaandelen ongeveer 13% en bitcoin ongeveer 57%. Goud zit niet in deze vraag: dat schommelde ongeveer even sterk als aandelen. Het verleden is geen garantie voor de toekomst."
+  },
+  "B3": {
+   "vraag": "Wat zit vooral in een Nasdaq-100-ETF?",
+   "opties": [
+    "Vooral technologiebedrijven uit de VS",
+    "Bedrijven uit de hele wereld, gelijk verdeeld",
+    "De 100 grootste bedrijven van Europa"
+   ],
+   "juist": 0,
+   "uitleg": "De Nasdaq-100 is minder gespreid dan een wereldaandelen-ETF. Daardoor kan hij sterker stijgen én sterker dalen."
+  },
+  "B4": {
+   "vraag": "Je beleggingen staan een jaar na je aankoop 15% lager. Wat doe je?",
+   "opties": [
+    "Alles verkopen en wachten tot het weer stijgt",
+    "Alles verschuiven naar de belegging die het minst daalde",
+    "Je plan volgen: dalingen horen bij beleggen"
+   ],
+   "juist": 2,
+   "uitleg": "Als je iets kiest wat je begrijpt, kan je het ook volhouden als het tegenzit."
+  },
+  "B5": {
+   "vraag": "Waar vind je de officiële risicoscore van 1 tot 7 van een belegging?",
+   "opties": [
+    "In het essentiële-informatiedocument (EID), dat je bank of broker moet tonen",
+    "In de reclame of op de sociale media van de uitgever",
+    "Bij de beleggingen die het voorbije jaar het meest stegen"
+   ],
+   "juist": 0,
+   "uitleg": "Elk fonds en elke ETF, ETC of andere ETP (beleggingen die je op de beurs koopt) die aan particulieren verkocht wordt, heeft een essentiële-informatiedocument, kort EID (in het Engels KID). Daarin staan de risicoscore van 1 tot 7 en de kosten. Hoe meer de prijs de voorbije jaren schommelde, hoe hoger de score. Een spaarrekening heeft geen score, want het is geen belegging."
+  },
+  "V1": {
+   "vraag": "Iemand koopt een wereldaandelen-ETF en een Nasdaq-100-ETF. Wat zegt dat over zijn spreiding?",
+   "opties": [
+    "Hij is extra goed gespreid, want met twee verschillende ETF’s heeft hij dubbel zoveel bedrijven",
+    "Hij legt veel gewicht op Amerikaanse technologiebedrijven, want die zitten in beide",
+    "Hij heeft nu vooral Europese bedrijven"
+   ],
+   "juist": 1,
+   "uitleg": "Twee ETF’s kunnen dezelfde bedrijven bevatten. Kijk naar wat erin zit, niet naar het aantal."
+  },
+  "V3": {
+   "vraag": "Je verwacht dat je beleggingen volgend jaar stijgen. Wat is een realistische verwachting?",
+   "opties": [
+    "Een stijging van minstens 10%, want dat is gemiddeld",
+    "Een stijging, want de laatste jaren stegen de markten",
+    "Alles kan, van een grote daling tot een grote stijging"
+   ],
+   "juist": 2,
+   "uitleg": "Op één jaar is het rendement onzeker. Pas over veel jaren komt het gemiddelde meestal dichterbij."
+  },
+  "V4": {
+   "vraag": "Wat bepaalt het meest hoeveel risico jij kan nemen?",
+   "opties": [
+    "Hoeveel rendement je vrienden halen",
+    "Hoe lang je het geld niet nodig hebt, en of je rustig blijft bij dalingen",
+    "Hoe goed de beurs het de laatste maanden deed, en wat de experts voor volgend jaar verwachten"
+   ],
+   "juist": 1,
+   "uitleg": "Wie het geld pas over jaren nodig heeft, heeft tijd om dalingen uit te zitten. Je risicobereidheid kan ook veranderen naarmate je ouder wordt."
+  },
+  "V5": {
+   "vraag": "Waarom schommelt een turbo veel meer dan een gewoon aandeel?",
+   "opties": [
+    "Omdat je een turbo enkel ’s avonds kan verkopen",
+    "Omdat de hefboom elke stijging en daling vergroot",
+    "Omdat een turbo over honderden bedrijven tegelijk gaat"
+   ],
+   "juist": 1,
+   "uitleg": "Met een hefboom van 5 wordt een stijging van 2% ongeveer 10%, en een daling van 2% ook ongeveer 10%. Je geld gaat dus veel sterker op en neer, in de twee richtingen."
+  }
+ },
+ "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

@@ -1,0 +1,572 @@
+{
+ "level": 14,
+ "titel": "Je hoofd is je grootste risico",
+ "badge": "Zenmeester",
+ "badgeIcoon": "🧘",
+ "duur": 19,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "🧠",
+   "titel": "Verkopen! Kopen!",
+   "tekst": "Wat gebeurt er in je hoofd?"
+  },
+  "coach": [
+   {
+    "id": "l14-start-1",
+    "tekst": "Level 14. Je weet nu veel over beleggen. Maar de grootste fouten maken mensen niet door te weinig kennis. Ze maken ze door hun gevoel. Vandaag kijken we naar wat er in je hoofd gebeurt."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l14-terug-1",
+  "tekst": "Eerst een paar vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Schrik bij een daling",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "lijnen",
+      "titel": "📱 De beurs zakt: blijven of verkopen?",
+      "yAs": "€",
+      "yMin": 500,
+      "hoogte": 140,
+      "series": [
+       {
+        "naam": "Verkocht bij −20%, in juni terug",
+        "punten": [
+         1000.0,
+         1022.0,
+         1034.5,
+         1048.7,
+         1043.0,
+         1071.8,
+         1072.6,
+         1066.9,
+         1086.5,
+         1056.8,
+         1040.9,
+         1037.6,
+         1030.6,
+         1061.7,
+         1078.8,
+         1088.9,
+         1092.1,
+         1088.5,
+         1074.7,
+         1082.2,
+         1080.1,
+         1098.5,
+         1105.4,
+         1129.1,
+         1133.5,
+         1131.2,
+         1141.5,
+         1141.5,
+         1144.3,
+         1164.7,
+         1164.3,
+         1163.5,
+         1176.3,
+         1197.2,
+         1194.9,
+         1162.6,
+         1206.7,
+         1233.9,
+         1240.1,
+         1219.1,
+         1073.8,
+         1047.4,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         925.5,
+         950.1,
+         926.5,
+         953.2,
+         961.2,
+         967.1,
+         949.4,
+         938.9,
+         962.9,
+         971.6,
+         979.2,
+         996.0,
+         981.4,
+         966.0,
+         963.7,
+         966.8,
+         974.4,
+         1001.3,
+         1006.3,
+         992.7,
+         951.7,
+         1005.9,
+         1035.2,
+         1036.8,
+         1053.7,
+         1052.6,
+         1048.6,
+         1055.5,
+         1057.2,
+         1065.2,
+         1088.7,
+         1088.1,
+         1097.3,
+         1062.1,
+         1118.2,
+         1128.1,
+         1122.7,
+         1090.3,
+         1112.5,
+         1142.2,
+         1140.7,
+         1159.6,
+         1175.3,
+         1190.9,
+         1199.7,
+         1190.2,
+         1188.8,
+         1195.5,
+         1180.6,
+         1177.6,
+         1193.1,
+         1202.4,
+         1214.0,
+         1216.2,
+         1235.7,
+         1242.4
+        ],
+        "kleur": "fout",
+        "eindLabel": "± € 1.240",
+        "eindOnder": true,
+        "eindAfstand": 27
+       },
+       {
+        "naam": "Gebleven",
+        "bron": "wereldCorona",
+        "start": 1000,
+        "eindLabel": "± € 1.430"
+       }
+      ],
+      "verschil": "Eén keer paniek: ± € 190 minder",
+      "xLabels": [
+       {
+        "tekst": "januari 2020",
+        "positie": 0.2767857142857143
+       },
+       {
+        "tekst": "januari 2021",
+        "positie": 0.7678571428571429
+       }
+      ],
+      "markers": [
+       {
+        "positie": 0.4017857142857143,
+        "reeks": 1,
+        "label": "corona",
+        "tekst": "Van 19 februari tot 23 maart 2020: ongeveer een derde lager. Begin januari 2021 stond de koers terug op het niveau van februari 2020."
+       }
+      ],
+      "voetnoot": "Start: € 1.000 in wereldaandelen (MSCI World in euro, met dividenden), zonder kosten en taks. Verkocht op 9 maart, terug op 5 juni 2020. Het verleden is geen garantie voor de toekomst."
+     },
+     "coach": [
+      {
+       "id": "l14-b1-1",
+       "tekst": "Je zag al dat koersen dalen en ook weer stijgen. Op papier is dat makkelijk. Maar als je echt geld ziet zakken, voelt dat anders. Een verlies voelt ongeveer dubbel zo zwaar als een even grote winst. Dat heet verliesaversie."
+      },
+      {
+       "id": "l14-b1-2",
+       "tekst": "Daarom verkopen veel mensen in paniek, net op het moment dat de koers lager staat. Zo maken ze een tijdelijke daling definitief. En daarna moeten ze ook nog raden wanneer ze terug instappen. Vaak stappen ze pas terug in als de koers al een heel stuk gestegen is."
+      },
+      {
+       "id": "l14-b1-3",
+       "tekst": "Wat helpt? Een plan dat je maakt voor het moeilijk wordt. Bijvoorbeeld: ‘Ik verkoop niet door het nieuws. Ik verkoop pas als ik het geld nodig heb.’ En kijk niet elke dag naar je beleggingen. Wie vaak kijkt, ziet vooral de dalingen en schrikt sneller."
+      },
+      {
+       "id": "l14-b1-4",
+       "tekst": "Schrijf je plan op: waarom je belegt, en wanneer je verkoopt. Lees het opnieuw als de koers daalt."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "B2",
+    "V7"
+   ]
+  },
+  {
+   "titel": "FOMO en de kudde",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "fomo",
+      "titel": "Wat je hoort, en wat je plan zegt",
+      "koppen": [
+       "‘Stijgt al maanden!’",
+       "‘Iedereen praat erover’",
+       "‘Nieuw record!’",
+       "‘Snel, voor het te laat is’"
+      ],
+      "plan": [
+       "elke maand € 50",
+       "breed gespreid",
+       "verkopen voor een doel"
+      ]
+     },
+     "coach": [
+      {
+       "id": "l14-b2-1",
+       "tekst": "Het omgekeerde gebeurt ook. Iets stijgt al maanden, je ziet het overal op sociale media, in de klasgroep praat iedereen erover, en jij voelt dat je iets mist. Dat gevoel heet FOMO: fear of missing out, de angst om iets te missen. Door dat gevoel ga je soms doen wat de meeste mensen rond je doen, gewoon omdat zij het doen. Dat heet kuddegedrag."
+      },
+      {
+       "id": "l14-b2-2",
+       "tekst": "Dat gevoel zegt niets over wat de koers daarna doet. Wat in het nieuws staat, weten ook alle andere beleggers, en dat zit meestal al snel in de koers. Wie pas koopt als iets overal in het nieuws is, betaalt dus de prijs van na het nieuws."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "records",
+      "titel": "Hoe vaak een record?",
+      "vakken": [
+       [
+        "Instappen op een record",
+        "5 jaar later hoger in 96% van de gevallen"
+       ],
+       [
+        "Instappen in een willekeurige maand",
+        "5 jaar later hoger in 81% van de gevallen"
+       ]
+      ],
+      "voetnoot": "MSCI World in euro, met dividenden, eind van elke maand sinds december 2000 (vlak na de top van 2000). Het verleden is geen garantie voor de toekomst."
+     },
+     "coach": [
+      {
+       "id": "l14-b2-3",
+       "tekst": "En als de hele wereldbeurs op een record staat? Dan voelt beginnen soms te laat. Maar sinds 2001 eindigde ongeveer 1 op 4 maanden op een record. Een record hoort bij een stijgende markt."
+      },
+      {
+       "id": "l14-b2-4",
+       "tekst": "Wie wachtte op een daling, miste historisch meestal meer dan hij won. Of iets populair is of hoog staat, zegt dus weinig over wat daarna gebeurt. Een plan helpt je om rustig te blijven."
+      },
+      {
+       "id": "l14-b2-5",
+       "tekst": "Ook overmoed is een valkuil: na een goed jaar denken veel mensen dat het hun eigen verdienste was, terwijl vaak gewoon de hele markt steeg. Volgens onderzoek van Morningstar doen beleggers door zulke gevoelens ongeveer 1 procent per jaar slechter dan de fondsen waarin ze beleggen: ze kopen na stijgingen en verkopen na dalingen."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B3",
+    "B4"
+   ]
+  },
+  {
+   "titel": "Elke maand een vast bedrag",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "staven",
+      "titel": "Elke maand € 50: bij een lage koers meer stukjes",
+      "items": [
+       {
+        "label": "jan\n€ 10",
+        "waarde": 5.0,
+        "tekst": "5,0 st."
+       },
+       {
+        "label": "feb\n€ 8",
+        "waarde": 6.3,
+        "tekst": "6,3 st."
+       },
+       {
+        "label": "maa\n€ 6",
+        "waarde": 8.3,
+        "tekst": "8,3 st."
+       },
+       {
+        "label": "apr\n€ 8",
+        "waarde": 6.3,
+        "tekst": "6,3 st."
+       },
+       {
+        "label": "mei\n€ 10",
+        "waarde": 5.0,
+        "tekst": "5,0 st."
+       },
+       {
+        "label": "jun\n€ 12",
+        "waarde": 4.2,
+        "tekst": "4,2 st."
+       }
+      ],
+      "opeenvolgend": true,
+      "tempo": 450,
+      "voetnoot": "Onder elke balk: de maand en de koers van één stukje."
+     },
+     "coach": [
+      {
+       "id": "l14-b3-1",
+       "tekst": "Hoe ontsnap je aan al die gevoelens? Een eenvoudige manier: elke maand hetzelfde bedrag beleggen, zodra je het hebt, wat de beurs ook doet. Dat heet periodiek beleggen."
+      },
+      {
+       "id": "l14-b3-2",
+       "tekst": "Staat de koers laag, dan koop je met hetzelfde bedrag meer stukjes. Staat hij hoog, dan minder. Je hoeft niet te raden of het een goed moment is. En je geld zit sneller in de markt dan wanneer je eerst een grote som spaart."
+      },
+      {
+       "id": "l14-b3-3",
+       "tekst": "Ook hier tellen de kosten per aankoop mee: 1 euro op 50 euro is 2 procent. Historisch bracht beginnen meestal meer op dan wachten op het perfecte moment."
+      }
+     ]
+    },
+    {
+     "visual": "strategieen",
+     "coach": [
+      {
+       "id": "l14-b3-4",
+       "tekst": "Kijk naar de stippen: elke stip is een aankoop. Wie elke maand belegt, koopt 60 keer. Wie wacht op een daling, soms nooit. In de meeste periodes eindigde elke maand beleggen het hoogst, want dat geld zat het langst in de markt."
+      },
+      {
+       "id": "l14-b3-5",
+       "tekst": "Soms komt het anders uit, bijvoorbeeld als er net na het begin een grote daling komt. Maar je weet op voorhand niet welke periode je krijgt. Daarom kiezen veel beleggers voor een eenvoudig plan dat ze volhouden."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🚀",
+       "titel": "Alles meteen beleggen",
+       "regels": [
+        "bracht ± 2 keer op 3 het meest op",
+        "in het middelste geval ± 1% meer na een jaar"
+       ]
+      },
+      "rechts": {
+       "icoon": "📅",
+       "titel": "Gespreid over 3 maanden",
+       "regels": [
+        "bracht ± 1 keer op 3 het meest op",
+        "meestal meer dan op de bank laten staan"
+       ]
+      },
+      "titel": "Een grote som: meteen of gespreid?",
+      "voetnoot": "In 8 op 10 gevallen was het verschil na een jaar hooguit 4%, in het voordeel van de ene of de andere manier (wereldaandelen in euro sinds 2001). Vanguard: wereldaandelen 1976–2022. Het verleden is geen garantie voor de toekomst."
+     },
+     "coach": [
+      {
+       "id": "l14-b3-6",
+       "tekst": "Heb je al een grote som? Alles meteen beleggen bracht historisch ongeveer 2 keer op 3 meer op dan het over 3 maanden spreiden, gemeten na een jaar, volgens Vanguard. Gespreid instappen deed het wel meestal beter dan cash laten staan."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B5"
+   ]
+  },
+  {
+   "titel": "Wanneer verkoop je?",
+   "kaarten": [
+    {
+     "visual": null,
+     "coach": [
+      {
+       "id": "l14-b4-1",
+       "tekst": "Stel: je hebt een wereldaandelen-ETF en die staat 30 procent hoger dan toen je kocht. Moet je dan verkopen om je winst veilig te stellen?"
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "💸",
+       "titel": "Verkopen zonder doel",
+       "regels": [
+        "geld terug op de bank",
+        "de rentesneeuwbal stopt",
+        "kosten en beurstaks"
+       ]
+      },
+      "rechts": {
+       "icoon": "❄️",
+       "titel": "Laten staan tot je het nodig hebt",
+       "regels": [
+        "de rentesneeuwbal rolt verder",
+        "🏠 verkopen voor een doel"
+       ]
+      },
+      "titel": "Je ETF staat 30% hoger",
+      "naZin": true
+     },
+     "coach": [
+      {
+       "id": "l14-b4-2",
+       "tekst": "Een brede ETF voor de lange termijn verkoop je pas als je het geld nodig hebt voor een doel, bijvoorbeeld een huis. Verkoop je zonder doel, dan staat het geld weer op de bank, stopt je rentesneeuwbal en betaal je kosten en beurstaks. En je moet weer raden wanneer je terug instapt."
+      },
+      {
+       "id": "l14-b4-3",
+       "tekst": "Bij één aandeel kan winst nemen wel zinvol zijn, bijvoorbeeld als het een groot deel van je geld is geworden. Een brede ETF is al gespreid: veel beleggers houden die lang bij en verkopen pas voor een doel.",
+       "verdieping": true
+      },
+      {
+       "id": "l14-b4-4",
+       "tekst": "Een aandeel daalde 60 procent? Dan is het niet vanzelf goedkoop: een koers zakt vaak om een reden. Beleggers noemen dat grijpen naar een vallend mes. Vraag je niet af hoe je terug op je aankoopprijs komt, maar of je het vandaag zou kopen. Veel beleggers houden hun verliezers te lang, omdat een verlies toegeven pijn doet.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B6",
+    "V6",
+    "V2"
+   ],
+   "verdieping": [
+    "V6",
+    "V2"
+   ]
+  }
+ ],
+ "afsluiting": {
+  "coach": {
+   "id": "l14-einde-1",
+   "tekst": "Level 14 is klaar. Je gevoel wil verkopen als het daalt en kopen als het stijgt. Een plan helpt: elke maand beleggen, en laten staan tot je het nodig hebt. Zo word je een hangmatbelegger. Tijd voor het veertiende getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l14-kraak-1",
+   "tekst": "Nog maar drie te gaan. Het veertiende getal:"
+  },
+  "titel": "De veertiende schijf zit op zijn plaats!",
+  "naKlik": {
+   "id": "l14-kraak-3",
+   "tekst": "Nog 2. Hou je zenuwen in bedwang."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "De beurs zakt 30%. Wat doen veel beleggers, en wat gebeurt er dan vaak?",
+   "opties": [
+    "Ze kopen bij, en de koers stijgt meteen weer",
+    "Ze verkopen in paniek, en missen het herstel",
+    "Ze verkopen op tijd, en stappen op het laagste punt weer in"
+   ],
+   "juist": 1,
+   "uitleg": "Wie in paniek verkoopt, maakt een tijdelijke daling definitief en mist vaak het herstel."
+  },
+  "B2": {
+   "vraag": "Kan je de markt timen: verkopen voor de daling en terugkopen voor de stijging?",
+   "opties": [
+    "Ja, als je de grafieken goed leert lezen",
+    "Nee, dat lukt bijna niemand betrouwbaar",
+    "Ja, profs doen het met succes"
+   ],
+   "juist": 1,
+   "uitleg": "Om te timen moet je twee keer juist zijn: bij verkopen én bij terugkopen. Wie in paniek verkoopt, stapt vaak pas terug in als de koers al een heel stuk gestegen is."
+  },
+  "B3": {
+   "vraag": "Al je vrienden kopen iets wat sterk gestegen is. Je voelt dat je iets mist. Hoe heet dat gevoel?",
+   "opties": [
+    "Spreiding",
+    "Paniek",
+    "FOMO"
+   ],
+   "juist": 2,
+   "uitleg": "FOMO, de angst om iets te missen, en kuddegedrag, doen wat iedereen doet, duwen mensen om te kopen als iets al duur is. Je plan volgen helpt daartegen."
+  },
+  "B4": {
+   "vraag": "De beurs staat op een record. Je hebt geld om te beleggen. Wat was historisch meestal beter?",
+   "opties": [
+    "Nu beginnen, in plaats van wachten op een daling",
+    "Wachten tot de beurs eerst een keer zakt",
+    "Het geld op een spaarrekening laten staan tot het rustiger is"
+   ],
+   "juist": 0,
+   "uitleg": "Records komen vaak voor in een stijgende markt. Wie wachtte op een daling, miste meestal meer winst dan hij won. Beter beginnen dan blijven wachten."
+  },
+  "B5": {
+   "vraag": "Je belegt elke maand hetzelfde bedrag, wat de beurs ook doet. Wat is het grootste voordeel?",
+   "opties": [
+    "Je koopt zo altijd aan de laagste prijs van de maand",
+    "Je hoeft niet te raden wanneer het een goed moment is",
+    "Je kan er zo geen geld meer mee verliezen"
+   ],
+   "juist": 1,
+   "uitleg": "Dat heet periodiek beleggen: elke maand beleggen wat je hebt, in plaats van te wachten tot je een grote som of het juiste moment hebt. Staat de koers laag, dan koop je met hetzelfde bedrag meer stukjes; staat hij hoog, dan minder. Je hoeft de markt dus niet te timen. Verliezen kan wel: daalt de markt lang, dan daalt ook je geld mee. Maar beginnen was historisch meestal beter dan blijven wachten op het perfecte moment."
+  },
+  "B6": {
+   "vraag": "Stel: je hebt een wereldaandelen-ETF die 30% hoger staat dan toen je hem kocht. Wanneer verkoop je hem?",
+   "opties": [
+    "Nu meteen, om de winst veilig te stellen",
+    "Als je het geld nodig hebt voor een doel, zoals een huis",
+    "Zodra de koers een eerste keer begint te dalen"
+   ],
+   "juist": 1,
+   "uitleg": "Een wereldaandelen-ETF is voor de lange termijn. Verkoop je zonder doel, dan staat het geld weer op de bank, stopt je rentesneeuwbal en betaal je kosten en beurstaks. Daarna moet je ook nog raden wanneer je terug instapt. Weet waarvoor je het geld nodig hebt voor je verkoopt."
+  },
+  "V2": {
+   "vraag": "Je kocht een aandeel aan €100, het staat nu op €70. Wat is de beste vraag?",
+   "opties": [
+    "‘Zou ik het vandaag kopen, als ik het nog niet had?’",
+    "‘Hoe kom ik zo snel mogelijk terug op €100?’",
+    "‘Moet ik bijkopen om mijn gemiddelde prijs te verlagen?’"
+   ],
+   "juist": 0,
+   "uitleg": "Je aankoopprijs zegt niets over wat het aandeel nu waard is. Beslis op wat nu het beste is, niet op wat je ooit betaalde."
+  },
+  "V6": {
+   "vraag": "Wat is het verschil tussen winst nemen op één aandeel en op een brede wereldaandelen-ETF?",
+   "opties": [
+    "Er is geen verschil: winst nemen is altijd een goed idee",
+    "Bij één aandeel kan het een overweging zijn, bij een brede ETF meestal niet",
+    "Bij een ETF moet je elk jaar winst nemen, bij een aandeel nooit"
+   ],
+   "juist": 1,
+   "uitleg": "Is één aandeel een groot deel van je geld geworden, dan kan verkopen het risico spreiden. Een brede ETF is al gespreid over meer dan duizend bedrijven. Daar is er meestal geen reden om te verkopen, tenzij je het geld nodig hebt."
+  },
+  "V7": {
+   "vraag": "Waarom is het goed om te weten waarom je iets koopt?",
+   "opties": [
+    "Om later aan anderen te bewijzen dat je juist had gekozen",
+    "Om later te zien of je bij je plan bleef, ook als het tegenzat",
+    "Omdat je anders je belegging later nooit meer kan verkopen"
+   ],
+   "juist": 1,
+   "uitleg": "Wie zijn redenen kent, laat zich minder meeslepen door het nieuws van de dag en blijft makkelijker bij zijn plan."
+  }
+ },
+ "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

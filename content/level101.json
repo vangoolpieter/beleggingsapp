@@ -1,0 +1,844 @@
+{
+ "level": 101,
+ "bonus": true,
+ "sleutel": "nieuws",
+ "titel": "Het beursnieuws ontcijferd",
+ "badge": "Nieuwslezer",
+ "badgeIcoon": "📰",
+ "duur": 20,
+ "stem": false,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "📰",
+   "titel": "Het beursnieuws ontcijferd",
+   "tekst": "ECB verhoogt de rente · Dow Jones −600 punten"
+  },
+  "coach": [
+   {
+    "id": "l101-start-1",
+    "tekst": "Dit is een bonuslevel. Je kent nu de basis van beleggen. Maar om het nieuws over de beurs goed te volgen, heb je nog een paar extra woorden nodig. Zulke koppen zie je bijna elke dag, op het nieuws of op je gsm. Vandaag leer je wat ze betekenen. En je leert ook wat ze niet betekenen voor iemand die tientallen jaren belegt."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l101-terug-1",
+  "tekst": "Eerst een paar vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Een beursbericht lezen",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🇧🇪",
+        "titel": "BEL20",
+        "tekst": "België"
+       },
+       {
+        "icoon": "🇳🇱",
+        "titel": "AEX",
+        "tekst": "Nederland"
+       },
+       {
+        "icoon": "🇩🇪",
+        "titel": "DAX",
+        "tekst": "Duitsland"
+       },
+       {
+        "icoon": "🇺🇸",
+        "titel": "S&P 500 · Dow Jones · Nasdaq",
+        "tekst": "de VS"
+       },
+       {
+        "icoon": "🇯🇵",
+        "titel": "Nikkei",
+        "tekst": "Japan"
+       }
+      ],
+      "titel": "Indexen in het nieuws",
+      "kolommen": 2,
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l101-b1-1",
+       "tekst": "Je kent al een paar indexen: de BEL20, de S&P 500 en de Nasdaq-100. In het nieuws hoor je er nog meer. Elk land heeft er een paar, zoals de AEX in Nederland, de DAX in Duitsland en de Nikkei in Japan. De Dow Jones is een bekende uit Amerika: een lijst van 30 grote Amerikaanse bedrijven."
+      },
+      {
+       "id": "l101-b1-2",
+       "tekst": "Een index is een soort thermometer van de beurs. Stijgt hij, dan zijn de bedrijven in die lijst samen meer waard geworden."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "📉",
+       "titel": "Dow Jones",
+       "regels": [
+        "−600 punten",
+        "van 50.000: −1,2%"
+       ]
+      },
+      "rechts": {
+       "icoon": "📉",
+       "titel": "BEL20",
+       "regels": [
+        "−60 punten",
+        "van 5.000: −1,2%"
+       ]
+      },
+      "titel": "Punten of procent?",
+      "voetnoot": "Allebei even veel gezakt. Kijk altijd naar het procent."
+     },
+     "coach": [
+      {
+       "id": "l101-b1-3",
+       "tekst": "Let op met punten. Een index is een getal, en het nieuws zegt soms dat hij 600 punten verloor. Dat klinkt veel. Maar bij een index die op 50.000 staat, is dat amper 1,2 procent. Kijk dus altijd naar het procent."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🏆",
+        "titel": "Record",
+        "tekst": "de hoogste stand ooit"
+       },
+       {
+        "icoon": "↘️",
+        "titel": "Correctie",
+        "tekst": "10 tot 20% onder de top"
+       },
+       {
+        "icoon": "🐻",
+        "titel": "Berenmarkt",
+        "tekst": "minstens 20% onder de top"
+       }
+      ],
+      "titel": "Drie woorden uit het nieuws",
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l101-b1-4",
+       "tekst": "Nog drie woorden. Een record is de hoogste stand ooit. Zakt de beurs 10 tot 20 procent onder haar top, dan spreekt men van een correctie. Het derde woord ken je al: bij minstens 20 procent heet het een berenmarkt."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "B2"
+   ]
+  },
+  {
+   "titel": "De rente en de centrale bank",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🇪🇺",
+        "titel": "ECB",
+        "tekst": "waakt over de euro"
+       },
+       {
+        "icoon": "🇺🇸",
+        "titel": "Fed",
+        "tekst": "waakt over de dollar"
+       },
+       {
+        "icoon": "🎯",
+        "titel": "Het doel",
+        "tekst": "inflatie rond 2% per jaar"
+       }
+      ],
+      "titel": "De centrale banken"
+     },
+     "coach": [
+      {
+       "id": "l101-b2-1",
+       "tekst": "Je weet al wat inflatie is: alles wordt duurder. De Europese Centrale Bank, kort de ECB, waakt over de euro. Ze probeert de inflatie rond 2 procent per jaar te houden. In Amerika doet de Fed hetzelfde voor de dollar."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "stroom",
+      "titel": "Als de rente stijgt",
+      "stappen": [
+       {
+        "icoon": "⬆️",
+        "titel": "Rente hoger",
+        "tekst": "de centrale bank beslist"
+       },
+       {
+        "icoon": "🏦",
+        "titel": "Lenen duurder",
+        "tekst": "sparen brengt meer op"
+       },
+       {
+        "icoon": "🛒",
+        "titel": "Minder uitgeven",
+        "tekst": "mensen en bedrijven"
+       },
+       {
+        "icoon": "🏷️",
+        "titel": "Prijzen stijgen trager",
+        "tekst": "de inflatie remt af",
+        "accent": true
+       }
+      ]
+     },
+     "coach": [
+      {
+       "id": "l101-b2-2",
+       "tekst": "Haar belangrijkste middel is de rente. Stijgen de prijzen te snel, dan verhoogt ze de rente. Lenen wordt dan duurder en sparen brengt meer op. Mensen en bedrijven geven minder uit, en de prijzen stijgen trager. Zakt de inflatie te ver, dan verlaagt ze de rente weer."
+      },
+      {
+       "id": "l101-b2-3",
+       "tekst": "Zo’n beslissing heet een rentebesluit, en het is groot nieuws. De banken passen hun spaarrente en de rente op leningen meestal aan, al gaat dat vaak trager. Nieuwe obligaties geven meer of minder rente. En de beurs reageert, soms al voor het besluit valt."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "✅",
+       "titel": "Zoals verwacht",
+       "regels": [
+        "zat al in de koers",
+        "de koersen bewegen weinig"
+       ]
+      },
+      "rechts": {
+       "icoon": "❗",
+       "titel": "Een verrassing",
+       "regels": [
+        "zat nog niet in de koers",
+        "de koersen bewegen meer"
+       ]
+      },
+      "titel": "Waarom reageert de beurs vooraf?"
+     },
+     "coach": [
+      {
+       "id": "l101-b2-4",
+       "tekst": "Waarom reageert de beurs soms al vooraf? Beleggers proberen het besluit te voorspellen, en de koersen houden daar al rekening mee. Komt het besluit zoals verwacht, dan gebeurt er soms weinig. Een verrassing, in de ene of de andere richting, beweegt de koersen meer.",
+       "verdieping": true
+      },
+      {
+       "id": "l101-b2-4-2",
+       "tekst": "Bij een rentestijging daalt de waarde van bestaande obligaties, dat zag je al. En een rentebesluit van de Fed beweegt ook de koers van de dollar, en dus de waarde van de Amerikaanse bedrijven in een wereldaandelen-ETF.",
+       "verdieping": true,
+       "wachtVoor": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B3",
+    "B4",
+    "V2"
+   ],
+   "verdieping": [
+    "V2"
+   ]
+  },
+  {
+   "titel": "Bedrijfsresultaten en verwachtingen",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "stroom",
+      "titel": "Bedrijfsresultaten, vier keer per jaar",
+      "stappen": [
+       {
+        "icoon": "💶",
+        "titel": "Omzet",
+        "tekst": "alles wat verkocht is"
+       },
+       {
+        "icoon": "➖",
+        "titel": "Kosten",
+        "tekst": "loon, grondstoffen, huur"
+       },
+       {
+        "icoon": "⭐",
+        "titel": "Winst",
+        "tekst": "wat overblijft"
+       },
+       {
+        "icoon": "🔭",
+        "titel": "Vooruitzicht",
+        "tekst": "wat het bedrijf verwacht",
+        "accent": true
+       }
+      ]
+     },
+     "coach": [
+      {
+       "id": "l101-b3-1",
+       "tekst": "Grote bedrijven op de beurs vertellen vier keer per jaar hoe het gaat: hun omzet, hun winst, en wat ze verwachten. Dat zijn de bedrijfsresultaten, of de kwartaalcijfers."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "📈",
+       "titel": "Winst dit jaar",
+       "regels": [
+        "hoger dan vorig jaar"
+       ]
+      },
+      "rechts": {
+       "icoon": "🔭",
+       "titel": "Wat beleggers verwachtten",
+       "regels": [
+        "nog hoger"
+       ],
+       "accent": true
+      },
+      "titel": "Meer winst, toch een lagere koers",
+      "voetnoot": "Het verschil met de verwachting doet de koers bewegen."
+     },
+     "coach": [
+      {
+       "id": "l101-b3-2",
+       "tekst": "Soms zie je iets vreemds. De Gouden Friet maakt meer winst dan vorig jaar, en toch zakt de koers. Hoe kan dat? De beleggers hadden nog meer winst verwacht. Je weet al dat de koers beweegt door verwachtingen. Wat ze verwachtten, zat al in de koers. Het verschil met de verwachting doet de koers bewegen."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "emoji",
+      "icoon": "⚠️",
+      "titel": "Winstwaarschuwing",
+      "tekst": "het bedrijf verwacht minder winst dan het eerder zei"
+     },
+     "coach": [
+      {
+       "id": "l101-b3-3",
+       "tekst": "Waarschuwt een bedrijf zelf dat zijn winst lager zal zijn dan het eerder zei, dan heet dat een winstwaarschuwing. De koers zakt dan vaak meteen."
+      },
+      {
+       "id": "l101-b3-4",
+       "tekst": "In een wereldaandelen-ETF zitten duizenden bedrijven. Eén slecht resultaat weegt daar weinig."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B5"
+   ]
+  },
+  {
+   "titel": "De Magnificent 7",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "📱",
+        "titel": "Apple",
+        "tekst": "iPhone"
+       },
+       {
+        "icoon": "💻",
+        "titel": "Microsoft",
+        "tekst": "Windows, Office"
+       },
+       {
+        "icoon": "🧠",
+        "titel": "Nvidia",
+        "tekst": "chips voor AI"
+       },
+       {
+        "icoon": "🔎",
+        "titel": "Alphabet",
+        "tekst": "Google, YouTube"
+       },
+       {
+        "icoon": "📦",
+        "titel": "Amazon",
+        "tekst": "webwinkel, cloud"
+       },
+       {
+        "icoon": "💬",
+        "titel": "Meta",
+        "tekst": "Facebook, Instagram"
+       },
+       {
+        "icoon": "🚗",
+        "titel": "Tesla",
+        "tekst": "elektrische auto’s"
+       }
+      ],
+      "titel": "De Magnificent 7",
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l101-b4-1",
+       "tekst": "In het nieuws hoor je vaak over de Magnificent 7: de zeven grootste Amerikaanse techbedrijven. Apple, Microsoft, Nvidia, Alphabet van Google, Amazon, Meta van Facebook en Instagram, en Tesla."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "emoji",
+      "icoon": "🧮",
+      "titel": "Beurswaarde",
+      "tekst": "de koers van één aandeel × het aantal aandelen"
+     },
+     "coach": [
+      {
+       "id": "l101-b4-2",
+       "tekst": "Ze zijn groot in beurswaarde. Dat is de koers van één aandeel, maal het aantal aandelen. Zo zie je wat de beurs vindt dat het hele bedrijf waard is. “Het meest waardevolle bedrijf ter wereld” is het bedrijf met de hoogste beurswaarde."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "lijst",
+      "titel": "Hoe zwaar de grootste wegen",
+      "regels": [
+       {
+        "label": "De Magnificent 7 in de S&P 500",
+        "waarde": "± een derde"
+       },
+       {
+        "label": "De 10 grootste bedrijven in de wereldlijst MSCI ACWI",
+        "waarde": "± een kwart"
+       }
+      ],
+      "voetnoot": "S&P 500: december 2026 (32,6%). MSCI ACWI: 31 juli 2026 (24,2%). De weging verandert elke dag."
+     },
+     "coach": [
+      {
+       "id": "l101-b4-3",
+       "tekst": "Een index weegt elk bedrijf naar zijn beurswaarde. Daarom zijn de zeven samen ongeveer een derde van de S&P 500. En in de wereldlijst MSCI ACWI zijn de tien grootste bedrijven samen ongeveer een kwart."
+      },
+      {
+       "id": "l101-b4-4",
+       "tekst": "Wat betekent dat? Gaat het goed met die grote bedrijven, dan stijgt een wereldaandelen-ETF mee. Zakken ze, dan voel je dat ook. Je bent breed gespreid, maar de grootste bedrijven wegen het zwaarst."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🇯🇵",
+        "titel": "1989",
+        "tekst": "Japan: bijna de helft van de wereldwijde beurswaarde"
+       },
+       {
+        "icoon": "📉",
+        "titel": "Daarna",
+        "tekst": "zakte dat sterk"
+       },
+       {
+        "icoon": "⚖️",
+        "titel": "Een index",
+        "tekst": "past zich vanzelf aan"
+       }
+      ],
+      "titel": "De grootste blijven niet altijd de grootste",
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l101-b4-5",
+       "tekst": "De grootste blijven niet altijd de grootste. In 1989 waren Japanse bedrijven goed voor bijna de helft van de wereldwijde beurswaarde, en in de jaren erna zakte dat sterk. Een index past zich vanzelf aan: groeit een bedrijf, dan krijgt het meer gewicht, krimpt het, dan minder.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B6"
+   ]
+  },
+  {
+   "titel": "Wereldnieuws en de beurs",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🛢️",
+        "titel": "Energie",
+        "tekst": "duurdere olie en gas"
+       },
+       {
+        "icoon": "🚧",
+        "titel": "Invoertarieven",
+        "tekst": "extra belasting op spullen uit het buitenland"
+       },
+       {
+        "icoon": "📰",
+        "titel": "Oorlog",
+        "tekst": "onzekerheid"
+       },
+       {
+        "icoon": "🏭",
+        "titel": "Recessie",
+        "tekst": "de economie krimpt"
+       }
+      ],
+      "titel": "Nieuws dat de beurs beweegt",
+      "kolommen": 2,
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l101-b5-1",
+       "tekst": "Ook nieuws dat niet over één bedrijf gaat, beweegt de beurs. Een oorlog, duurdere energie, of invoertarieven: een extra belasting die een land legt op spullen uit het buitenland."
+      },
+      {
+       "id": "l101-b5-2",
+       "tekst": "En dan is er de recessie. Dat is als de economie van een land krimpt: er wordt minder gemaakt en verkocht, en vaak verliezen meer mensen hun werk. Een vuistregel is dat het een recessie heet als de economie twee kwartalen na elkaar krimpt."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "lijnen",
+      "titel": "Wereldaandelen sinds 2001: € 100",
+      "yAs": "€",
+      "series": [
+       {
+        "naam": "wereldaandelen",
+        "bron": "wereldMaand",
+        "start": 100
+       }
+      ],
+      "xLabels": [
+       "2001",
+       "2013",
+       "2026"
+      ],
+      "duur": 3000,
+      "markers": [
+       {
+        "reeks": 0,
+        "positie": 0.084,
+        "label": "2003",
+        "tekst": "Na de internetbubbel: het dieptepunt kwam pas in maart 2003."
+       },
+       {
+        "reeks": 0,
+        "positie": 0.313,
+        "label": "2009",
+        "tekst": "De financiële crisis van 2008: begin 2009 het dieptepunt."
+       },
+       {
+        "reeks": 0,
+        "positie": 0.742,
+        "label": "corona",
+        "tekst": "Maart 2020: corona. Begin 2021 stond de koers terug op het niveau van februari 2020."
+       },
+       {
+        "reeks": 0,
+        "positie": 0.839,
+        "label": "2022",
+        "tekst": "2022: hoge inflatie en stijgende rente."
+       }
+      ],
+      "voetnoot": "MSCI World in euro, met dividenden, stand op het einde van elke maand. Het verleden is geen garantie voor de toekomst."
+     },
+     "coach": [
+      {
+       "id": "l101-b5-3",
+       "tekst": "De beurs reageert snel op zulk nieuws, soms in één dag. Niemand weet vooraf hoe lang een daling duurt. Je zag al dat de wereldbeurs zich na de crisis van 2008, na corona en na 2022 herstelde, maar dat dat soms jaren duurde. En je weet ook dat het verleden geen garantie is voor de toekomst."
+      },
+      {
+       "id": "l101-b5-4",
+       "tekst": "Wat doe je dus met een angstige kop? Lees hem, begrijp hem, en vraag je af wat hij verandert aan je plan voor de komende tientallen jaren. Meestal is dat weinig."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B7",
+    "V4"
+   ]
+  },
+  {
+   "titel": "Hype en bubbels",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "stroom",
+      "titel": "Zo groeit een bubbel",
+      "stappen": [
+       {
+        "icoon": "📈",
+        "titel": "De prijs stijgt",
+        "tekst": "mensen merken het"
+       },
+       {
+        "icoon": "👥",
+        "titel": "Meer mensen kopen",
+        "tekst": "omdat de prijs stijgt"
+       },
+       {
+        "icoon": "🚀",
+        "titel": "Nog hoger",
+        "tekst": "nieuwe kopers duwen"
+       },
+       {
+        "icoon": "💥",
+        "titel": "Geen nieuwe kopers",
+        "tekst": "de bel knapt",
+        "accent": true
+       }
+      ]
+     },
+     "coach": [
+      {
+       "id": "l101-b6-1",
+       "tekst": "In het nieuws hoor je soms: dit is een bubbel. Dat is als een prijs veel sneller stijgt dan wat iets oplevert. Mensen kopen dan vooral omdat de prijs stijgt, en dat lokt nog meer kopers. Tot er geen nieuwe kopers meer zijn: dan knapt de bel."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "staven",
+      "titel": "De Nasdaq rond de internetbubbel",
+      "items": [
+       {
+        "label": "maart 2000",
+        "waarde": 5049,
+        "tekst": "5.049"
+       },
+       {
+        "label": "oktober 2002",
+        "waarde": 1114,
+        "tekst": "1.114 (−78%)"
+       },
+       {
+        "label": "april 2015",
+        "waarde": 5056,
+        "tekst": "5.056"
+       }
+      ],
+      "opeenvolgend": true,
+      "tempo": 700,
+      "voetnoot": "Nasdaq Composite, slotstand in punten."
+     },
+     "coach": [
+      {
+       "id": "l101-b6-2",
+       "tekst": "Het bekendste recente voorbeeld is de internetbubbel. Rond 2000 wilde iedereen aandelen van internetbedrijven, ook van bedrijven zonder winst. De Nasdaq stond in maart 2000 op een top, zakte tot oktober 2002 met ongeveer 78 procent, en stond pas in 2015 weer even hoog. Het internet bleef wel, maar de prijzen waren veel te snel gestegen."
+      },
+      {
+       "id": "l101-b6-3",
+       "tekst": "Tekenen van hype zijn bijvoorbeeld: iedereen praat erover, je hoort “deze keer is het anders”, en mensen lenen om mee te doen. Maar die tekenen zeggen niet wanneer de bel knapt. Al in december 1996 waarschuwde de baas van de Amerikaanse centrale bank voor te veel uitbundigheid, en daarna steeg de beurs nog meer dan drie jaar. Een bubbel zie je meestal pas zeker achteraf.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🫧",
+       "titel": "Wie aan een bubbel denkt",
+       "regels": [
+        "hoge prijzen",
+        "enorme investeringen in AI"
+       ]
+      },
+      "rechts": {
+       "icoon": "🏭",
+       "titel": "Wie dat niet doet",
+       "regels": [
+        "echte, grote winsten",
+        "anders dan veel bedrijven in 2000"
+       ]
+      },
+      "titel": "En AI?",
+      "voetnoot": "Niemand weet het vooraf."
+     },
+     "coach": [
+      {
+       "id": "l101-b6-4",
+       "tekst": "Vandaag gaat het debat vaak over AI. Wie aan een bubbel denkt, wijst op de hoge prijzen en de enorme bedragen die bedrijven in AI steken. Wie dat niet doet, wijst erop dat de grootste AI-bedrijven nu al grote winsten maken, anders dan veel internetbedrijven in 2000. Wie gelijk heeft, weet niemand vooraf.",
+       "verdieping": true
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "V5",
+    "V6"
+   ],
+   "verdieping": [
+    "V6"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "De rentehendel",
+  "type": "rentehendel",
+  "coach": {
+   "start": {
+    "id": "l101-sim-1",
+    "tekst": "Nu jij. Zet de rente hoger en lager, en kijk wat er verandert voor wie spaart en voor wie leent."
+   },
+   "na": {
+    "id": "l101-sim-2",
+    "tekst": "Zag je het? Voor wie spaart is een hogere rente goed nieuws, voor wie leent is ze duurder. En de beurs? Die kan je niet voorspellen uit de rente alleen."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l101-einde-1",
+   "tekst": "Het bonuslevel is klaar. Je kan nu een beursbericht lezen, je weet wat de ECB doet met de rente, en waarom een koers soms zakt terwijl het bedrijf meer winst maakt. Zo ben je mee als het nieuws over beleggen gaat."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Het nieuws meldt: “De Dow Jones verliest 600 punten.” De index stond op 50.000. Hoeveel is dat?",
+   "opties": [
+    "Meer dan de helft, want 600 punten is veel",
+    "Ongeveer 12%",
+    "Ongeveer 1%"
+   ],
+   "juist": 2,
+   "uitleg": "600 op 50.000 is 1,2 procent. Kijk bij een index altijd naar het procent, niet naar de punten."
+  },
+  "B2": {
+   "vraag": "“De BEL20 sloot vandaag op een record.” Wat betekent dat?",
+   "opties": [
+    "De bedrijven in die lijst zijn samen nog nooit zoveel waard geweest",
+    "Er werd vandaag nog nooit zoveel gekocht en verkocht op de beurs van Brussel",
+    "De twintig bedrijven maakten samen nog nooit zoveel winst"
+   ],
+   "juist": 0,
+   "uitleg": "Een index is een thermometer van de beurs. Een record is de hoogste stand ooit van die thermometer."
+  },
+  "B3": {
+   "vraag": "Waarom verhoogt de Europese Centrale Bank (ECB) soms de rente?",
+   "opties": [
+    "Om de banken meer winst te laten maken",
+    "Om de inflatie te remmen als de prijzen te snel stijgen",
+    "Om de beurs te laten stijgen"
+   ],
+   "juist": 1,
+   "uitleg": "Met een hogere rente wordt lenen duurder en sparen loont meer. Mensen en bedrijven geven minder uit, en de prijzen stijgen trager. De ECB mikt op ongeveer 2% inflatie."
+  },
+  "B4": {
+   "vraag": "De ECB verhoogt de rente. Wat merkt iemand die spaart meestal?",
+   "opties": [
+    "Niets, want de spaarrente hangt enkel af van de eigen bank",
+    "Een lagere spaarrente, want de bank moet zelf meer betalen",
+    "Een hogere spaarrente, al past de bank die vaak trager aan"
+   ],
+   "juist": 2,
+   "uitleg": "Banken volgen de ECB-rente meestal, maar niet altijd meteen en niet altijd volledig. Wie leent, betaalt dan wel meer rente."
+  },
+  "B5": {
+   "vraag": "De Gouden Friet maakt dit jaar meer winst dan vorig jaar. Toch zakt de koers na de cijfers. Hoe kan dat?",
+   "opties": [
+    "De beurs maakte een fout, die later wordt rechtgezet",
+    "Beleggers hadden nog meer winst verwacht",
+    "Een koers zakt altijd als er cijfers komen"
+   ],
+   "juist": 1,
+   "uitleg": "Wat beleggers verwachten, zit al in de koers. Het verschil met die verwachting doet de koers bewegen."
+  },
+  "B6": {
+   "vraag": "Wat is de beurswaarde van een bedrijf?",
+   "opties": [
+    "De winst die het bedrijf dit jaar maakte",
+    "De koers van één aandeel maal het aantal aandelen",
+    "Wat alle gebouwen en machines van het bedrijf waard zijn"
+   ],
+   "juist": 1,
+   "uitleg": "De beurswaarde toont wat de beurs vindt dat het hele bedrijf waard is. Het meest waardevolle bedrijf ter wereld heeft de hoogste beurswaarde."
+  },
+  "B7": {
+   "vraag": "Een kop zegt: “Beurs schrikt van oorlog, koersen zakken.” Je belegt elke maand voor de komende 30 jaar. Wat doe je eerst?",
+   "opties": [
+    "Meteen alles verkopen en wachten tot het voorbij is",
+    "De kop lezen en je afvragen wat hij verandert aan je plan voor lang",
+    "Snel extra kopen, want na een daling stijgt de beurs altijd meteen"
+   ],
+   "juist": 1,
+   "uitleg": "Niemand weet vooraf hoe lang een daling duurt. Wie in paniek verkoopt, moet ook het moment kiezen om terug in te stappen. Wie lang belegt, verandert zijn plan meestal niet door één kop."
+  },
+  "V2": {
+   "vraag": "De ECB verhoogt de rente, precies zoals iedereen verwachtte. De beurs beweegt bijna niet. Waarom?",
+   "opties": [
+    "Omdat de beurs niet reageert op de rente",
+    "Omdat de beurs op die dag gesloten was",
+    "Omdat beleggers het besluit al hadden ingeschat in de koersen"
+   ],
+   "juist": 2,
+   "uitleg": "Koersen houden al rekening met wat beleggers verwachten. Vooral een verrassing beweegt de koersen."
+  },
+  "V4": {
+   "vraag": "Wat is een recessie?",
+   "opties": [
+    "Een periode waarin de economie van een land krimpt",
+    "Een dag waarop de beurs meer dan 10% zakt",
+    "Een periode waarin de prijzen dalen"
+   ],
+   "juist": 0,
+   "uitleg": "Een vuistregel is dat de economie twee kwartalen na elkaar krimpt. Een sterke daling van de beurs is iets anders, al gaan ze soms samen. Dalende prijzen heten deflatie."
+  },
+  "V5": {
+   "vraag": "Wat is een bubbel op de beurs?",
+   "opties": [
+    "Een periode waarin veel bedrijven tegelijk naar de beurs gaan",
+    "Een prijs die veel sneller stijgt dan wat iets oplevert",
+    "Een daling van minstens 20% onder de top"
+   ],
+   "juist": 1,
+   "uitleg": "In een bubbel kopen mensen vooral omdat de prijs stijgt. Dat lokt nieuwe kopers, tot er geen meer zijn en de bel knapt. Een daling van meer dan 20% heet een berenmarkt."
+  },
+  "V6": {
+   "vraag": "Sommige beleggers spreken van een AI-bubbel, anderen niet. Wat weet je zeker?",
+   "opties": [
+    "Dat de bel binnen het jaar knapt",
+    "Dat er geen bubbel is, want de grote bedrijven maken winst",
+    "Dat niemand vooraf weet wie gelijk heeft"
+   ],
+   "juist": 2,
+   "uitleg": "Een bubbel zie je meestal pas zeker achteraf. Na de waarschuwing van december 1996 steeg de beurs nog meer dan drie jaar."
+  }
+ },
+ "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}

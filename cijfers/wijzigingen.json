@@ -1,0 +1,284 @@
+{
+ "uitleg": "Aanpassingen die je in de cijfers wil volgen. tijd = wanneer ze online stond. Geen namen of teksten van spelers: dit bestand is openbaar.",
+ "lijst": [
+  {
+   "tijd": "2026-12-30T19:02:31+01:00",
+   "level": 1,
+   "onderdeel": "simulatie",
+   "wat": "Uitleg bij de simulatie herhaalt zich niet meer"
+  },
+  {
+   "tijd": "2026-12-30T20:36:00+01:00",
+   "level": 1,
+   "onderdeel": "blok2",
+   "wat": "Reële rente met dezelfde cijfers als de grafiek"
+  },
+  {
+   "tijd": "2026-12-30T20:47:00+01:00",
+   "level": 1,
+   "vraag": "V4",
+   "wat": "Antwoord over deflatie duidelijker"
+  },
+  {
+   "tijd": "2026-12-30T21:12:00+01:00",
+   "level": 2,
+   "onderdeel": "blok2",
+   "wat": "Percentages in de tekst"
+  },
+  {
+   "tijd": "2026-12-30T21:12:00+01:00",
+   "level": 8,
+   "onderdeel": "blok1",
+   "wat": "Uitleg bij de jaarlijkse kost"
+  },
+  {
+   "tijd": "2026-12-30T21:12:00+01:00",
+   "level": 15,
+   "onderdeel": "blok4",
+   "wat": "Kosten van Sam vooraf uitgelegd"
+  },
+  {
+   "tijd": "2026-12-30T21:32:00+01:00",
+   "wat": "Coach zwijgt tijdens een animatie, puntjes en gouden randje"
+  },
+  {
+   "tijd": "2026-12-31T11:25:00+01:00",
+   "wat": "Na elke animatie wachten op Verder; coach niet meer onderbroken in simulaties"
+  },
+  {
+   "tijd": "2026-12-31T11:25:00+01:00",
+   "level": 4,
+   "onderdeel": "blok2",
+   "wat": "Koersbord met kopers en verkopers"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 1,
+   "onderdeel": "blok3",
+   "wat": "Spaarvormen en het verschil tussen sparen en beleggen, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 3,
+   "onderdeel": "blok1",
+   "wat": "Vastgoed via de beurs, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 7,
+   "onderdeel": "blok3",
+   "wat": "ESG uitgelegd, met vraag; vraag over de index van IMIE weg"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 8,
+   "onderdeel": "blok3",
+   "wat": "Gemengde fondsen, met vraag; kosten bankfonds 1 à 2%"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 12,
+   "onderdeel": "blok2",
+   "wat": "Turbo’s en hefboom, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 16,
+   "onderdeel": "blok1",
+   "wat": "Turbo’s en opties 7 op 7 op de risicoladder"
+  },
+  {
+   "tijd": "2026-12-31T15:41:00+01:00",
+   "level": 12,
+   "onderdeel": "blok2",
+   "wat": "Verschil tussen beleggen, gokken en speculeren, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T15:41:00+01:00",
+   "level": 8,
+   "onderdeel": "blok3",
+   "wat": "Zelf beleggen kan vanaf 18 jaar"
+  },
+  {
+   "tijd": "2026-12-31T15:53:00+01:00",
+   "level": 8,
+   "onderdeel": "blok3",
+   "wat": "Beginnen met een klein bedrag: beleggingsplan, kosten en spaarbuffer, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T15:53:00+01:00",
+   "level": 8,
+   "vraag": "V3",
+   "wat": "Uitleg zonder raad"
+  },
+  {
+   "tijd": "2026-12-31T16:13:00+01:00",
+   "level": 2,
+   "onderdeel": "blok2",
+   "wat": "Zakgeld en studentenjob bij 50 euro per maand; tekst in twee stukken"
+  },
+  {
+   "tijd": "2026-12-31T16:13:00+01:00",
+   "level": 12,
+   "onderdeel": "blok2",
+   "wat": "Verzamelkaarten, sneakers en skins als voorbeeld van speculeren"
+  },
+  {
+   "tijd": "2026-12-31T16:13:00+01:00",
+   "level": 13,
+   "onderdeel": "blok2",
+   "wat": "Sociale media en bevestigingsdrang"
+  },
+  {
+   "tijd": "2026-12-31T16:13:00+01:00",
+   "level": 14,
+   "onderdeel": "blok2",
+   "wat": "FOMO via sociale media en de klasgroep"
+  },
+  {
+   "tijd": "2026-12-31T16:26:00+01:00",
+   "level": 1,
+   "onderdeel": "blok3",
+   "wat": "Je krijgt € 100: waar gaat het naartoe?"
+  },
+  {
+   "tijd": "2026-12-31T16:26:00+01:00",
+   "level": 13,
+   "onderdeel": "blok2",
+   "wat": "Drie vragen bij elke finfluencer, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T16:26:00+01:00",
+   "level": 13,
+   "onderdeel": "simulatie",
+   "wat": "Zes berichten in plaats van drie, met uitslag"
+  },
+  {
+   "tijd": "2026-12-31T17:42:00+01:00",
+   "level": 12,
+   "wat": "Korter en in vier blokjes; turbo’s naar level 16, vraag B4 weg"
+  },
+  {
+   "tijd": "2026-12-31T17:42:00+01:00",
+   "level": 16,
+   "onderdeel": "blok1",
+   "wat": "Hefboom uitgelegd bij de risicoladder, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T17:55:00+01:00",
+   "level": 8,
+   "wat": "Korter; ‘Beginnen met een klein bedrag’ is een eigen blokje, vraag V4 weg"
+  },
+  {
+   "tijd": "2026-12-31T17:55:00+01:00",
+   "level": 10,
+   "onderdeel": "blok3",
+   "wat": "Gemengde fondsen erbij, verhuisd uit level 8"
+  },
+  {
+   "tijd": "2026-12-31T18:02:00+01:00",
+   "level": 1,
+   "wat": "Korter, en vraag B4 zonder raad"
+  },
+  {
+   "tijd": "2026-12-31T18:08:00+01:00",
+   "level": 3,
+   "wat": "Zin en uitleg zonder raad"
+  },
+  {
+   "tijd": "2026-12-31T18:08:00+01:00",
+   "level": 5,
+   "wat": "Uitleg bij vraag B3 zonder raad"
+  },
+  {
+   "tijd": "2026-12-31T18:08:00+01:00",
+   "level": 11,
+   "wat": "Zin over goud zonder raad"
+  },
+  {
+   "tijd": "2026-12-31T18:08:00+01:00",
+   "level": 14,
+   "wat": "Vraag B1 herschreven, kosten korter"
+  },
+  {
+   "tijd": "2026-12-31T18:08:00+01:00",
+   "level": 16,
+   "wat": "Vraag B1 weg"
+  },
+  {
+   "tijd": "2027-01-01T12:35:00+01:00",
+   "wat": "Gezinslink: één startscherm met ‘Mijn kind’ en ‘Ikzelf, als ouder’, kortere formulieren"
+  },
+  {
+   "tijd": "2027-01-01T14:55:00+01:00",
+   "wat": "Geen grens van 3 levels per dag meer in de testperiode; pauzetip na elke 2 levels"
+  },
+  {
+   "tijd": "2027-01-01T17:50:00+01:00",
+   "wat": "Gezinslink: eerst de toestemming van de ouder, dan het account van het kind"
+  },
+  {
+   "tijd": "2027-01-01T19:20:00+01:00",
+   "wat": "Kennismaking: naam en geboortejaar niet opnieuw vragen als ze al bekend zijn"
+  },
+  {
+   "tijd": "2027-01-01T19:44:00+01:00",
+   "wat": "Ouders spelen zoals de kinderen: badges, wiel, kluis en herhaling onder 80%"
+  },
+  {
+   "tijd": "2027-01-01T19:57:00+01:00",
+   "level": 16,
+   "onderdeel": "blok1",
+   "wat": "Turbo’s en opties als zevende trede op de risicoladder; score uitgelegd als risico op verlies"
+  },
+  {
+   "tijd": "2027-01-01T20:40:00+01:00",
+   "wat": "Uitnodigingsmails vertrekken na bevestiging vanzelf vanaf het adres van Beurscode"
+  },
+  {
+   "tijd": "2027-01-02T11:20:00+01:00",
+   "level": 15,
+   "onderdeel": "blok1",
+   "wat": "Uitleg over de beurstaks korter, en de vraag over niet te vaak kopen en verkopen weg"
+  },
+  {
+   "tijd": "2027-01-02T12:15:00+01:00",
+   "wat": "Start en Verder na een antwoord lichten op; lange tekst staat stil en schuift in rustige stappen mee met de stem"
+  },
+  {
+   "tijd": "2027-01-02T12:45:00+01:00",
+   "level": 6,
+   "wat": "Index-ETF koopt alle of de meeste bedrijven van de index (ook level 9)"
+  },
+  {
+   "tijd": "2027-01-02T12:45:00+01:00",
+   "level": 12,
+   "wat": "Bitcoin is een digitale munt; ETP uitgelegd als verzamelnaam"
+  },
+  {
+   "tijd": "2027-01-02T12:45:00+01:00",
+   "level": 14,
+   "wat": "Weetje over dollar cost averaging weg"
+  },
+  {
+   "tijd": "2027-01-02T12:45:00+01:00",
+   "level": 16,
+   "wat": "Nasdaq-100: bijna allemaal uit de VS"
+  },
+  {
+   "tijd": "2027-01-02T14:00:00+01:00",
+   "level": 12,
+   "onderdeel": "blok1",
+   "wat": "Bitcoin uitgelegd als decentrale cryptomunt, met een apart stuk over betalen"
+  },
+  {
+   "tijd": "2027-01-02T14:35:00+01:00",
+   "level": 13,
+   "wat": "Beelden komen pas als de tekst erover uitgesproken is"
+  },
+  {
+   "tijd": "2027-01-02T14:35:00+01:00",
+   "wat": "Feedbackvenster openen houdt de stem altijd stil; uitspraak van het woord past"
+  }
+ ]
+}

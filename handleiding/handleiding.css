@@ -1,0 +1,30 @@
+/* Handleiding voor ouders: de eerste keer inloggen. Kleuren en lettertype komen uit app.css. */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html, body { height: auto; overflow: visible; background: var(--bg); }
+body { margin: 0; color: var(--tekst); font-size: 17px; line-height: 1.5; user-select: text; -webkit-user-select: text; }
+.gids { max-width: 720px; margin: 0 auto; padding: 28px 18px calc(40px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
+.gids .logo { width: 72px; height: 72px; border-radius: 18px; display: block; }
+.gids h1 { font-size: 30px; line-height: 1.2; margin: 14px 0 8px; }
+.gids h2 { font-size: 22px; line-height: 1.25; margin: 0 0 10px; }
+.gids p { margin: 0 0 12px; }
+.gids .vak { background: var(--card); border: 1px solid var(--rand); border-radius: var(--radius); padding: 20px 18px 10px; min-width: 0; scroll-margin-top: 14px; }
+.gids ol, .gids ul { margin: 0 0 16px; padding-left: 24px; }
+.gids li { margin-bottom: 8px; }
+.gids li ul { margin: 8px 0 0; padding-left: 18px; }
+.gids a:not(.knop) { color: var(--accent-donker); }
+.strook { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -18px 4px; padding: 4px 18px 10px; }
+.strook figure { margin: 0; flex: none; scroll-snap-align: center; }
+.strook img { display: block; height: auto; width: 230px; border-radius: 18px; border: 1px solid var(--rand); }
+.strook.knoppen { flex-direction: column; overflow: visible; }
+.strook.knoppen img { width: 100%; max-width: 420px; }
+.gids .veeg { font-size: 14px; color: var(--zacht); margin-bottom: 16px; }
+.strook.knoppen + .veeg { display: none; }
+.keuze { display: flex; gap: 10px; margin-bottom: 12px; }
+.keuze .knop { flex: 1; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+.gids dl { margin: 0 0 14px; }
+.gids dl div { padding: 12px 0; border-top: 1px solid var(--rand); }
+.gids dt { font-weight: 700; }
+.gids dd { margin: 4px 0 0; }
+.gids footer { font-size: 14px; color: var(--zacht); }
+@media (min-width: 760px) { .strook:not(.knoppen) img { width: 205px; } .strook + .veeg { display: none; } }

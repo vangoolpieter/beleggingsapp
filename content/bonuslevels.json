@@ -1,0 +1,26 @@
+[
+ {
+  "level": 101,
+  "sleutel": "nieuws",
+  "titel": "Het beursnieuws ontcijferd",
+  "badge": "Nieuwslezer",
+  "badgeIcoon": "📰",
+  "duur": 20
+ },
+ {
+  "level": 102,
+  "sleutel": "aandelen",
+  "titel": "Zelf aandelen kiezen?",
+  "badge": "Aandelenspeurder",
+  "badgeIcoon": "🔍",
+  "duur": 17
+ },
+ {
+  "level": 103,
+  "sleutel": "beleggers",
+  "titel": "Bekende beleggers",
+  "badge": "Beleggerskenner",
+  "badgeIcoon": "📚",
+  "duur": 16
+ }
+]

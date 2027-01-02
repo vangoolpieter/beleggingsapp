@@ -1,0 +1,350 @@
+{
+ "level": 13,
+ "titel": "Te mooi om waar te zijn",
+ "badge": "Speurneus",
+ "badgeIcoon": "🕵️",
+ "duur": 16,
+ "start": {
+  "visual": {
+   "type": "emoji",
+   "icoon": "📱",
+   "titel": "€ 300 wordt € 5.000!",
+   "tekst": "Te mooi om waar te zijn?"
+  },
+  "coach": [
+   {
+    "id": "l13-start-1",
+    "tekst": "Level 13. Nu je weet hoe beleggen werkt, ga je ook berichten zien die beloven dat het veel sneller kan. Vandaag leer je die te herkennen."
+   }
+  ]
+ },
+ "terugblik": {
+  "id": "l13-terug-1",
+  "tekst": "Eerst een paar vragen van de vorige levels."
+ },
+ "blokjes": [
+  {
+   "titel": "Twee alarmsignalen",
+   "kaarten": [
+    {
+     "visual": null,
+     "coach": [
+      {
+       "id": "l13-b1-1",
+       "tekst": "Je zag al dat wat meer kan opbrengen, meestal ook meer schommelt. Belooft iemand veel winst zonder risico, bijvoorbeeld 20 procent per maand, dan klopt er iets niet. Dat is het eerste alarmsignaal."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🚨",
+        "titel": "Veel winst, geen risico"
+       },
+       {
+        "icoon": "⏰",
+        "titel": "Haast: beslis vandaag nog"
+       }
+      ],
+      "titel": "Twee alarmsignalen",
+      "kolommen": 2,
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l13-b1-2",
+       "tekst": "Het tweede: haast. ‘Beslis vandaag nog, morgen is het te laat.’ Een goede belegging is morgen nog altijd goed. Wie je onder druk zet, wil niet dat je nadenkt of iemand om raad vraagt."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B1",
+    "B3"
+   ]
+  },
+  {
+   "titel": "Wat je online en van anderen hoort",
+   "kaarten": [
+    {
+     "visual": null,
+     "coach": [
+      {
+       "id": "l13-b2-1",
+       "tekst": "Op sociale media vertellen veel mensen over beleggen. Sommigen noemen ze finfluencers, een samentrekking van financieel en influencer. Er zijn er die goed uitleggen, eerlijk zijn over risico’s en ook hun verliezen tonen. Maar wat ze zeggen, blijft algemene informatie en geen advies voor jouw situatie."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "✅",
+       "titel": "Goed teken",
+       "regels": [
+        "legt uit hoe iets werkt",
+        "vertelt ook over risico’s en kosten",
+        "toont ook verliezen",
+        "zegt wanneer hij betaald wordt"
+       ]
+      },
+      "rechts": {
+       "icoon": "🚩",
+       "titel": "Alarmsignaal",
+       "regels": [
+        "‘dit aandeel gaat zeker verdubbelen’",
+        "alleen winst en luxe",
+        "verzwijgt betalingen",
+        "‘koop nu, samen met mij’"
+       ]
+      },
+      "titel": "Finfluencers: waar let je op?",
+      "naZin": true
+     },
+     "coach": [
+      {
+       "id": "l13-b2-2",
+       "tekst": "Let wel op. Bij sommigen zie je alleen de winsten, niet de verliezen. Soms worden ze betaald om iets aan te prijzen. En soms kopen ze eerst zelf, laten hun volgers de prijs omhoog duwen en verkopen dan. Wie het laatst koopt, betaalt de prijs. Dat heet pump and dump: oppompen en dumpen."
+      },
+      {
+       "id": "l13-b2-3",
+       "tekst": "Kan je een finfluencer vertrouwen? Stel jezelf drie vragen. Eén: wie betaalt hem? Krijgt hij geld voor zijn filmpje, dan moet hij dat duidelijk zeggen. Twee: wat laat hij niet zien? Een goede finfluencer vertelt ook over risico’s, kosten en verliezen.",
+       "wachtVoor": true
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "💶",
+        "titel": "Wie betaalt hem?",
+        "tekst": "betaalde reclame moet hij duidelijk vermelden"
+       },
+       {
+        "icoon": "🙈",
+        "titel": "Wat laat hij niet zien?",
+        "tekst": "risico’s, kosten en verliezen"
+       },
+       {
+        "icoon": "👉",
+        "titel": "Wat wil hij dat ik doe?",
+        "tekst": "snel beslissen of via zijn link kopen"
+       }
+      ],
+      "titel": "Drie vragen bij elke finfluencer",
+      "opeenvolgend": true,
+      "rijen": true
+     },
+     "coach": [
+      {
+       "id": "l13-b2-4",
+       "tekst": "Drie: wat wil hij dat jij doet? Moet je snel beslissen of via zijn link kopen, neem dan extra tijd. En praat erover met iemand die je vertrouwt."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🗨️",
+        "titel": "‘Ik won 40% met dat aandeel’"
+       },
+       {
+        "icoon": "🗨️",
+        "titel": "‘Mijn crypto verdubbelde’"
+       },
+       {
+        "icoon": "🗨️",
+        "titel": "‘Ik zat er net op tijd in’"
+       },
+       {
+        "icoon": "💭",
+        "titel": "‘Op dat andere aandeel verloor ik 500 euro’",
+        "tekst": "zegt niemand"
+       },
+       {
+        "icoon": "💭",
+        "titel": "‘Ik verkocht te laat’",
+        "tekst": "zegt niemand"
+       }
+      ],
+      "titel": "Op een feest",
+      "opeenvolgend": true,
+      "rijen": true
+     },
+     "coach": [
+      {
+       "id": "l13-b2-5",
+       "tekst": "Dat zie je niet alleen online. Ook vrienden, familie en kennissen vertellen vaker over wat goed ging dan over wat misliep. Niemand vertelt graag dat hij geld verloor."
+      },
+      {
+       "id": "l13-b2-6",
+       "tekst": "Hoor je alleen succesverhalen, dan lijkt beleggen makkelijker en zekerder dan het is. Ook dat is een alarmsignaal. Vraag gerust: ‘En wat ging er mis?’"
+      },
+      {
+       "id": "l13-b2-7",
+       "tekst": "Iemand die zegt dat iets ‘zeker’ stijgt, vertelt je iets wat niemand kan weten. Dat leerde je al eerder."
+      },
+      {
+       "id": "l13-b2-8",
+       "tekst": "Zie je een advertentie waarin een bekende Belg een belegging aanprijst? Wees dan extra voorzichtig. Oplichters gebruiken vaak de naam of de foto van bekende mensen, met uitspraken die ze nooit deden."
+      },
+      {
+       "id": "l13-b2-9",
+       "tekst": "En let op jezelf. Wie iets gekocht heeft, zoekt vaak vooral berichten die bevestigen dat het een goede keuze was. Dat heet bevestigingsdrang. Sociale media versterken dat: kijk je vaak naar filmpjes over één munt, dan krijg je er meestal nog meer te zien. Zoek daarom bewust ook naar argumenten tegen je keuze."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B2",
+    "B4",
+    "V1",
+    "V3",
+    "V2"
+   ]
+  }
+ ],
+ "simulatie": {
+  "titel": "In orde of verdacht?",
+  "type": "fraude",
+  "coach": {
+   "start": {
+    "id": "l13-sim-1",
+    "tekst": "Lees elk bericht en kies: in orde, twijfel of verdacht. Duid daarna aan welke alarmsignalen je ziet."
+   },
+   "na1": {
+    "id": "l13-sim-2",
+    "tekst": "Een bekend gezicht, veel winst, haast. Zulke advertenties gebruiken vaak foto’s of video’s van bekende mensen zonder dat zij het weten."
+   },
+   "na2": {
+    "id": "l13-sim-3",
+    "tekst": "Een schermafbeelding van winst bewijst niets. Je ziet niet hoe vaak hij verloor, en zo’n beeld kan ook nagemaakt zijn."
+   },
+   "na3": {
+    "id": "l13-sim-4",
+    "tekst": "Je vriend bedoelt het goed, maar dit is een gerucht. Niemand weet of een koers zal stijgen. Vraag gerust: wat doet dat bedrijf, en hoe weet je neef dat?"
+   },
+   "na4": {
+    "id": "l13-sim-5",
+    "tekst": "Gegarandeerde winst van 2 procent per week: dat is veel winst zonder risico. En als je dan nog geld moet storten naar een onbekend rekeningnummer, blijf er zeker weg."
+   },
+   "na5": {
+    "id": "l13-sim-6",
+    "tekst": "Hij zegt eerlijk dat het reclame is, en dat is goed. Maar hij verdient er waarschijnlijk aan als jij zijn code gebruikt. Vergelijk dus zelf de kosten met die van andere brokers."
+   },
+   "na6": {
+    "id": "l13-sim-7",
+    "tekst": "Hij toont ook zijn verlies, legt zijn kosten uit en belooft niets. Zo ziet goede informatie eruit. Ze blijft wel algemeen: wat bij hem past, past niet vanzelf bij jou."
+   }
+  }
+ },
+ "afsluiting": {
+  "coach": {
+   "id": "l13-einde-1",
+   "tekst": "Level 13 is klaar. Veel winst zonder risico bestaat niet, haast is een alarmsignaal, en wie alleen over winst vertelt, toont maar de helft. Tijd voor het dertiende getal."
+  }
+ },
+ "kraken": {
+  "voorGetal": {
+   "id": "l13-kraak-1",
+   "tekst": "Getal dertien, maar voor jou geen ongeluksgetal:"
+  },
+  "titel": "Schijf dertien staat goed!",
+  "naKlik": {
+   "id": "l13-kraak-3",
+   "tekst": "Nog 3 schijven. Nu wordt het spannend."
+  }
+ },
+ "vragen": {
+  "B1": {
+   "vraag": "Iemand belooft je 20% winst per maand, zonder risico. Wat zit er waarschijnlijk achter?",
+   "opties": [
+    "Een slimme belegger met een goed systeem",
+    "Mogelijk oplichting, want zoveel winst zonder risico bestaat niet",
+    "Een nieuwe belegging die nog weinig mensen kennen"
+   ],
+   "juist": 1,
+   "uitleg": "Hoog rendement zonder risico bestaat niet. Hoe groter de belofte, hoe groter de kans op oplichting."
+  },
+  "B2": {
+   "vraag": "Een influencer op TikTok raadt een aandeel aan dat ‘zeker gaat verdubbelen’. Wat doe je?",
+   "opties": [
+    "Snel kopen voor iedereen het weet",
+    "Een klein bedrag kopen om het te testen, en bijkopen als het echt stijgt",
+    "Het niet zien als advies: niemand weet dat zeker"
+   ],
+   "juist": 2,
+   "uitleg": "Influencers worden soms betaald om iets aan te prijzen, of verkopen zelf als hun volgers kopen. Een belofte van zekerheid is al een alarmsignaal."
+  },
+  "B3": {
+   "vraag": "‘Beslis vandaag nog, morgen is het te laat!’ Wat zegt dit?",
+   "opties": [
+    "Het is een alarmsignaal: druk en haast wijzen vaak op oplichting",
+    "Het is een teken dat de kans echt uniek is",
+    "Het betekent dat de prijs morgen zal stijgen, dus wie wacht betaalt meer"
+   ],
+   "juist": 0,
+   "uitleg": "Een goede belegging is morgen nog steeds goed. Wie je onder druk zet, wil vaak niet dat je nadenkt of iemand om raad vraagt."
+  },
+  "B4": {
+   "vraag": "Je oom vertelt op een feest dat hij veel geld won met een aandeel. Wat hoor je meestal niet?",
+   "opties": [
+    "Hoeveel winst hij precies maakte",
+    "Over de beleggingen waarop hij verloor",
+    "Welk aandeel het was"
+   ],
+   "juist": 1,
+   "uitleg": "Mensen vertellen vaker over wat goed ging dan over wat misliep. Hoor je alleen succesverhalen, dan lijkt beleggen makkelijker dan het is. Vraag gerust: ‘En wat ging er mis?’"
+  },
+  "V1": {
+   "vraag": "Een finfluencer toont elke dag zijn winsten. Wat zie je meestal niet?",
+   "opties": [
+    "Zijn verliezen, en of hij betaald wordt om iets aan te prijzen",
+    "Hoeveel uren hij per dag aan zijn beleggingen besteedt",
+    "Welke broker hij gebruikt om te beleggen"
+   ],
+   "juist": 0,
+   "uitleg": "Wie enkel winsten toont, geeft een vertekend beeld. Je ziet de winnaars, niet de vele mensen die verloren."
+  },
+  "V2": {
+   "vraag": "Online, thuis en bij vrienden hoor je vooral verhalen van mensen die winst maakten met crypto. Wat is het gevolg?",
+   "opties": [
+    "Je weet dan zeker dat crypto meestal winst oplevert",
+    "Je denkt al snel dat de kans op winst groter is dan ze echt is",
+    "Er is geen gevolg, want winst en verlies worden even vaak verteld"
+   ],
+   "juist": 1,
+   "uitleg": "Wie verliest, vertelt dat zelden. Je hoort dus vooral de winnaars, en niet de vele mensen die verloren. Zo krijg je een te positief beeld."
+  },
+  "V3": {
+   "vraag": "Een finfluencer zegt: ‘Met mijn code krijg je €20 cadeau bij deze broker.’ Wat vraag je je eerst af?",
+   "opties": [
+    "Of de code volgende week nog werkt",
+    "Of hij geld krijgt als ik zijn code gebruik",
+    "Of ik die €20 meteen kan opnemen"
+   ],
+   "juist": 1,
+   "uitleg": "Vaak krijgt iemand geld als jij zijn code gebruikt. Dat mag, als hij het duidelijk zegt. Maar het betekent niet dat die broker de goedkoopste is. Vergelijk dus zelf de kosten."
+  }
+ },
+ "algemeen": {
+  "vragenIntro": {
+   "id": "alg-vragen-1",
+   "tekst": "Eens kijken of je alles goed onthouden hebt."
+  },
+  "herhaling": {
+   "id": "alg-herh-1",
+   "tekst": "Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde."
+  },
+  "herkansing": {
+   "id": "alg-herk-1",
+   "tekst": "Deze vraag kwam al eens. Probeer opnieuw."
+  }
+ }
+}
